@@ -16,3 +16,6 @@ export function walk(dir, exts, ignore = ['node_modules', 'target', 'dist', '.gi
 }
 
 export const read = (p) => readFileSync(p, 'utf8');
+
+// `./mvnw` is not valid in cmd.exe, so Windows needs the .cmd wrapper.
+export const mavenWrapper = (platform = process.platform) => (platform === 'win32' ? 'mvnw.cmd' : './mvnw');

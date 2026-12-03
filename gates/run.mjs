@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { checkNoHandwrittenDtos } from './no-handwritten-dtos.mjs';
 import { checkI18nParity } from './i18n-parity.mjs';
 import { checkAcCoverage } from './ac-coverage.mjs';
+import { mavenWrapper } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const stack = args[args.indexOf('--stack') + 1];
@@ -37,7 +38,7 @@ if (stack === 'java') {
 }
 
 if (stack === 'java') {
-  cmd('mvn verify', './mvnw', ['-B', 'verify']);
+  cmd('mvn verify', mavenWrapper(), ['-B', 'verify']);
 } else if (stack === 'angular') {
   cmd('lint', 'npm', ['run', 'lint', '--if-present']);
   cmd('test', 'npm', ['test', '--', '--watch=false']);

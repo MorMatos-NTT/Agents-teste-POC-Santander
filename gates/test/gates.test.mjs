@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { checkNoHandwrittenDtos } from '../no-handwritten-dtos.mjs';
 import { checkI18nParity } from '../i18n-parity.mjs';
 import { checkAcCoverage } from '../ac-coverage.mjs';
+import { mavenWrapper } from '../lib.mjs';
 
 function project(files) {
   const root = mkdtempSync(join(tmpdir(), 'gate-'));
@@ -34,6 +35,11 @@ test('ac coverage reports uncovered ACs', () => {
   const r = checkAcCoverage(root, join(root, 'US-1.md'));
   assert.equal(r.ok, false);
   assert.deepEqual(r.findings, ['no test references AC-2']);
+});
+
+test('maven wrapper is mvnw.cmd on Windows and ./mvnw elsewhere', () => {
+  assert.equal(mavenWrapper('win32'), 'mvnw.cmd');
+  assert.equal(mavenWrapper('linux'), './mvnw');
 });
 
 test('i18n parity flags missing and extra keys', () => {
