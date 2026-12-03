@@ -1,0 +1,127 @@
+manifest_version: 1
+source_root: docs/outsystems-exports
+source_policy: exports_only
+updated_at: '2026-09-28'
+modules:
+  - module_id: MOD-001
+    module_name: OSMDb_Coremodule
+    module_key: 13ad8323-52bb-4dea-b26e-a420e8ae99f9
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1
+    version: 1
+  - module_id: MOD-002
+    module_name: MovieMania
+    module_key: d6f8e7c9-1249-4854-adbf-9911e8f50ad3
+    path: docs/outsystems-exports/MovieMania.v10
+    version: 10
+source_selection:
+  confirmed_on: '2026-09-28'
+  authority: User explicitly confirmed both exports for a fresh full analysis.
+requested_deliverables:
+  specification: Full source-grounded specification with explicit coverage boundaries.
+  user_stories:
+    grouping: one_per_screen
+    expected_count_from_module_metadata: 9
+    destination: docs/stories
+    status: blocked_pending_reviews
+    prerequisite: Current functional and traceability review gates.
+    remaining_work: Generate one story.md per screen and sprint-status.yaml after the required reviews; preserve shared and offscreen dependencies.
+run:
+  mode: full
+  status: awaiting_functional_review
+  census: accounted_not_analyzed
+  inventories: detail_reconciled
+  pilot: source_anchors_and_references_validated
+  technical: passed_with_explicit_boundaries
+  dependencies: passed_with_explicit_boundaries
+  functional: passed_pending_human_review
+  ui: not_started
+  traceability: not_started
+  journeys: not_started
+  screenshots: not_started
+  documentation: not_started
+  handoff: not_started
+validation:
+  source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+  source_files: 804
+  inventory_gates: passed
+  technical_report: docs/specs/analysis/technical-validation.yaml
+  actions: 32
+  screens: 9
+  web_blocks: 10
+  timers: 2
+  canonical_entities: 39
+  consumed_entity_copies: 7
+  dependency_report: docs/specs/analysis/dependency-validation.yaml
+  graph_nodes: 6311
+  graph_edges: 2152
+  navigation_edges: 26
+  unresolved_call_boundaries: 1034
+  possibly_unreachable_actions: 13
+  functional_report: docs/specs/analysis/functional-validation.yaml
+  pilot_report: docs/specs/analysis/pilot-evidence.yaml
+  functional_actors: 4
+  functional_capabilities: 13
+  functional_rules: 24
+  functional_scenarios: 30
+  functional_state_observations: 2
+  functional_external_interactions: 3
+  functional_review_questions: 14
+  functional_low_confidence_items: [CAP-013, SC-030]
+  package_integrity:
+    checked_on: '2026-09-28'
+    status: passed
+    yaml_files_parsed: 44
+    manifest_modules: 2
+    graph_endpoints_validated: 4304
+    markdown_files_checked: 5
+    local_links_checked: 128
+    census_and_pilot: verified
+    scope: Current draft artifacts only; not runtime equivalence, UI validation or traceability coverage.
+  inventory_reports:
+    - docs/specs/analysis/extraction/MOD-001-coverage.yaml
+    - docs/specs/analysis/extraction/MOD-002-coverage.yaml
+  runtime_validation: not_performed
+previous_validation_unverified:
+  source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+  source_files: 804
+  inventory_gates: passed
+  actions: 32
+  screens: 9
+  web_blocks: 10
+  timers: 2
+  inventory_entity_records_before_reconciliation: 46
+  canonical_entities: 39
+  consumed_entity_copies: 7
+  technical_report: docs/specs/analysis/technical-validation.yaml
+  dependency_report: docs/specs/analysis/dependency-validation.yaml
+  graph_nodes: 6311
+  graph_edges: 2152
+  navigation_edges: 26
+  unresolved_call_boundaries: 1034
+  possibly_unreachable_actions: 13
+  runtime_validation: not_performed
+toolchain:
+  node: 24.21.0
+  dotnet_sdk: 9.0.318
+  dotnet_installation: User-local CodeToSpec/dotnet under LOCALAPPDATA; add to session PATH before extraction.
+  dependencies: Installed from package-lock.json with npm ci --ignore-scripts.
+human_reviews:
+  functional_phase_4:
+    status: pending
+    business_decisions_approved: false
+    presented_on: '2026-09-28'
+    source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+    report: docs/specs/docs/functional-review.md
+    scope: Current functional draft; continuation does not approve target behaviour or resolve open questions.
+    open_questions: 14
+    low_confidence_items: [CAP-013, SC-030]
+    requested_choice: Continue analysis with gaps explicitly retained, or prioritize evidence and mappings before continuation.
+  traceability_phase_6:
+    status: pending
+limitations:
+  - Phase 4 review is pending; UI, traceability, journeys, final documentation and per-screen User Stories have not been generated in this run.
+  - Generated outputs were absent at the start of this full run; previous validation counts are not current evidence.
+  - Prior generated summaries are stale and are not evidence or review authorization for this run.
+  - Complete file accounting is distinct from complete behavioural recovery.
+  - Original application runtime, deployment and external-service contracts have not been validated.
+  - Unsupported source constructs will be recorded explicitly; no 100 percent runtime-equivalence claim is made.

@@ -1,0 +1,56 @@
+status: pending_human_review
+actors:
+  - id: ACT-F-001
+    name: Visitor
+    description: Uses sign-in, registration, confirmation and anonymous access-denied navigation.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-001
+      - EV-F-002
+      - EV-P-002
+      - EV-F-008
+    technical_refs:
+      - SCR-002-001
+      - SCR-002-002
+      - SCR-002-003
+      - SCR-002-004
+  - id: ACT-F-002
+    name: Registered user
+    description: Uses Registered-gated catalogue screens and submits ratings subject to the core role check.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+      - EV-P-003
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-012
+  - id: ACT-F-003
+    name: Catalogue administrator
+    description: Has the OSMDbAdmin role used for cast and crew updates and server screen access.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+      - EV-F-018
+    technical_refs:
+      - ROL-001-001
+      - ROL-002-001
+      - ACT-001-008
+  - id: ACT-F-004
+    name: Background scheduler
+    description: Invokes movie and person population outside screen workflows; this is a system actor rather than a user role.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+      - EV-F-020
+      - EV-F-021
+    technical_refs:
+      - TMR-001-001
+      - TMR-001-002

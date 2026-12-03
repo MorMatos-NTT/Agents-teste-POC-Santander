@@ -1,0 +1,471 @@
+roles:
+  - id: ROL-001-001
+    name: OSMDbAdmin
+    module: MOD-001
+    source_file: docs/outsystems-exports/OSMDb_Coremodule.v1/Roles.ssOSMDbAdmin.cs
+    members:
+      - kind: ClassDeclaration
+        name: Roles
+        owner: null
+        member: null
+        span:
+          start: 317
+          end: 1029
+          start_line: 12
+          end_line: 28
+        type: null
+        modifiers: public partial
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: __ssOSMDbAdmin
+        owner: Roles
+        member: null
+        span:
+          start: 377
+          end: 398
+          start_line: 14
+          end_line: 14
+        type: int?
+        modifiers: private static
+        attributes: []
+        signature: null
+        bases: null
+        value: "null"
+        body: null
+        documentation: []
+      - kind: PropertyDeclaration
+        name: ssOSMDbAdmin
+        owner: Roles
+        member: null
+        span:
+          start: 403
+          end: 1025
+          start_line: 15
+          end_line: 27
+        type: int
+        modifiers: public static
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: "{\r
+
+          \t\t\tget {\r
+
+          \                if( __ssOSMDbAdmin == null) {\r
+
+          \                    using (Transaction trans = DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()) {\r
+
+          \                        __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, \"bd5f5a63-00e6-4314-abca-68e46d062a16\", \"13ad8323-52bb-4dea-b26e-a420e8ae99f9\");\r
+
+          \                    }\r
+
+          \                }\r
+
+          \                if( __ssOSMDbAdmin == null) {\r
+
+          \                    throw new Exception(\"Unable to find 'OSMDbAdmin' Role in meta-model\");\r
+
+          \                }\r
+
+          \                return (int) __ssOSMDbAdmin;\r
+
+          \t\t\t}\r
+
+          \t\t}"
+        documentation: []
+      - kind: VariableDeclarator
+        name: trans
+        owner: Roles
+        member: ssOSMDbAdmin
+        span:
+          start: 533
+          end: 598
+          start_line: 18
+          end_line: 18
+        type: Transaction
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()
+        body: null
+        documentation: []
+    calls:
+      - kind: InvocationExpression
+        span:
+          start: 541
+          end: 598
+          start_line: 18
+          end_line: 18
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()
+        target: DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: __ssOSMDbAdmin == null
+            branch: then
+            span:
+              start: 463
+              end: 810
+              start_line: 17
+              end_line: 21
+      - kind: InvocationExpression
+        span:
+          start: 644
+          end: 767
+          start_line: 19
+          end_line: 19
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: DBRuntimePlatform.Instance.GetRoleId(trans, "bd5f5a63-00e6-4314-abca-68e46d062a16", "13ad8323-52bb-4dea-b26e-a420e8ae99f9")
+        target: DBRuntimePlatform.Instance.GetRoleId
+        arguments:
+          - trans
+          - '"bd5f5a63-00e6-4314-abca-68e46d062a16"'
+          - '"13ad8323-52bb-4dea-b26e-a420e8ae99f9"'
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: __ssOSMDbAdmin == null
+            branch: then
+            span:
+              start: 463
+              end: 810
+              start_line: 17
+              end_line: 21
+    conditions:
+      - kind: IfStatement
+        span:
+          start: 463
+          end: 810
+          start_line: 17
+          end_line: 21
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: "if( __ssOSMDbAdmin == null) {\r
+
+          \                    using (Transaction trans = DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()) {\r
+
+          \                        __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, \"bd5f5a63-00e6-4314-abca-68e46d062a16\", \"13ad8323-52bb-4dea-b26e-a420e8ae99f9\");\r
+
+          \                    }\r
+
+          \                }"
+        target: null
+        arguments: null
+        condition: __ssOSMDbAdmin == null
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                    using (Transaction trans = DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()) {\r
+
+            \                        __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, \"bd5f5a63-00e6-4314-abca-68e46d062a16\", \"13ad8323-52bb-4dea-b26e-a420e8ae99f9\");\r
+
+            \                    }\r
+
+            \                }"
+          when_false: null
+        context: []
+      - kind: IfStatement
+        span:
+          start: 828
+          end: 968
+          start_line: 22
+          end_line: 24
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: "if( __ssOSMDbAdmin == null) {\r
+
+          \                    throw new Exception(\"Unable to find 'OSMDbAdmin' Role in meta-model\");\r
+
+          \                }"
+        target: null
+        arguments: null
+        condition: __ssOSMDbAdmin == null
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                    throw new Exception(\"Unable to find 'OSMDbAdmin' Role in meta-model\");\r
+
+            \                }"
+          when_false: null
+        context: []
+    assignments:
+      - kind: SimpleAssignmentExpression
+        span:
+          start: 627
+          end: 767
+          start_line: 19
+          end_line: 19
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, "bd5f5a63-00e6-4314-abca-68e46d062a16", "13ad8323-52bb-4dea-b26e-a420e8ae99f9")
+        target: __ssOSMDbAdmin
+        arguments: null
+        condition: null
+        value: DBRuntimePlatform.Instance.GetRoleId(trans, "bd5f5a63-00e6-4314-abca-68e46d062a16", "13ad8323-52bb-4dea-b26e-a420e8ae99f9")
+        branches: null
+        context:
+          - condition: __ssOSMDbAdmin == null
+            branch: then
+            span:
+              start: 463
+              end: 810
+              start_line: 17
+              end_line: 21
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Roles.ssOSMDbAdmin.cs
+      member: ssOSMDbAdmin
+      start: 403
+      end: 1025
+      start_line: 15
+      end_line: 27
+    permission_semantics: Role identity only; permissions must be recovered from checks at call sites.
+  - id: ROL-002-001
+    name: OSMDbAdmin
+    module: MOD-002
+    source_file: docs/outsystems-exports/MovieMania.v10/Roles.ssOSMDbAdmin.cs
+    members:
+      - kind: ClassDeclaration
+        name: Roles
+        owner: null
+        member: null
+        span:
+          start: 311
+          end: 1023
+          start_line: 12
+          end_line: 28
+        type: null
+        modifiers: public partial
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: __ssOSMDbAdmin
+        owner: Roles
+        member: null
+        span:
+          start: 371
+          end: 392
+          start_line: 14
+          end_line: 14
+        type: int?
+        modifiers: private static
+        attributes: []
+        signature: null
+        bases: null
+        value: "null"
+        body: null
+        documentation: []
+      - kind: PropertyDeclaration
+        name: ssOSMDbAdmin
+        owner: Roles
+        member: null
+        span:
+          start: 397
+          end: 1019
+          start_line: 15
+          end_line: 27
+        type: int
+        modifiers: public static
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: "{\r
+
+          \t\t\tget {\r
+
+          \                if( __ssOSMDbAdmin == null) {\r
+
+          \                    using (Transaction trans = DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()) {\r
+
+          \                        __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, \"bd5f5a63-00e6-4314-abca-68e46d062a16\", \"13ad8323-52bb-4dea-b26e-a420e8ae99f9\");\r
+
+          \                    }\r
+
+          \                }\r
+
+          \                if( __ssOSMDbAdmin == null) {\r
+
+          \                    throw new Exception(\"Unable to find 'OSMDbAdmin' Role in meta-model\");\r
+
+          \                }\r
+
+          \                return (int) __ssOSMDbAdmin;\r
+
+          \t\t\t}\r
+
+          \t\t}"
+        documentation: []
+      - kind: VariableDeclarator
+        name: trans
+        owner: Roles
+        member: ssOSMDbAdmin
+        span:
+          start: 527
+          end: 592
+          start_line: 18
+          end_line: 18
+        type: Transaction
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()
+        body: null
+        documentation: []
+    calls:
+      - kind: InvocationExpression
+        span:
+          start: 535
+          end: 592
+          start_line: 18
+          end_line: 18
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()
+        target: DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: __ssOSMDbAdmin == null
+            branch: then
+            span:
+              start: 457
+              end: 804
+              start_line: 17
+              end_line: 21
+      - kind: InvocationExpression
+        span:
+          start: 638
+          end: 761
+          start_line: 19
+          end_line: 19
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: DBRuntimePlatform.Instance.GetRoleId(trans, "bd5f5a63-00e6-4314-abca-68e46d062a16", "13ad8323-52bb-4dea-b26e-a420e8ae99f9")
+        target: DBRuntimePlatform.Instance.GetRoleId
+        arguments:
+          - trans
+          - '"bd5f5a63-00e6-4314-abca-68e46d062a16"'
+          - '"13ad8323-52bb-4dea-b26e-a420e8ae99f9"'
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: __ssOSMDbAdmin == null
+            branch: then
+            span:
+              start: 457
+              end: 804
+              start_line: 17
+              end_line: 21
+    conditions:
+      - kind: IfStatement
+        span:
+          start: 457
+          end: 804
+          start_line: 17
+          end_line: 21
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: "if( __ssOSMDbAdmin == null) {\r
+
+          \                    using (Transaction trans = DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()) {\r
+
+          \                        __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, \"bd5f5a63-00e6-4314-abca-68e46d062a16\", \"13ad8323-52bb-4dea-b26e-a420e8ae99f9\");\r
+
+          \                    }\r
+
+          \                }"
+        target: null
+        arguments: null
+        condition: __ssOSMDbAdmin == null
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                    using (Transaction trans = DatabaseAccess.ForRuntimeDatabase.GetRequestTransaction()) {\r
+
+            \                        __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, \"bd5f5a63-00e6-4314-abca-68e46d062a16\", \"13ad8323-52bb-4dea-b26e-a420e8ae99f9\");\r
+
+            \                    }\r
+
+            \                }"
+          when_false: null
+        context: []
+      - kind: IfStatement
+        span:
+          start: 822
+          end: 962
+          start_line: 22
+          end_line: 24
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: "if( __ssOSMDbAdmin == null) {\r
+
+          \                    throw new Exception(\"Unable to find 'OSMDbAdmin' Role in meta-model\");\r
+
+          \                }"
+        target: null
+        arguments: null
+        condition: __ssOSMDbAdmin == null
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                    throw new Exception(\"Unable to find 'OSMDbAdmin' Role in meta-model\");\r
+
+            \                }"
+          when_false: null
+        context: []
+    assignments:
+      - kind: SimpleAssignmentExpression
+        span:
+          start: 621
+          end: 761
+          start_line: 19
+          end_line: 19
+        owner: Roles
+        member: ssOSMDbAdmin
+        text: __ssOSMDbAdmin = DBRuntimePlatform.Instance.GetRoleId(trans, "bd5f5a63-00e6-4314-abca-68e46d062a16", "13ad8323-52bb-4dea-b26e-a420e8ae99f9")
+        target: __ssOSMDbAdmin
+        arguments: null
+        condition: null
+        value: DBRuntimePlatform.Instance.GetRoleId(trans, "bd5f5a63-00e6-4314-abca-68e46d062a16", "13ad8323-52bb-4dea-b26e-a420e8ae99f9")
+        branches: null
+        context:
+          - condition: __ssOSMDbAdmin == null
+            branch: then
+            span:
+              start: 457
+              end: 804
+              start_line: 17
+              end_line: 21
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/Roles.ssOSMDbAdmin.cs
+      member: ssOSMDbAdmin
+      start: 397
+      end: 1019
+      start_line: 15
+      end_line: 27
+    permission_semantics: Role identity only; permissions must be recovered from checks at call sites.

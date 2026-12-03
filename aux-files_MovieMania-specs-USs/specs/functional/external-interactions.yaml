@@ -1,0 +1,39 @@
+status: pending_human_review
+external_interactions:
+  - id: EXT-001
+    name: Identity service
+    description: Credential login and unified/local logout delegate to identity operations. Session lifetime and provider configuration are not established by application wrappers.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-005
+      - EV-F-006
+    technical_refs:
+      - ACT-002-001
+      - ACT-002-002
+      - ACT-002-018
+      - ACT-002-019
+  - id: EXT-002
+    name: Registration email dispatch
+    description: Registration creates an email using the submitted name and generated code addressed to the submitted email then requests platform dispatch. Delivery and failure persistence are not proven.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+      - AMB-F-014
+    evidence_refs:
+      - EV-P-001
+    technical_refs:
+      - ACT-001-010
+  - id: EXT-003
+    name: Embedded spreadsheet reader
+    description: Bootstrap actions read embedded movie and people workbooks through the platform spreadsheet reader; binary payload contents are not decoded by the current helper.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002

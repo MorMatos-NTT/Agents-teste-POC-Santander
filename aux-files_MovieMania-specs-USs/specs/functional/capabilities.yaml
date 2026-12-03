@@ -1,0 +1,362 @@
+status: pending_human_review
+capabilities:
+  - id: CAP-001
+    name: Sign in
+    description: Submit credentials and remember preference to identity services, then return to the saved URL or application root.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - Sign-in screen is available.
+    inputs:
+      - Username
+      - Password
+      - Remember preference
+    outcome:
+      - Identity login is requested.
+      - Successful completion navigates to LastURL or the application root.
+    failure_outcome:
+      - Handled non-system failures reset executing state and display the exception message.
+      - System exceptions propagate.
+    technical_refs:
+      - SCR-002-003
+      - ACT-002-001
+      - ACT-002-018
+    evidence_refs:
+      - EV-F-001
+      - EV-F-005
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+  - id: CAP-002
+    name: Register an account
+    description: Two registration entry paths submit an active user record, request password encryption and creation, dispatch a generated code, and navigate to confirmation.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - The relevant registration form reports valid.
+    inputs:
+      - Name
+      - Username
+      - Email
+      - Password
+      - Mobile phone
+      - Password confirmation on the embedded path
+    outcome:
+      - User creation precedes code dispatch.
+      - Code is returned to the caller and passed as a navigation input.
+    failure_outcome:
+      - Embedded validation marks invalid fields and prevents creation when the form is invalid.
+      - Server exceptions propagate; durable transaction outcome is not established.
+    technical_refs:
+      - SCR-002-003
+      - SCR-002-004
+      - ACT-001-010
+      - ACT-001-011
+      - ACT-002-011
+      - ACT-002-012
+      - ENT-001-006
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-F-004
+      - EV-P-001
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+      - AMB-F-004
+      - AMB-F-005
+  - id: CAP-003
+    name: Compare registration code
+    description: Compare an entered code with the navigation input in the browser; equality shows success and navigates to sign-in.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - Confirmation form reports valid.
+    inputs:
+      - Entered code
+      - Navigation code input
+    outcome:
+      - Success feedback and Login navigation on equality.
+    failure_outcome:
+      - Invalid OTP feedback on mismatch.
+      - Invalid form does not run the comparison.
+    technical_refs:
+      - SCR-002-002
+    evidence_refs:
+      - EV-P-002
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+  - id: CAP-004
+    name: Browse and filter movies
+    description: Query movies using optional keyword and genre filters, request sort order, and refresh the list on sorting, paging or search input changes.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen access checks pass.
+    inputs:
+      - Keyword
+      - Genre selection
+      - Sort column
+      - Start index
+    outcome:
+      - A query-backed list is refreshed.
+      - Sorting resets the start index; paging supplies a new index.
+    failure_outcome:
+      - Database exceptions propagate through platform handling.
+      - No fabricated empty-state wording is specified.
+    technical_refs:
+      - SCR-002-007
+      - ENT-001-001
+      - ENT-001-002
+    evidence_refs:
+      - EV-F-010
+      - EV-F-011
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-010
+  - id: CAP-005
+    name: Maintain movie details
+    description: Submit the movie record after client gross-takings validation and return to the movie list on success.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen access passes and save is invoked with a valid form.
+    inputs:
+      - Movie record including year and gross takings
+    outcome:
+      - Create-or-update persistence is requested.
+      - Success feedback precedes Movies navigation.
+    failure_outcome:
+      - Negative takings or nonzero takings for a future-year movie invalidate the field.
+      - Persistence errors propagate.
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-004
+      - ACT-002-004
+      - ENT-001-001
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+      - EV-F-009
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-006
+  - id: CAP-006
+    name: Rate a movie
+    description: Refresh the current user/movie rating, submit the selected star value, update local rating state, and refresh the average.
+    actors:
+      - ACT-F-002
+    preconditions:
+      - Screen is accessible and the core action accepts Registered permission.
+    inputs:
+      - Movie ID
+      - Current user ID
+      - Existing rating ID when found
+      - Selected rating
+    outcome:
+      - Rating persistence is requested.
+      - The client applies the returned ID and selected rating and refreshes average data.
+    failure_outcome:
+      - NotRegistered is handled with rollback and failure outputs.
+      - The inspected client handler does not branch on the returned success flag.
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-012
+      - ACT-002-014
+      - ENT-001-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-012
+      - EV-F-022
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-007
+  - id: CAP-007
+    name: Browse people
+    description: Read the people list from a query with no explicit filtering or ordering in its inspected SQL construction.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen access checks pass.
+    inputs:
+      - Screen load
+    outcome:
+      - Person records are returned for the list.
+    failure_outcome:
+      - Database failures propagate through generated query handling.
+    technical_refs:
+      - SCR-002-006
+      - ENT-001-003
+    evidence_refs:
+      - EV-F-014
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-011
+  - id: CAP-008
+    name: Maintain person details
+    description: Validate dates in the client, submit the person record and return to the people list after successful persistence.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen is accessible and the form reports valid after date checks.
+    inputs:
+      - Person ID
+      - Name
+      - Surname
+      - Birth date
+      - Death date
+    outcome:
+      - Create-or-update persistence is requested.
+      - Success feedback and Person navigation follow.
+    failure_outcome:
+      - Birth today or later invalidates the date field.
+      - Birth after a non-sentinel death date invalidates the date field.
+      - Persistence errors propagate.
+    technical_refs:
+      - SCR-002-008
+      - ACT-001-007
+      - ACT-002-007
+      - ENT-001-003
+    evidence_refs:
+      - EV-F-015
+      - EV-F-016
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+      - AMB-F-012
+  - id: CAP-009
+    name: Assign cast and crew
+    description: Associate a person and role with the input movie; core persistence requires administrator permission.
+    actors:
+      - ACT-F-003
+    preconditions:
+      - Form is valid and administrator permission is available.
+    inputs:
+      - Movie ID
+      - Person-role association record
+    outcome:
+      - Movie input is assigned to the association and create-or-update is called.
+      - Success feedback is shown and navigation returns to MovieDetail.
+    failure_outcome:
+      - Core permission failure rolls back and returns a failure message.
+      - The client shows warning feedback but still returns to MovieDetail.
+    technical_refs:
+      - SCR-002-005
+      - ACT-001-008
+      - ACT-002-008
+      - ENT-001-004
+      - ENT-001-005
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+    confidence: high
+    ambiguities:
+      - AMB-F-013
+  - id: CAP-010
+    name: Populate initial catalogue data
+    description: Independent movie and person background actions populate only empty tables from embedded spreadsheets.
+    actors:
+      - ACT-F-004
+    preconditions:
+      - The relevant action is invoked and its table query is empty.
+    inputs:
+      - Movie workbook
+      - People workbook
+    outcome:
+      - Movies import five fields per row.
+      - People import four fields per row.
+      - Nonempty tables are left untouched by these imports.
+    failure_outcome:
+      - Empty workbook bytes and invalid column types raise errors.
+      - Atomicity and retry results are not established by these business bodies.
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+      - TMR-001-001
+      - TMR-001-002
+      - ENT-001-001
+      - ENT-001-003
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+      - EV-F-020
+      - EV-F-021
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+  - id: CAP-011
+    name: Sign out
+    description: Prefer a supplied unified logout URL; otherwise perform local logout and request a unified login URL for redirection.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Logout is requested.
+    inputs:
+      - Runtime identity URL configuration and return context
+    outcome:
+      - Unified logout URL is returned when available.
+      - Otherwise local logout is requested and a login URL or empty redirect is returned.
+    failure_outcome:
+      - Identity-service exceptions propagate.
+    technical_refs:
+      - ACT-002-002
+      - ACT-002-016
+      - ACT-002-017
+      - ACT-002-019
+    evidence_refs:
+      - EV-F-006
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+  - id: CAP-012
+    name: Explain denied access
+    description: Display permission-denied guidance, a back action and an anonymous-only sign-in action.
+    actors:
+      - ACT-F-001
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Access-denied screen is displayed.
+    inputs:
+      - Current user identity and navigation history
+    outcome:
+      - Guidance tells the user to contact an administrator.
+      - Back invokes browser navigation; anonymous users can navigate to Login.
+    failure_outcome:
+      - No-history behaviour of navigateBack is a runtime boundary.
+    technical_refs:
+      - SCR-002-001
+    evidence_refs:
+      - EV-F-008
+    confidence: high
+    ambiguities: []
+  - id: CAP-013
+    name: Forgotten-password recovery candidate
+    description: A named forgotten-password handler exists, but its inspected body contains instrumentation and no recovery operation; a working recovery feature is unconfirmed.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - The forgotten-password handler is invoked.
+    inputs:
+      - Handler invocation
+    outcome:
+      - No recovery effect is demonstrated in this handler.
+    failure_outcome:
+      - No recovery success or failure contract is demonstrated.
+    technical_refs:
+      - SCR-002-003
+    evidence_refs:
+      - EV-F-007
+    confidence: low
+    ambiguities:
+      - AMB-F-009

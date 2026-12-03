@@ -1,0 +1,27 @@
+static_entities:
+  - id: STE-001-001
+    name: MovieGenre
+    module: MOD-001
+    entity_ref: ENT-001-002
+    values: []
+    limitation: Static record values are resolved by runtime metadata/database reads; no literal value enumeration was supplied.
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+      member: ENMovieGenreEntity
+      start: 15134
+      end: 19112
+      start_line: 415
+      end_line: 523
+  - id: STE-001-002
+    name: PersonRole
+    module: MOD-001
+    entity_ref: ENT-001-005
+    values: []
+    limitation: Static record values are resolved by runtime metadata/database reads; no literal value enumeration was supplied.
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+      member: ENPersonRoleEntity
+      start: 13185
+      end: 17138
+      start_line: 374
+      end_line: 481

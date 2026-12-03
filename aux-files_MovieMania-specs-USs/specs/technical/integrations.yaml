@@ -1,0 +1,61 @@
+integrations:
+  - id: INT-001
+    name: Embedded spreadsheet input
+    type: resource_boundary
+    protocol: spreadsheet
+    modules_consuming:
+      - MOD-001
+    source_action: ACT-001-001
+    resource_arguments:
+      - '"bin2\\hidden_resources\\OSMDb_Coremodule\\Movies.xlsx"'
+      - '"bin2\\hidden_resources\\OSMDb_Coremodule\\Movies.xlsx"'
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapMovies.cs
+      member: ActionBootstrapMovies
+      start: 3542
+      end: 3694
+      start_line: 71
+      end_line: 71
+    confidence: high
+    limitations:
+      - Workbook rows are not decoded from binary resources.
+  - id: INT-002
+    name: Embedded spreadsheet input
+    type: resource_boundary
+    protocol: spreadsheet
+    modules_consuming:
+      - MOD-001
+    source_action: ACT-001-002
+    resource_arguments:
+      - '"bin2\\hidden_resources\\OSMDb_Coremodule\\People.xlsx"'
+      - '"bin2\\hidden_resources\\OSMDb_Coremodule\\People.xlsx"'
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapPersons.cs
+      member: ActionBootstrapPersons
+      start: 3581
+      end: 3733
+      start_line: 71
+      end_line: 71
+    confidence: high
+    limitations:
+      - Workbook rows are not decoded from binary resources.
+  - id: INT-003
+    name: Email dispatch
+    type: platform_service
+    protocol: platform_email
+    modules_consuming:
+      - MOD-001
+    source_action: ACT-001-010
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionSignUp.cs
+      member: ActionSignUp
+      start: 3989
+      end: 4059
+      start_line: 89
+      end_line: 89
+    confidence: high
+    limitations:
+      - Dispatch is visible; delivery, transport configuration and template resource contents require runtime/binary evidence.
+exclusions:
+  - REST serialization records and generated screen service endpoints are not evidence of an external REST business integration.
+  - AbstractProcess and AbstractProcessActivity are runtime base classes, not business processes.

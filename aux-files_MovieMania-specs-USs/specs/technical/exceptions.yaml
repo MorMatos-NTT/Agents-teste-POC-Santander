@@ -1,0 +1,217 @@
+exceptions:
+  - id: EXC-001-001
+    name: ExcptNotOSMDbAdmin
+    module: MOD-001
+    source_file: docs/outsystems-exports/OSMDb_Coremodule.v1/Exceptions.NotOSMDbAdmin.cs
+    members:
+      - kind: ClassDeclaration
+        name: ExcptNotOSMDbAdmin
+        owner: null
+        member: null
+        span:
+          start: 175
+          end: 486
+          start_line: 8
+          end_line: 20
+        type: null
+        modifiers: public
+        attributes: []
+        signature: null
+        bases:
+          - NotRegisteredException
+        value: null
+        body: null
+        documentation:
+          - "/// <summary>\r
+
+            /// User Defined Exception class: NotOSMDbAdmin\r
+
+            /// </summary>\r\n"
+      - kind: ConstructorDeclaration
+        name: ExcptNotOSMDbAdmin
+        owner: ExcptNotOSMDbAdmin
+        member: null
+        span:
+          start: 325
+          end: 388
+          start_line: 13
+          end_line: 14
+        type: null
+        modifiers: public
+        attributes: []
+        signature:
+          - name: message
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 352
+              end: 366
+              start_line: 13
+              end_line: 13
+        bases: null
+        value: null
+        body: "{}"
+        documentation:
+          - "/// <summary>\r
+
+            /// User Defined Exception (NotOSMDbAdmin) constructor:\r
+
+            /// </summary>\r\n"
+      - kind: Parameter
+        name: message
+        owner: ExcptNotOSMDbAdmin
+        member: ExcptNotOSMDbAdmin
+        span:
+          start: 352
+          end: 366
+          start_line: 13
+          end_line: 13
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: GetUniqueName
+        owner: ExcptNotOSMDbAdmin
+        member: null
+        span:
+          start: 392
+          end: 481
+          start_line: 16
+          end_line: 18
+        type: string
+        modifiers: public override
+        attributes: []
+        signature: []
+        bases: null
+        value: null
+        body: "{\r
+
+          \    return \"OSMDb_Coremodule.NotOSMDbAdmin\";\r
+
+          }"
+        documentation: []
+    calls: []
+    conditions: []
+    assignments: []
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Exceptions.NotOSMDbAdmin.cs
+      member: ExcptNotOSMDbAdmin
+      start: 175
+      end: 486
+      start_line: 8
+      end_line: 20
+    unique_name_expression: '"OSMDb_Coremodule.NotOSMDbAdmin"'
+  - id: EXC-002-001
+    name: ExcptNotOSMDbAdmin
+    module: MOD-002
+    source_file: docs/outsystems-exports/MovieMania.v10/Exceptions.NotOSMDbAdmin.cs
+    members:
+      - kind: ClassDeclaration
+        name: ExcptNotOSMDbAdmin
+        owner: null
+        member: null
+        span:
+          start: 169
+          end: 480
+          start_line: 8
+          end_line: 20
+        type: null
+        modifiers: public
+        attributes: []
+        signature: null
+        bases:
+          - NotRegisteredException
+        value: null
+        body: null
+        documentation:
+          - "/// <summary>\r
+
+            /// User Defined Exception class: NotOSMDbAdmin\r
+
+            /// </summary>\r\n"
+      - kind: ConstructorDeclaration
+        name: ExcptNotOSMDbAdmin
+        owner: ExcptNotOSMDbAdmin
+        member: null
+        span:
+          start: 319
+          end: 382
+          start_line: 13
+          end_line: 14
+        type: null
+        modifiers: public
+        attributes: []
+        signature:
+          - name: message
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 346
+              end: 360
+              start_line: 13
+              end_line: 13
+        bases: null
+        value: null
+        body: "{}"
+        documentation:
+          - "/// <summary>\r
+
+            /// User Defined Exception (NotOSMDbAdmin) constructor:\r
+
+            /// </summary>\r\n"
+      - kind: Parameter
+        name: message
+        owner: ExcptNotOSMDbAdmin
+        member: ExcptNotOSMDbAdmin
+        span:
+          start: 346
+          end: 360
+          start_line: 13
+          end_line: 13
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: GetUniqueName
+        owner: ExcptNotOSMDbAdmin
+        member: null
+        span:
+          start: 386
+          end: 475
+          start_line: 16
+          end_line: 18
+        type: string
+        modifiers: public override
+        attributes: []
+        signature: []
+        bases: null
+        value: null
+        body: "{\r
+
+          \    return \"OSMDb_Coremodule.NotOSMDbAdmin\";\r
+
+          }"
+        documentation: []
+    calls: []
+    conditions: []
+    assignments: []
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/Exceptions.NotOSMDbAdmin.cs
+      member: ExcptNotOSMDbAdmin
+      start: 169
+      end: 480
+      start_line: 8
+      end_line: 20
+    unique_name_expression: '"OSMDb_Coremodule.NotOSMDbAdmin"'

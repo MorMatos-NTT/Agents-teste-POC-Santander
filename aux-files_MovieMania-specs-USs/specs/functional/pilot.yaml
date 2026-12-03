@@ -1,0 +1,176 @@
+schema_version: 1
+status: source_reviewed_runtime_unverified
+source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+evidence:
+  - id: EV-P-001
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionSignUp.cs
+    symbol: ActionSignUp
+    start: public static void ActionSignUp(
+    end: public static class FuncActionSignUp
+    contains: [ExtendedActions.CreateUser, 'BuiltInFunction.GeneratePassword (6, true)', EmailProcessor.SendEmail, result.outParamrotp]
+  - id: EV-P-002
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Otp.mvc.js
+    symbol: Controller.prototype._validateOtpOnClick$Action
+    start: Controller.prototype._validateOtpOnClick$Action = function
+    end: Controller.prototype._onInitialize$Action = function
+    contains: [model.variables.userOtpVar === model.variables.otpIn, Otp Verified Successfully, Invalid OTP]
+  - id: EV-P-003
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionUserMovieRatingCreateOrUpdate.cs
+    symbol: ActionUserMovieRatingCreateOrUpdate
+    start: public static void ActionUserMovieRatingCreateOrUpdate(
+    end: public static class FuncActionUserMovieRatingCreateOrUpdate
+    contains: [Functions.ssCheckRegisteredRole, ExtendedActions.CreateOrUpdateUserMovieRating, DatabaseAccess.RollbackAllTransactions, result.outParamUserMovieRatingId = localVars.inParamUserMovieRating.ssId]
+  - id: EV-P-004
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapMovies.cs
+    symbol: ActionBootstrapMovies and query/import helpers
+    start: public static void ActionBootstrapMovies(
+    end: outParamOut = (RLExcel_MoviesRecordList)tmp;
+    contains: [localVars.queryResGetMovies_outParamList.Empty, ExtendedActions.CreateMovie, reader.DataTypesValid, Error - Empty (0 bytes) excel file received.]
+journeys:
+  - id: PILOT-J-001
+    name: Register and compare confirmation code
+    actor: Prospective account holder
+    preconditions: [Registration caller supplies a user record.]
+    inputs: [User record, Entered code, Navigation code input]
+    outcomes: [User creation precedes code dispatch., Code comparison can navigate to sign-in.]
+    evidence_refs: [EV-P-001, EV-P-002]
+    steps:
+      - description: Encrypt the supplied password and create the user.
+        evidence_refs: [EV-P-001]
+      - description: Generate a code, request email dispatch and return the code to the caller.
+        evidence_refs: [EV-P-001]
+      - description: Compare entered code with navigation input and navigate to Login only on equality and valid form.
+        evidence_refs: [EV-P-002]
+  - id: PILOT-J-002
+    name: Persist a movie rating
+    actor: Registered user
+    preconditions: [Caller supplies a rating record.]
+    inputs: [Rating record]
+    outcomes: [A registered caller reaches the persistence operation., A rejected caller receives failure outputs.]
+    evidence_refs: [EV-P-003]
+    steps:
+      - description: Check Registered before persisting and return success or handle NotRegistered with rollback.
+        evidence_refs: [EV-P-003]
+  - id: PILOT-J-003
+    name: Populate an empty movie catalogue
+    actor: Background execution
+    preconditions: [Movie bootstrap action is invoked.]
+    inputs: [Embedded workbook resource]
+    outcomes: [Import is attempted only if the movie query is empty.]
+    evidence_refs: [EV-P-004]
+    steps:
+      - description: Test table emptiness, read the Movie table from the workbook, validate column types and create each row.
+        evidence_refs: [EV-P-004]
+rules:
+  - id: PILOT-R-001
+    journey: PILOT-J-001
+    description: User creation occurs before email dispatch and code comparison; the code is returned to the client.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: investigate
+    ambiguity_refs: [PILOT-Q-001]
+    evidence_refs: [EV-P-001, EV-P-002]
+  - id: PILOT-R-002
+    journey: PILOT-J-002
+    description: Registered permission is checked; both success and handled rejection return the input rating ID.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: investigate
+    ambiguity_refs: [PILOT-Q-002]
+    evidence_refs: [EV-P-003]
+  - id: PILOT-R-003
+    journey: PILOT-J-003
+    description: Nonempty movie data skips the import; empty or incompatible workbook content raises an exception.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: preserve_candidate
+    ambiguity_refs: [PILOT-Q-003]
+    evidence_refs: [EV-P-004]
+scenarios:
+  - id: PILOT-S-001
+    name: Matching code
+    journey: PILOT-J-001
+    given: The OTP form is valid.
+    when: Entered code equals the navigation code input.
+    then: Success feedback is shown and navigation goes to Login; no activation write is present in this handler.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: investigate
+    ambiguity_refs: [PILOT-Q-001]
+    evidence_refs: [EV-P-002]
+  - id: PILOT-S-002
+    name: Mismatching code
+    journey: PILOT-J-001
+    given: The OTP form is valid.
+    when: Entered code differs from the navigation input.
+    then: Invalid OTP feedback is shown without success navigation.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: preserve_candidate
+    ambiguity_refs: []
+    evidence_refs: [EV-P-002]
+  - id: PILOT-S-003
+    name: Registered rating
+    journey: PILOT-J-002
+    given: Registered permission succeeds.
+    when: Rating persistence succeeds.
+    then: Success is true and the input ID is returned, not the newly saved-ID variable.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: investigate
+    ambiguity_refs: [PILOT-Q-002]
+    evidence_refs: [EV-P-003]
+  - id: PILOT-S-004
+    name: Rejected rating
+    journey: PILOT-J-002
+    given: Registered permission fails.
+    when: The rating action is invoked.
+    then: NotRegistered is handled with rollback and failure outputs; the persistence call is not reached.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: preserve_candidate
+    ambiguity_refs: []
+    evidence_refs: [EV-P-003]
+  - id: PILOT-S-005
+    name: Initial import
+    journey: PILOT-J-003
+    given: The movie query is empty and a valid workbook is available.
+    when: Bootstrap executes.
+    then: Each converted row supplies title, year, plot summary, gross takings and DVD availability to CreateMovie.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: preserve_candidate
+    ambiguity_refs: [PILOT-Q-003]
+    evidence_refs: [EV-P-004]
+  - id: PILOT-S-006
+    name: Existing movies
+    journey: PILOT-J-003
+    given: The movie query returns at least one record.
+    when: Bootstrap executes.
+    then: Workbook conversion and row creation are skipped.
+    confidence: high
+    evidence_kind: direct
+    migration_disposition: preserve_candidate
+    ambiguity_refs: []
+    evidence_refs: [EV-P-004]
+ambiguities:
+  - id: PILOT-Q-001
+    severity: high
+    description: Client-side code comparison is not evidence of secure server-side account verification.
+    decision: Review intended activation, expiry, attempt limits and code handling before target implementation.
+    evidence_refs: [EV-P-001, EV-P-002]
+  - id: PILOT-Q-002
+    severity: medium
+    description: Returning the input rating ID may leave a newly created record unidentified to its caller.
+    decision: Review the saved-ID contract; do not silently preserve or fix the suspected defect.
+    evidence_refs: [EV-P-003]
+  - id: PILOT-Q-003
+    severity: medium
+    description: Seed row contents and production scheduling are not established by this source walkthrough.
+    decision: Obtain resource and operational evidence before accepting import equivalence.
+    evidence_refs: [EV-P-004]
+limitations:
+  - This is a bounded source pilot, not a complete application specification or canonical user-journey package.
+  - No scenarios were executed against the original application.
+  - Database transactions, external identity, email delivery and resource payloads remain boundaries.
+  - Observed behaviour and suspected defects are not approved target requirements.

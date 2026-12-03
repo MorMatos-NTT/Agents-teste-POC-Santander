@@ -1,0 +1,26 @@
+status: pending_human_review
+state_models:
+  - id: SM-001
+    name: Registration observations
+    description: The observed sequence is submitted active user record then user creation then code dispatch then client comparison. No persisted pending-verification-to-active transition is established.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-P-001
+      - EV-P-002
+    technical_refs:
+      - ENT-001-006
+  - id: SM-002
+    name: Rating observations
+    description: A supplied rating record reaches create-or-update under Registered permission; returned ID and unspecified uniqueness prevent claiming a complete new-to-existing lifecycle contract.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-022
+    technical_refs:
+      - ENT-001-007

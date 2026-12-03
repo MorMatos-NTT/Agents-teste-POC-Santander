@@ -1,0 +1,49 @@
+site_properties:
+  - id: SPR-001-001
+    name: TenantId
+    module: MOD-001
+    key_expression: ObjectKey.Parse("LrxFF5jae02Jqp9fGtVUtw")
+    runtime_value: null
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/SitePropertyKeys.cs
+      member: TenantId
+      start: 132
+      end: 184
+      start_line: 5
+      end_line: 5
+  - id: SPR-001-002
+    name: TenantName
+    module: MOD-001
+    key_expression: ObjectKey.Parse("wDJKNs2VXUOTQMnrM0CCaw")
+    runtime_value: null
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/SitePropertyKeys.cs
+      member: TenantName
+      start: 211
+      end: 265
+      start_line: 6
+      end_line: 6
+  - id: SPR-002-001
+    name: TenantId
+    module: MOD-002
+    key_expression: ObjectKey.Parse("LrxFF5jae02Jqp9fGtVUtw")
+    runtime_value: null
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/SitePropertyKeys.cs
+      member: TenantId
+      start: 126
+      end: 178
+      start_line: 5
+      end_line: 5
+  - id: SPR-002-002
+    name: TenantName
+    module: MOD-002
+    key_expression: ObjectKey.Parse("wDJKNs2VXUOTQMnrM0CCaw")
+    runtime_value: null
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/SitePropertyKeys.cs
+      member: TenantName
+      start: 205
+      end: 259
+      start_line: 6
+      end_line: 6

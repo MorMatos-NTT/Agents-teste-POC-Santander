@@ -1,0 +1,20 @@
+status: passed_with_explicit_boundaries
+checks:
+  - All manifest modules represented
+  - All graph endpoints resolve
+  - Every edge retains source evidence
+  - Navigation derived from client AST
+  - No absent-caller dead-code claims
+statistics:
+  modules: 2
+  owned_entities: 6
+  external_entities: 33
+  actions: 32
+  screens: 9
+  web_blocks: 10
+  timers: 2
+  graph_nodes: 6311
+  graph_edges: 2152
+  navigation_edges: 26
+  unresolved_call_boundaries: 1034
+  possibly_unreachable: 13

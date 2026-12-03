@@ -1,0 +1,210 @@
+entry_points:
+  - ref: SCR-002-001
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-002
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-003
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-004
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-005
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-006
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-007
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-008
+    reason: URL declared in owning module metadata
+  - ref: SCR-002-009
+    reason: URL declared in owning module metadata
+  - ref: TMR-001-001
+    reason: Platform timer; schedule runtime-dependent
+  - ref: TMR-001-002
+    reason: Platform timer; schedule runtime-dependent
+reachable_elements:
+  - ref: ACT-001-001
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-002
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-003
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-004
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-006
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-007
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-008
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-009
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-010
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-011
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-001-012
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-001
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-004
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-007
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-008
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-011
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-012
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-014
+    classification: STATICALLY_REACHABLE
+  - ref: ACT-002-018
+    classification: STATICALLY_REACHABLE
+possibly_unreachable_elements:
+  - element:
+      ref: ACT-001-005
+      name: OnBeginWebRequest
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-001-013
+      name: User_Login
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-002
+      name: DoLogout
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-003
+      name: EncryptPassword
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-005
+      name: OnBeginWebRequest
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-006
+      name: OnSessionStart
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-009
+      name: Regex_Replace
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-010
+      name: Regex_Search
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-013
+      name: TogglePassword
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-015
+      name: User_GetName
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-016
+      name: User_GetUnifiedLoginUrl
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-017
+      name: User_GetUnifiedLogoutUrl
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+  - element:
+      ref: ACT-002-019
+      name: User_Logout
+    classification: POSSIBLY_UNREACHABLE
+    confidence: low
+    recommendation:
+      candidate_for_removal: false
+      requires_human_review: true
+    reason: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+unreachable_elements: []
+unused_web_blocks:
+  - element:
+      ref: BLK-002-005
+      name: LayoutBase
+    classification: NO_STATIC_BLOCK_REFERENCE
+    confidence: medium
+    is_empty_stub: false
+    reason: No getBlocks reference in owned scripts; rendered widgets still retained, external use unknown.
+    candidate_for_removal: false
+  - element:
+      ref: BLK-002-006
+      name: LayoutBaseSection
+    classification: NO_STATIC_BLOCK_REFERENCE
+    confidence: medium
+    is_empty_stub: false
+    reason: No getBlocks reference in owned scripts; rendered widgets still retained, external use unknown.
+    candidate_for_removal: false
+  - element:
+      ref: BLK-002-008
+      name: LayoutSideMenu
+    classification: NO_STATIC_BLOCK_REFERENCE
+    confidence: medium
+    is_empty_stub: false
+    reason: No getBlocks reference in owned scripts; rendered widgets still retained, external use unknown.
+    candidate_for_removal: false
+dead_code_branches: []
+limitations:
+  - No deletion recommendations follow from absent callers.
+  - Only literal true/false branches are classified as dead.

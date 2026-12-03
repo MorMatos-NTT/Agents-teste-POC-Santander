@@ -1,0 +1,1490 @@
+schema_version: 1
+status: pending_human_review
+source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+external_domain_entities:
+  - ENT-001-006
+assessment:
+  server_actions_syntax_reconciled: 32
+  server_actions_call_evidence_assessed: 32
+  screens_assessed: 9
+  owned_entity_records: 6
+  external_domain_records: 1
+  background_timers: 2
+  bpt_processes: 0
+  method: Full syntax inventories plus selected complete business bodies, screen handlers, permission checks and query predicates.
+  boundary: Functional associations are not exhaustive execution-path verification; source-level gaps remain below.
+  infrastructure_disposition: Lifecycle stubs, forwarding actions, regex adapters, password visibility and generated platform methods remain technical evidence, not independent business capabilities.
+evidence:
+  - id: EV-F-001
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+    symbol: Controller.prototype._login$Action
+    start: Controller.prototype._login$Action = function
+    end: Controller.prototype._onClick$Action = function
+    contains:
+      - controller.doLogin$ServerAction
+      - MovieManiaClientVariables.getLastURL()
+      - allExceptionsVar.value.exceptionMessageAttr
+  - id: EV-F-002
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+    symbol: Controller.prototype._signupOnClick$Action
+    start: Controller.prototype._signupOnClick$Action = function
+    end: Controller.prototype.onClick2$Action = function
+    contains:
+      - Phone No must be 10 digits
+      - controller.signUpValidation$ServerAction
+      - model.variables.userVar.is_ActiveAttr = true
+      - OSMDb_CoremoduleController.default.signUp$Action
+  - id: EV-F-003
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.SignUp.mvc.js
+    symbol: Controller.prototype._signupOnClick$Action
+    start: Controller.prototype._signupOnClick$Action = function
+    end: Controller.prototype._onInitialize$Action = function
+    contains:
+      - model.variables.userVar.is_ActiveAttr = true
+      - controller.signUp$ServerAction
+      - signUpVar.value.rotpOut
+  - id: EV-F-004
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionSignUpValidation.cs
+    symbol: ActionSignUpValidation
+    start: public static void ActionSignUpValidation(
+    end: public static class FuncActionSignUpValidation
+    contains:
+      - localVars.inParamName
+      - localVars.inParamEmail
+      - localVars.inParamUname
+      - localVars.inParamPassword
+      - true, false, false
+  - id: EV-F-005
+    path: docs/outsystems-exports/MovieMania.v10/Actions.ActionDoLogin.cs
+    symbol: ActionDoLogin
+    start: public static void ActionDoLogin(
+    end: public static class FuncActionDoLogin
+    contains:
+      - Actions.ActionUser_Login
+  - id: EV-F-006
+    path: docs/outsystems-exports/MovieMania.v10/Actions.ActionDoLogout.cs
+    symbol: ActionDoLogout
+    start: public static void ActionDoLogout(
+    end: public static class FuncActionDoLogout
+    contains:
+      - Actions.ActionUser_GetUnifiedLogoutUrl
+      - Actions.ActionUser_Logout
+      - Actions.ActionUser_GetUnifiedLoginUrl
+  - id: EV-F-007
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+    symbol: Controller.prototype._forgotPassword$Action
+    start: Controller.prototype._forgotPassword$Action = function
+    end: Controller.prototype._login$Action = function
+    contains:
+      - controller.ensureControllerAlive("ForgotPassword")
+  - id: EV-F-008
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.InvalidPermissions.mvc.js
+    symbol: View render permission feedback and actions
+    start: var getTranslation = View.getTranslation;
+    end: define("MovieMania.Common.InvalidPermissions.mvc$controller"
+    contains:
+      - Please contact your system administrator.
+      - Go Back
+      - OS.Navigation.navigateBack(null)
+      - OS.BuiltinFunctions.nullIdentifier()
+  - id: EV-F-009
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_MovieDetail_Controller.cs
+    symbol: CheckPermissions
+    start: public static void CheckPermissions(HeContext heContext)
+    end: static MovieMania_MainFlow_MovieDetail_Controller()
+    contains:
+      - ExtendedActions.CheckRegisteredRole
+      - ExtendedActions.CheckOSMDbAdminRole
+      - OSMDbAdmin role required
+  - id: EV-F-010
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.Movies.mvc.js
+    symbol: Sorting, pagination and input-change handlers
+    start: Controller.prototype._onSort$Action = function
+    end: Controller.prototype.onSort$Action = function
+    contains:
+      - model.variables.tableSortVar
+      - model.variables.startIndexVar
+      - controller.movie$AggrRefresh
+  - id: EV-F-011
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_Movies_ScreenModel.cs
+    symbol: datasetMovie predicate and ordering
+    start: public static RLMovieRecordList datasetMovie (
+    end: sqlCountCmd.CommandText = sqlCount;
+    contains:
+      - qpstKeywordSearch
+      - qpinMovie_MovieGenreId
+      - qpstTableSort
+      - "[ENMOVIE].[TITLE] = N"
+      - "[ENMOVIE].[PLOTSUMMARY] = N"
+  - id: EV-F-012
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+    symbol: Rating and movie-save handlers
+    start: Controller.prototype._starDisplayBlockStarClicked$Action = function
+    end: Controller.prototype.starDisplayBlockStarClicked$Action = function
+    contains:
+      - controller.userMovieRatingCreateOrUpdate$ServerAction
+      - controller.getAverageRating$AggrRefresh
+      - Value Cannot be less than 0
+      - Value should 0 for unreleased movie
+      - controller.movieCreateorUpdate$ServerAction
+  - id: EV-F-013
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionMovieCreateorUpdate.cs
+    symbol: ActionMovieCreateorUpdate
+    start: public static void ActionMovieCreateorUpdate(
+    end: public static class FuncActionMovieCreateorUpdate
+    contains:
+      - ExtendedActions.CreateOrUpdateMovie
+  - id: EV-F-014
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_Person_ScreenModel.cs
+    symbol: datasetGetPeople query
+    start: public static RLPersonRecordList datasetGetPeople (
+    end: sqlCmd.CommandText = sql;
+    contains:
+      - FROM {Person}
+      - orderByBuilder.ToString()
+      - whereBuilder.ToString()
+  - id: EV-F-015
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.PersonDetails.mvc.js
+    symbol: Controller.prototype._saveOnClick$Action
+    start: Controller.prototype._saveOnClick$Action = function
+    end: Controller.prototype.saveOnClick$Action = function
+    contains:
+      - DOB cannot be in future
+      - DOB cannot be greater than DOD
+      - 1900-01-01
+      - controller.personCreateOrUpdate$ServerAction
+      - Person Updated Successfully
+  - id: EV-F-016
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionPersonCreateOrUpdate.cs
+    symbol: ActionPersonCreateOrUpdate
+    start: public static void ActionPersonCreateOrUpdate(
+    end: public static class FuncActionPersonCreateOrUpdate
+    contains:
+      - ExtendedActions.CreateOrUpdatePerson
+  - id: EV-F-017
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.AddCastAndCrew.mvc.js
+    symbol: Controller.prototype._saveOnClick$Action
+    start: Controller.prototype._saveOnClick$Action = function
+    end: Controller.prototype.saveOnClick$Action = function
+    contains:
+      - model.variables.personMovieRoleVar.movieIdAttr = model.variables.movieIdIn
+      - controller.personMovieRoleCreateOrUpdate$ServerAction
+      - personMovieRoleCreateOrUpdateVar.value.isSuccessOut
+  - id: EV-F-018
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionPersonMovieRoleCreateOrUpdate.cs
+    symbol: ActionPersonMovieRoleCreateOrUpdate
+    start: public static void ActionPersonMovieRoleCreateOrUpdate(
+    end: public static class FuncActionPersonMovieRoleCreateOrUpdate
+    contains:
+      - Functions.ssCheckOSMDbAdminRole
+      - ExtendedActions.CreateOrUpdatePersonMovieRole
+      - User Dont Have Access
+      - DatabaseAccess.RollbackAllTransactions
+  - id: EV-F-019
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapPersons.cs
+    symbol: ActionBootstrapPersons and query/import helpers
+    start: public static void ActionBootstrapPersons(
+    end: outParamOut = (RLExcel_PeopleRecordList)tmp;
+    contains:
+      - localVars.queryResGetPersons_outParamList.Empty
+      - ExtendedActions.CreatePerson
+      - reader.DataTypesValid
+  - id: EV-F-020
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/TimerBootstrapMovies.cs
+    symbol: Schedule
+    start: public static string Schedule {
+    end: Invalid schedule pattern for BootstrapMovies timer
+    contains:
+      - DBRuntimePlatform.Instance.GetTimerSchedule
+  - id: EV-F-021
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/TimerBootstrapPersons.cs
+    symbol: Schedule
+    start: public static string Schedule {
+    end: Invalid schedule pattern for BootstrapPersons timer
+    contains:
+      - DBRuntimePlatform.Instance.GetTimerSchedule
+  - id: EV-F-022
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_MovieDetail_ScreenModel.cs
+    symbol: datasetGetUserMovieRatingsByUserId predicate
+    start: public static RLUserMovieRatingRecordList datasetGetUserMovieRatingsByUserId (
+    end: sqlCmd.CommandText = sql;
+    contains:
+      - "[ENUSERMOVIERATING].[USERID"
+      - "[ENUSERMOVIERATING].[MOVIEID"
+  - id: EV-F-024
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionRegex_Search.cs
+    symbol: Regex adapter
+    start: RssExtensionText.MssRegex_Search(
+    contains: []
+actors:
+  - id: ACT-F-001
+    name: Visitor
+    description: Uses sign-in, registration, confirmation and anonymous access-denied navigation.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-001
+      - EV-F-002
+      - EV-P-002
+      - EV-F-008
+    technical_refs:
+      - SCR-002-001
+      - SCR-002-002
+      - SCR-002-003
+      - SCR-002-004
+  - id: ACT-F-002
+    name: Registered user
+    description: Uses Registered-gated catalogue screens and submits ratings subject to the core role check.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+      - EV-P-003
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-012
+  - id: ACT-F-003
+    name: Catalogue administrator
+    description: Has the OSMDbAdmin role used for cast and crew updates and server screen access.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+      - EV-F-018
+    technical_refs:
+      - ROL-001-001
+      - ROL-002-001
+      - ACT-001-008
+  - id: ACT-F-004
+    name: Background scheduler
+    description: Invokes movie and person population outside screen workflows; this is a system actor rather than a user role.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+      - EV-F-020
+      - EV-F-021
+    technical_refs:
+      - TMR-001-001
+      - TMR-001-002
+capabilities:
+  - id: CAP-001
+    name: Sign in
+    description: Submit credentials and remember preference to identity services, then return to the saved URL or application root.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - Sign-in screen is available.
+    inputs:
+      - Username
+      - Password
+      - Remember preference
+    outcome:
+      - Identity login is requested.
+      - Successful completion navigates to LastURL or the application root.
+    failure_outcome:
+      - Handled non-system failures reset executing state and display the exception message.
+      - System exceptions propagate.
+    technical_refs:
+      - SCR-002-003
+      - ACT-002-001
+      - ACT-002-018
+    evidence_refs:
+      - EV-F-001
+      - EV-F-005
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+  - id: CAP-002
+    name: Register an account
+    description: Two registration entry paths submit an active user record, request password encryption and creation, dispatch a generated code, and navigate to confirmation.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - The relevant registration form reports valid.
+    inputs:
+      - Name
+      - Username
+      - Email
+      - Password
+      - Mobile phone
+      - Password confirmation on the embedded path
+    outcome:
+      - User creation precedes code dispatch.
+      - Code is returned to the caller and passed as a navigation input.
+    failure_outcome:
+      - Embedded validation marks invalid fields and prevents creation when the form is invalid.
+      - Server exceptions propagate; durable transaction outcome is not established.
+    technical_refs:
+      - SCR-002-003
+      - SCR-002-004
+      - ACT-001-010
+      - ACT-001-011
+      - ACT-002-011
+      - ACT-002-012
+      - ENT-001-006
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-F-004
+      - EV-P-001
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+      - AMB-F-004
+      - AMB-F-005
+  - id: CAP-003
+    name: Compare registration code
+    description: Compare an entered code with the navigation input in the browser; equality shows success and navigates to sign-in.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - Confirmation form reports valid.
+    inputs:
+      - Entered code
+      - Navigation code input
+    outcome:
+      - Success feedback and Login navigation on equality.
+    failure_outcome:
+      - Invalid OTP feedback on mismatch.
+      - Invalid form does not run the comparison.
+    technical_refs:
+      - SCR-002-002
+    evidence_refs:
+      - EV-P-002
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+  - id: CAP-004
+    name: Browse and filter movies
+    description: Query movies using optional keyword and genre filters, request sort order, and refresh the list on sorting, paging or search input changes.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen access checks pass.
+    inputs:
+      - Keyword
+      - Genre selection
+      - Sort column
+      - Start index
+    outcome:
+      - A query-backed list is refreshed.
+      - Sorting resets the start index; paging supplies a new index.
+    failure_outcome:
+      - Database exceptions propagate through platform handling.
+      - No fabricated empty-state wording is specified.
+    technical_refs:
+      - SCR-002-007
+      - ENT-001-001
+      - ENT-001-002
+    evidence_refs:
+      - EV-F-010
+      - EV-F-011
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-010
+  - id: CAP-005
+    name: Maintain movie details
+    description: Submit the movie record after client gross-takings validation and return to the movie list on success.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen access passes and save is invoked with a valid form.
+    inputs:
+      - Movie record including year and gross takings
+    outcome:
+      - Create-or-update persistence is requested.
+      - Success feedback precedes Movies navigation.
+    failure_outcome:
+      - Negative takings or nonzero takings for a future-year movie invalidate the field.
+      - Persistence errors propagate.
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-004
+      - ACT-002-004
+      - ENT-001-001
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+      - EV-F-009
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-006
+  - id: CAP-006
+    name: Rate a movie
+    description: Refresh the current user/movie rating, submit the selected star value, update local rating state, and refresh the average.
+    actors:
+      - ACT-F-002
+    preconditions:
+      - Screen is accessible and the core action accepts Registered permission.
+    inputs:
+      - Movie ID
+      - Current user ID
+      - Existing rating ID when found
+      - Selected rating
+    outcome:
+      - Rating persistence is requested.
+      - The client applies the returned ID and selected rating and refreshes average data.
+    failure_outcome:
+      - NotRegistered is handled with rollback and failure outputs.
+      - The inspected client handler does not branch on the returned success flag.
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-012
+      - ACT-002-014
+      - ENT-001-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-012
+      - EV-F-022
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-007
+  - id: CAP-007
+    name: Browse people
+    description: Read the people list from a query with no explicit filtering or ordering in its inspected SQL construction.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen access checks pass.
+    inputs:
+      - Screen load
+    outcome:
+      - Person records are returned for the list.
+    failure_outcome:
+      - Database failures propagate through generated query handling.
+    technical_refs:
+      - SCR-002-006
+      - ENT-001-003
+    evidence_refs:
+      - EV-F-014
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+      - AMB-F-011
+  - id: CAP-008
+    name: Maintain person details
+    description: Validate dates in the client, submit the person record and return to the people list after successful persistence.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Screen is accessible and the form reports valid after date checks.
+    inputs:
+      - Person ID
+      - Name
+      - Surname
+      - Birth date
+      - Death date
+    outcome:
+      - Create-or-update persistence is requested.
+      - Success feedback and Person navigation follow.
+    failure_outcome:
+      - Birth today or later invalidates the date field.
+      - Birth after a non-sentinel death date invalidates the date field.
+      - Persistence errors propagate.
+    technical_refs:
+      - SCR-002-008
+      - ACT-001-007
+      - ACT-002-007
+      - ENT-001-003
+    evidence_refs:
+      - EV-F-015
+      - EV-F-016
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+      - AMB-F-012
+  - id: CAP-009
+    name: Assign cast and crew
+    description: Associate a person and role with the input movie; core persistence requires administrator permission.
+    actors:
+      - ACT-F-003
+    preconditions:
+      - Form is valid and administrator permission is available.
+    inputs:
+      - Movie ID
+      - Person-role association record
+    outcome:
+      - Movie input is assigned to the association and create-or-update is called.
+      - Success feedback is shown and navigation returns to MovieDetail.
+    failure_outcome:
+      - Core permission failure rolls back and returns a failure message.
+      - The client shows warning feedback but still returns to MovieDetail.
+    technical_refs:
+      - SCR-002-005
+      - ACT-001-008
+      - ACT-002-008
+      - ENT-001-004
+      - ENT-001-005
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+    confidence: high
+    ambiguities:
+      - AMB-F-013
+  - id: CAP-010
+    name: Populate initial catalogue data
+    description: Independent movie and person background actions populate only empty tables from embedded spreadsheets.
+    actors:
+      - ACT-F-004
+    preconditions:
+      - The relevant action is invoked and its table query is empty.
+    inputs:
+      - Movie workbook
+      - People workbook
+    outcome:
+      - Movies import five fields per row.
+      - People import four fields per row.
+      - Nonempty tables are left untouched by these imports.
+    failure_outcome:
+      - Empty workbook bytes and invalid column types raise errors.
+      - Atomicity and retry results are not established by these business bodies.
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+      - TMR-001-001
+      - TMR-001-002
+      - ENT-001-001
+      - ENT-001-003
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+      - EV-F-020
+      - EV-F-021
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+  - id: CAP-011
+    name: Sign out
+    description: Prefer a supplied unified logout URL; otherwise perform local logout and request a unified login URL for redirection.
+    actors:
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Logout is requested.
+    inputs:
+      - Runtime identity URL configuration and return context
+    outcome:
+      - Unified logout URL is returned when available.
+      - Otherwise local logout is requested and a login URL or empty redirect is returned.
+    failure_outcome:
+      - Identity-service exceptions propagate.
+    technical_refs:
+      - ACT-002-002
+      - ACT-002-016
+      - ACT-002-017
+      - ACT-002-019
+    evidence_refs:
+      - EV-F-006
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+  - id: CAP-012
+    name: Explain denied access
+    description: Display permission-denied guidance, a back action and an anonymous-only sign-in action.
+    actors:
+      - ACT-F-001
+      - ACT-F-002
+      - ACT-F-003
+    preconditions:
+      - Access-denied screen is displayed.
+    inputs:
+      - Current user identity and navigation history
+    outcome:
+      - Guidance tells the user to contact an administrator.
+      - Back invokes browser navigation; anonymous users can navigate to Login.
+    failure_outcome:
+      - No-history behaviour of navigateBack is a runtime boundary.
+    technical_refs:
+      - SCR-002-001
+    evidence_refs:
+      - EV-F-008
+    confidence: high
+    ambiguities: []
+  - id: CAP-013
+    name: Forgotten-password recovery candidate
+    description: A named forgotten-password handler exists, but its inspected body contains instrumentation and no recovery operation; a working recovery feature is unconfirmed.
+    actors:
+      - ACT-F-001
+    preconditions:
+      - The forgotten-password handler is invoked.
+    inputs:
+      - Handler invocation
+    outcome:
+      - No recovery effect is demonstrated in this handler.
+    failure_outcome:
+      - No recovery success or failure contract is demonstrated.
+    technical_refs:
+      - SCR-002-003
+    evidence_refs:
+      - EV-F-007
+    confidence: low
+    ambiguities:
+      - AMB-F-009
+business_rules:
+  - id: BR-001
+    type: navigation_rule
+    description: Successful sign-in uses LastURL when nonempty and otherwise the application root.
+    capability: CAP-001
+    enforcement_scope: Sign-in client handler after successful server response.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-001
+    technical_refs:
+      - SCR-002-003
+  - id: BR-002
+    type: validation_rule
+    description: Embedded registration accepts mobile phone length zero or ten; the inspected condition is not a digit-only test.
+    capability: CAP-002
+    enforcement_scope: Embedded Login registration client path.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+    technical_refs:
+      - SCR-002-003
+  - id: BR-003
+    type: validation_rule
+    description: Name uses pattern '^[a-zA-Z]*$'; email uses '^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$'; username uses '^[A-Za-z]'. All calls pass IgnoreCase true. Empty-name rejection is not supplied by the name regex alone.
+    capability: CAP-002
+    enforcement_scope: Validation helper outputs consumed by embedded registration; not invoked by the core create-user action.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+      - AMB-F-005
+    evidence_refs:
+      - EV-F-004
+      - EV-F-002
+    technical_refs:
+      - ACT-001-011
+  - id: BR-004
+    type: validation_rule
+    description: Password search uses ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$ with IgnoreCase true. Do not equate the UI uppercase/lowercase message with proven case-sensitive enforcement.
+    capability: CAP-002
+    enforcement_scope: Validation helper and external regex adapter; not a universal persistence invariant.
+    confidence: high
+    ambiguities:
+      - AMB-F-005
+    evidence_refs:
+      - EV-F-004
+      - EV-F-024
+    technical_refs:
+      - ACT-001-011
+      - ACT-001-009
+  - id: BR-005
+    type: validation_rule
+    description: Embedded registration marks password confirmation invalid when it differs from the password and creates only when Form1 is valid.
+    capability: CAP-002
+    enforcement_scope: Login registration client handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+    technical_refs:
+      - SCR-002-003
+  - id: BR-006
+    type: observed_security_behaviour
+    description: Both registration paths assign active true and creation time before calling registration; the core action creates the user before dispatching and returning the generated code.
+    capability: CAP-002
+    enforcement_scope: Inspected registration client and core action order; durable activation semantics not proven.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-P-001
+    technical_refs:
+      - ACT-001-010
+  - id: BR-007
+    type: validation_rule
+    description: A valid confirmation form compares entered code with a navigation input; equality navigates to Login and mismatch displays Invalid OTP.
+    capability: CAP-003
+    enforcement_scope: Browser confirmation handler only; no server activation write or expiry check in this handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-P-002
+    technical_refs:
+      - SCR-002-002
+  - id: BR-008
+    type: permission_rule
+    description: MovieDetail server CheckPermissions accepts Registered or OSMDbAdmin; if both checks fail it throws ExcptNotOSMDbAdmin with message OSMDbAdmin role required.
+    capability: CAP-005
+    enforcement_scope: MovieDetail generated server screen permission check
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+    technical_refs:
+      - SCR-002-009
+      - ROL-002-001
+  - id: BR-009
+    type: validation_rule
+    description: Movie save rejects gross takings below zero and requires exactly zero when the release year is later than the current year.
+    capability: CAP-005
+    enforcement_scope: MovieDetail client save; the core action delegates to persistence without these checks.
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-004
+  - id: BR-010
+    type: validation_rule
+    description: Person save rejects birth dates greater than or equal to today although its message mentions only future dates.
+    capability: CAP-008
+    enforcement_scope: PersonDetails client save only.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-015
+      - EV-F-016
+    technical_refs:
+      - SCR-002-008
+  - id: BR-011
+    type: validation_rule
+    description: Person save rejects birth after death unless death formats as 1900-01-01; equality is not rejected by this comparison.
+    capability: CAP-008
+    enforcement_scope: PersonDetails client save only.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+    technical_refs:
+      - SCR-002-008
+  - id: BR-012
+    type: permission_rule
+    description: Cast/crew persistence requires Functions.ssCheckOSMDbAdminRole; failure raises ExcptNotOSMDbAdmin with User Dont Have Access and is handled with rollback and IsSuccess false.
+    capability: CAP-009
+    enforcement_scope: Core person/movie/role action.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-018
+    technical_refs:
+      - ACT-001-008
+      - ROL-001-001
+  - id: BR-013
+    type: navigation_rule
+    description: Cast/crew save displays success or warning according to IsSuccess and navigates back to MovieDetail after either returned outcome.
+    capability: CAP-009
+    enforcement_scope: AddCastAndCrew client save after valid form and normal response.
+    confidence: high
+    ambiguities:
+      - AMB-F-013
+    evidence_refs:
+      - EV-F-017
+    technical_refs:
+      - SCR-002-005
+  - id: BR-014
+    type: permission_rule
+    description: Rating persistence requires Functions.ssCheckRegisteredRole; failure raises NotRegisteredException with You need to be registered to give a rating and is handled with rollback and Success false.
+    capability: CAP-006
+    enforcement_scope: Core rating action.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-P-003
+    technical_refs:
+      - ACT-001-012
+  - id: BR-015
+    type: suspected_defect
+    description: Rating returns the input record ID on both success and handled failure instead of the output ID produced by persistence.
+    capability: CAP-006
+    enforcement_scope: Core rating action output assignments.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+    technical_refs:
+      - ACT-001-012
+  - id: BR-016
+    type: observed_client_behaviour
+    description: After the rating action returns the client assigns the returned ID and selected stars and refreshes average data without branching on Success.
+    capability: CAP-006
+    enforcement_scope: MovieDetail star-click handler; displayed state is not proof of persistence success.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-F-012
+    technical_refs:
+      - SCR-002-009
+  - id: BR-017
+    type: query_rule
+    description: Existing rating lookup filters by both user ID and movie ID and uses a single-record query mode; this does not establish database uniqueness.
+    capability: CAP-006
+    enforcement_scope: Rating query construction.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-F-022
+    technical_refs:
+      - ENT-001-007
+      - SCR-002-009
+  - id: BR-018
+    type: query_rule
+    description: A nonempty movie keyword matches title or plot substrings but also admits rows whose title or plot is blank; an optional genre filter is combined with that expression.
+    capability: CAP-004
+    enforcement_scope: Movies query predicate; not a claim about intended search semantics.
+    confidence: high
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-011
+    technical_refs:
+      - SCR-002-007
+  - id: BR-019
+    type: list_rule
+    description: Sorting the same nonempty ascending sort appends DESC; otherwise the requested sort is assigned. Sorting resets start index to zero and refreshes; paging sets the supplied index. Search refresh has no explicit index reset in its handler.
+    capability: CAP-004
+    enforcement_scope: Movies client list handlers.
+    confidence: high
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-010
+    technical_refs:
+      - SCR-002-007
+  - id: BR-020
+    type: bootstrap_rule
+    description: Movie and person imports independently test table emptiness and skip workbook conversion when any row exists.
+    capability: CAP-010
+    enforcement_scope: Core background business actions.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+  - id: BR-021
+    type: import_rule
+    description: Movie imports copy title/year/plot/gross/DVD fields; person imports copy name/surname/birth/death fields. Zero-byte input and invalid spreadsheet column types raise exceptions.
+    capability: CAP-010
+    enforcement_scope: Core spreadsheet conversion and row loops.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+  - id: BR-022
+    type: runtime_boundary
+    description: Both timer Schedule getters obtain schedule values from runtime storage; a production frequency is not a source constant.
+    capability: CAP-010
+    enforcement_scope: Timer Schedule properties.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-F-020
+      - EV-F-021
+    technical_refs:
+      - TMR-001-001
+      - TMR-001-002
+  - id: BR-023
+    type: identity_rule
+    description: A nonempty unified logout URL bypasses the local logout branch; otherwise local logout precedes the lookup of a unified login URL.
+    capability: CAP-011
+    enforcement_scope: Logout server action.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-006
+    technical_refs:
+      - ACT-002-002
+  - id: BR-024
+    type: visibility_rule
+    description: Access-denied Login action is rendered only when current user ID equals the null identifier; Go Back invokes navigateBack.
+    capability: CAP-012
+    enforcement_scope: Access-denied view.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-008
+    technical_refs:
+      - SCR-002-001
+behaviours:
+  - id: SC-001
+    description: Successful sign-in navigation.
+    capability: CAP-001
+    given: Credentials are accepted by the identity boundary.
+    when: Sign-in completes.
+    then: Navigate to the saved URL or application root.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-001
+  - id: SC-002
+    description: Handled sign-in failure.
+    capability: CAP-001
+    given: Sign-in is executing.
+    when: A non-system exception is returned.
+    then: Reset executing state and show its error message.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-001
+  - id: SC-003
+    description: Embedded registration success path.
+    capability: CAP-002
+    given: Embedded registration passes field checks and Form1 is valid.
+    when: Registration is submitted.
+    then: Set creation time and active true; invoke registration and navigate to Otp with the returned code.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-P-001
+  - id: SC-004
+    description: Embedded registration invalid phone or confirmation.
+    capability: CAP-002
+    given: Phone length is neither zero nor ten or password confirmation differs.
+    when: Embedded registration is submitted.
+    then: Mark the respective field invalid; invalid Form1 does not reach user creation.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+  - id: SC-005
+    description: Standalone registration path.
+    capability: CAP-002
+    given: Standalone LoginForm reports valid.
+    when: Registration is submitted.
+    then: Set creation time and active true and request registration without invoking SignUpValidation in this handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-003
+  - id: SC-006
+    description: Confirmation equality.
+    capability: CAP-003
+    given: Confirmation form is valid.
+    when: Entered code equals the navigation input.
+    then: Show Otp Verified Successfully and navigate to Login without a server activation operation in this handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-P-002
+  - id: SC-007
+    description: Confirmation mismatch.
+    capability: CAP-003
+    given: Confirmation form is valid.
+    when: Entered code differs from navigation input.
+    then: Show Invalid OTP and remain on the current path.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-P-002
+  - id: SC-008
+    description: Sort the movie list.
+    capability: CAP-004
+    given: A nonempty ascending sort is already selected.
+    when: The same sort is requested.
+    then: Append DESC and reset the start index before refreshing the list.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-010
+  - id: SC-009
+    description: Page through movies.
+    capability: CAP-004
+    given: Movie list is available.
+    when: Pagination supplies a new start index.
+    then: Assign that index and refresh the movie aggregate.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-010
+  - id: SC-010
+    description: Keyword search with a blank plot.
+    capability: CAP-004
+    given: Keyword is nonempty and a movie has blank plot summary.
+    when: The query is evaluated.
+    then: The keyword expression admits that row independently of its title match; any selected genre condition still applies.
+    confidence: high
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-011
+  - id: SC-011
+    description: Save movie.
+    capability: CAP-005
+    given: Client movie checks and form validation pass.
+    when: Save is invoked and persistence succeeds.
+    then: Show Update Or Created Successfully and navigate to Movies.
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+  - id: SC-012
+    description: Reject negative takings.
+    capability: CAP-005
+    given: Movie gross takings are negative.
+    when: Client save is invoked.
+    then: Mark gross takings invalid and do not call save when the form is invalid.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-012
+  - id: SC-013
+    description: Reject future-year nonzero takings.
+    capability: CAP-005
+    given: Movie year is later than the current year and takings are nonzero.
+    when: Client save is invoked.
+    then: Mark gross takings invalid with Value should 0 for unreleased movie.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-012
+  - id: SC-014
+    description: Submit registered rating.
+    capability: CAP-006
+    given: Registered permission passes.
+    when: Rating persistence completes.
+    then: Return success and the input ID; client uses that ID and refreshes average data.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-012
+  - id: SC-015
+    description: Reject unregistered rating.
+    capability: CAP-006
+    given: Registered permission fails.
+    when: Core rating is invoked.
+    then: Skip persistence and handle NotRegistered with rollback and failure outputs.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-P-003
+  - id: SC-016
+    description: Read people.
+    capability: CAP-007
+    given: The people query is requested.
+    when: Data retrieval succeeds.
+    then: Return selected person fields without an explicit search predicate or order-by clause in this query.
+    confidence: high
+    ambiguities:
+      - AMB-F-011
+    evidence_refs:
+      - EV-F-014
+  - id: SC-017
+    description: Save person.
+    capability: CAP-008
+    given: Date checks and form validity pass.
+    when: Person persistence succeeds.
+    then: Show Person Updated Successfully and navigate to Person.
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-015
+      - EV-F-016
+  - id: SC-018
+    description: Birth date is today.
+    capability: CAP-008
+    given: Birth date equals today.
+    when: Client save runs.
+    then: Mark birth invalid with DOB cannot be in future despite equality being the failing condition.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+  - id: SC-019
+    description: Birth after death.
+    capability: CAP-008
+    given: Death is not the 1900-01-01 sentinel and birth is later than death.
+    when: Client save runs.
+    then: Mark birth invalid with DOB cannot be greater than DOD.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+  - id: SC-020
+    description: Administrator assigns a credit.
+    capability: CAP-009
+    given: Form is valid and administrator permission passes.
+    when: The association is saved.
+    then: Assign the input movie ID and persist; show Added Successfully and return to MovieDetail.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+  - id: SC-021
+    description: Non-administrator credit update.
+    capability: CAP-009
+    given: Core administrator permission fails.
+    when: The association action is invoked.
+    then: Roll back and return IsSuccess false with User Dont Have Access; the client warns and navigates back if it receives this normal response.
+    confidence: high
+    ambiguities:
+      - AMB-F-013
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+  - id: SC-022
+    description: Initial movie load.
+    capability: CAP-010
+    given: Movie query is empty and workbook conversion succeeds.
+    when: BootstrapMovies runs.
+    then: Create movie rows from five imported fields.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+  - id: SC-023
+    description: Initial person load.
+    capability: CAP-010
+    given: Person query is empty and workbook conversion succeeds.
+    when: BootstrapPersons runs.
+    then: Create person rows from four imported fields.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-F-019
+  - id: SC-024
+    description: Existing catalogue data.
+    capability: CAP-010
+    given: The relevant table query is nonempty.
+    when: Its bootstrap runs.
+    then: Skip workbook conversion and row creation.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+  - id: SC-025
+    description: Invalid import bytes.
+    capability: CAP-010
+    given: Table is empty and the workbook byte array is empty.
+    when: Conversion is attempted.
+    then: Raise Error - Empty (0 bytes) excel file received. before reading rows.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+  - id: SC-026
+    description: Unified logout available.
+    capability: CAP-011
+    given: Unified logout lookup returns a nonempty URL.
+    when: Logout runs.
+    then: Return that redirect URL without invoking local User_Logout in that branch.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-006
+  - id: SC-027
+    description: Local logout fallback.
+    capability: CAP-011
+    given: Unified logout lookup returns no URL.
+    when: Logout runs.
+    then: Invoke local logout and return the unified login URL when supplied or the default empty redirect.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-006
+  - id: SC-028
+    description: Anonymous access-denied screen.
+    capability: CAP-012
+    given: Current user ID is the null identifier.
+    when: Access-denied screen renders.
+    then: Show administrator-contact guidance and back and Login actions.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-008
+  - id: SC-029
+    description: Authenticated access-denied screen.
+    capability: CAP-012
+    given: Current user ID is not the null identifier.
+    when: Access-denied screen renders.
+    then: Omit the conditional Login button while retaining guidance and Go Back.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-008
+  - id: SC-030
+    description: Unimplemented recovery handler observation.
+    capability: CAP-013
+    given: The inspected forgotten-password handler is available.
+    when: It is invoked.
+    then: Its body demonstrates no recovery request or navigation; working password recovery remains unconfirmed.
+    confidence: low
+    ambiguities:
+      - AMB-F-009
+    evidence_refs:
+      - EV-F-007
+state_models:
+  - id: SM-001
+    name: Registration observations
+    description: The observed sequence is submitted active user record then user creation then code dispatch then client comparison. No persisted pending-verification-to-active transition is established.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-P-001
+      - EV-P-002
+    technical_refs:
+      - ENT-001-006
+  - id: SM-002
+    name: Rating observations
+    description: A supplied rating record reaches create-or-update under Registered permission; returned ID and unspecified uniqueness prevent claiming a complete new-to-existing lifecycle contract.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-022
+    technical_refs:
+      - ENT-001-007
+external_interactions:
+  - id: EXT-001
+    name: Identity service
+    description: Credential login and unified/local logout delegate to identity operations. Session lifetime and provider configuration are not established by application wrappers.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-005
+      - EV-F-006
+    technical_refs:
+      - ACT-002-001
+      - ACT-002-002
+      - ACT-002-018
+      - ACT-002-019
+  - id: EXT-002
+    name: Registration email dispatch
+    description: Registration creates an email using the submitted name and generated code addressed to the submitted email then requests platform dispatch. Delivery and failure persistence are not proven.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+      - AMB-F-014
+    evidence_refs:
+      - EV-P-001
+    technical_refs:
+      - ACT-001-010
+  - id: EXT-003
+    name: Embedded spreadsheet reader
+    description: Bootstrap actions read embedded movie and people workbooks through the platform spreadsheet reader; binary payload contents are not decoded by the current helper.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+ambiguities:
+  - id: AMB-F-001
+    type: external_contract
+    description: Identity provider settings and session/logout effects are outside the supplied implementation; saved URL navigation is observed but not runtime-tested.
+    decision_needed: Obtain identity and environment contracts before approving target authentication behaviour.
+    confidence: medium
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-001
+      - EV-F-005
+      - EV-F-006
+  - id: AMB-F-002
+    type: suspected_security_defect
+    description: Active user creation precedes OTP comparison and the comparison value is returned to the client and passed through navigation; secure activation is not established.
+    decision_needed: Decide target verification semantics separately from preserving the observed flow; investigate activation and transaction effects with runtime evidence.
+    confidence: medium
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-P-001
+      - EV-P-002
+  - id: AMB-F-003
+    type: permission_boundary
+    description: Client Registered checks and server Registered-or-admin screen checks differ; core rating separately checks Registered.
+    decision_needed: Retain each enforcement boundary and verify provider role relationships; do not infer administrator inheritance or blanket write permissions.
+    confidence: medium
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+      - EV-P-003
+  - id: AMB-F-004
+    type: inconsistent_validation
+    description: Embedded registration calls the validation helper and checks phone length and confirmation; standalone registration does not perform the same checks in its submit handler.
+    decision_needed: Decide whether target entry points should preserve or unify this observed difference after widget constraints are extracted.
+    confidence: medium
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-F-004
+  - id: AMB-F-005
+    type: regex_boundary
+    description: Password pattern names both cases but IgnoreCase is true; UI wording must not be treated as proof of case-sensitive enforcement. The regex engine is an extension boundary.
+    decision_needed: Verify extension semantics where available and choose the intended target password policy without treating source UI text as approval.
+    confidence: medium
+    ambiguities:
+      - AMB-F-005
+    evidence_refs:
+      - EV-F-004
+      - EV-F-024
+  - id: AMB-F-006
+    type: enforcement_scope
+    description: Movie and person business validation is in the client handlers, while their core actions directly delegate to persistence.
+    decision_needed: Finish endpoint and widget permission mapping from source and decide target server enforcement separately; do not infer it from hidden controls.
+    confidence: medium
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+      - EV-F-015
+      - EV-F-016
+  - id: AMB-F-007
+    type: suspected_defect
+    description: Rating returns the input ID and the client does not branch on success; core body lacks explicit rating-range and user-ownership checks. Query lookup alone does not prove uniqueness.
+    decision_needed: Investigate persistence constraints and choose the saved-ID, ownership, range and failure-display contract before implementation.
+    confidence: medium
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-012
+      - EV-F-022
+  - id: AMB-F-008
+    type: resource_runtime_boundary
+    description: Imports and their empty-table guards are visible; seed rows, production schedules, atomicity and effective retries are not established.
+    decision_needed: Decode available resource payloads where supported and obtain operational evidence for schedules and retries; retain both imports in scope.
+    confidence: medium
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+      - EV-F-020
+      - EV-F-021
+  - id: AMB-F-009
+    type: unconfirmed_capability
+    description: CAP-013 and SC-030 are low-confidence recovery candidates because the named handler has no implemented recovery effect.
+    decision_needed: Continue analysis with recovery explicitly unconfirmed or supply an external recovery contract; do not invent a reset workflow.
+    confidence: low
+    ambiguities:
+      - AMB-F-009
+    evidence_refs:
+      - EV-F-007
+  - id: AMB-F-010
+    type: observed_search_edge_case
+    description: Blank title or plot can satisfy nonempty keyword search; search refresh does not explicitly reset paging in its handler.
+    decision_needed: Review these observed edge cases separately from target search expectations.
+    confidence: medium
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-010
+      - EV-F-011
+  - id: AMB-F-011
+    type: source_followup
+    description: People query has no explicit ordering and this draft has not established every widget-level limit, empty state or navigation condition.
+    decision_needed: Resolve widget and aggregate bindings during UI extraction from the supplied scripts; no user guess is required.
+    confidence: medium
+    ambiguities:
+      - AMB-F-011
+    evidence_refs:
+      - EV-F-014
+  - id: AMB-F-012
+    type: date_semantics
+    description: Birth today is rejected although the message mentions future dates; death 1900-01-01 has sentinel handling.
+    decision_needed: Preserve exact conditions as observations and decide target date and null semantics before implementation.
+    confidence: medium
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+  - id: AMB-F-013
+    type: failure_navigation
+    description: Cast/crew client navigates back after a returned failure result and core action does not explicitly enforce association uniqueness.
+    decision_needed: Review failure navigation and recover database constraints before choosing a target duplicate-credit policy.
+    confidence: medium
+    ambiguities:
+      - AMB-F-013
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+  - id: AMB-F-014
+    type: external_contract
+    description: Email dispatch is visible but delivery, transport settings and persistence after failure are not established.
+    decision_needed: Obtain email environment and runtime failure evidence; static dispatch is not evidence of delivery.
+    confidence: medium
+    ambiguities:
+      - AMB-F-014
+    evidence_refs:
+      - EV-P-001
+limitations:
+  - Draft recovered behaviour, not approved target requirements or a 100 percent functional-equivalence claim.
+  - No original-runtime, deployment, database or email delivery tests have been executed.
+  - Source census accounts for 804 files; infrastructure exclusions and binary boundaries are explicit in the per-module ledgers.
+  - The dependency graph retains 1034 unresolved call boundaries; 13 possibly unreachable actions are not deletion recommendations.
+  - UI layout, full control constraints, visibility, block composition, CSS and localization validation await authorized Phase 5.
+  - Domain attributes are preserved, but the current functional helper does not model proven relationship cardinalities or positional database constraint semantics; do not infer constraints from ID suffixes.
+  - No BPT process was extracted; state_models describe observed sequences rather than invented persisted status machines.
+  - Login contains a fixed-email sample-user query; its complete output/use path remains a source-answerable follow-up before implementation.
+  - Static genre and person-role values require runtime metadata or resource evidence; names must not be invented from opaque keys.
+  - User Stories remain blocked by current functional and traceability reviews; the required grouping is one story for each of the nine screens, with shared and offscreen dependencies retained.

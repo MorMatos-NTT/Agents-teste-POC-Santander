@@ -1,0 +1,1070 @@
+status: pending_human_review
+domain:
+  entities:
+    - id: DOM-ENT-001-001
+      name: Movie
+      technical_ref: ENT-001-001
+      kind: entity
+      attributes:
+        - name: Id
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssId
+              start: 3150
+              end: 3155
+              start_line: 55
+              end_line: 55
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssId
+              start: 3158
+              end: 3366
+              start_line: 56
+              end_line: 66
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 695
+              end: 707
+              start_line: 19
+              end_line: 19
+        - name: Title
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssTitle
+              start: 3550
+              end: 3558
+              start_line: 70
+              end_line: 70
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssTitle
+              start: 3561
+              end: 3770
+              start_line: 71
+              end_line: 81
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 709
+              end: 727
+              start_line: 19
+              end_line: 19
+        - name: Year
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssYear
+              start: 3948
+              end: 3955
+              start_line: 85
+              end_line: 85
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssYear
+              start: 3958
+              end: 4160
+              start_line: 86
+              end_line: 96
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 729
+              end: 745
+              start_line: 19
+              end_line: 19
+        - name: PlotSummary
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssPlotSummary
+              start: 4358
+              end: 4372
+              start_line: 100
+              end_line: 100
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssPlotSummary
+              start: 4375
+              end: 4608
+              start_line: 101
+              end_line: 111
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 747
+              end: 777
+              start_line: 19
+              end_line: 19
+        - name: GrossTakingsAmount
+          type: Decimal
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssGrossTakingsAmount
+              start: 4819
+              end: 4840
+              start_line: 115
+              end_line: 115
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssGrossTakingsAmount
+              start: 4843
+              end: 5105
+              start_line: 116
+              end_line: 126
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 779
+              end: 823
+              start_line: 19
+              end_line: 19
+        - name: IsAvailableOnDvd
+          type: Boolean
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssIsAvailableOnDvd
+              start: 5309
+              end: 5328
+              start_line: 130
+              end_line: 130
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssIsAvailableOnDvd
+              start: 5331
+              end: 5582
+              start_line: 131
+              end_line: 141
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 825
+              end: 865
+              start_line: 19
+              end_line: 19
+        - name: MovieGenreId
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: _ssMovieGenreId
+              start: 5776
+              end: 5791
+              start_line: 145
+              end_line: 145
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: ssMovieGenreId
+              start: 5794
+              end: 6028
+              start_line: 146
+              end_line: 156
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+              member: entityAttributes
+              start: 867
+              end: 899
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieEntityRecord.cs
+          member: ENMovieEntityRecord
+          start: 1708
+          end: 19335
+          start_line: 40
+          end_line: 489
+    - id: DOM-ENT-001-003
+      name: Person
+      technical_ref: ENT-001-003
+      kind: entity
+      attributes:
+        - name: Id
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: _ssId
+              start: 2802
+              end: 2807
+              start_line: 53
+              end_line: 53
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: ssId
+              start: 2810
+              end: 3018
+              start_line: 54
+              end_line: 64
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: entityAttributes
+              start: 696
+              end: 708
+              start_line: 19
+              end_line: 19
+        - name: Name
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: _ssName
+              start: 3200
+              end: 3207
+              start_line: 68
+              end_line: 68
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: ssName
+              start: 3210
+              end: 3415
+              start_line: 69
+              end_line: 79
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: entityAttributes
+              start: 710
+              end: 726
+              start_line: 19
+              end_line: 19
+        - name: Surname
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: _ssSurname
+              start: 3603
+              end: 3613
+              start_line: 83
+              end_line: 83
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: ssSurname
+              start: 3616
+              end: 3833
+              start_line: 84
+              end_line: 94
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: entityAttributes
+              start: 728
+              end: 750
+              start_line: 19
+              end_line: 19
+        - name: DateOfBirth
+          type: DateTime
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: _ssDateOfBirth
+              start: 4030
+              end: 4044
+              start_line: 98
+              end_line: 98
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: ssDateOfBirth
+              start: 4047
+              end: 4282
+              start_line: 99
+              end_line: 109
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: entityAttributes
+              start: 752
+              end: 782
+              start_line: 19
+              end_line: 19
+        - name: DateOfDeath
+          type: DateTime
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: _ssDateOfDeath
+              start: 4480
+              end: 4494
+              start_line: 113
+              end_line: 113
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: ssDateOfDeath
+              start: 4497
+              end: 4732
+              start_line: 114
+              end_line: 124
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+              member: entityAttributes
+              start: 784
+              end: 814
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonEntityRecord.cs
+          member: ENPersonEntityRecord
+          start: 1627
+          end: 15151
+          start_line: 40
+          end_line: 407
+    - id: DOM-ENT-001-004
+      name: PersonMovieRole
+      technical_ref: ENT-001-004
+      kind: entity
+      attributes:
+        - name: Id
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: _ssId
+              start: 2736
+              end: 2741
+              start_line: 52
+              end_line: 52
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: ssId
+              start: 2744
+              end: 2952
+              start_line: 53
+              end_line: 63
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: entityAttributes
+              start: 705
+              end: 717
+              start_line: 19
+              end_line: 19
+        - name: PersonId
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: _ssPersonId
+              start: 3139
+              end: 3150
+              start_line: 67
+              end_line: 67
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: ssPersonId
+              start: 3153
+              end: 3372
+              start_line: 68
+              end_line: 78
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: entityAttributes
+              start: 719
+              end: 743
+              start_line: 19
+              end_line: 19
+        - name: MovieId
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: _ssMovieId
+              start: 3557
+              end: 3567
+              start_line: 82
+              end_line: 82
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: ssMovieId
+              start: 3570
+              end: 3785
+              start_line: 83
+              end_line: 93
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: entityAttributes
+              start: 745
+              end: 767
+              start_line: 19
+              end_line: 19
+        - name: PersonRoleId
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: _ssPersonRoleId
+              start: 3979
+              end: 3994
+              start_line: 97
+              end_line: 97
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: ssPersonRoleId
+              start: 3997
+              end: 4231
+              start_line: 98
+              end_line: 108
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+              member: entityAttributes
+              start: 769
+              end: 801
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonMovieRoleEntityRecord.cs
+          member: ENPersonMovieRoleEntityRecord
+          start: 1650
+          end: 13436
+          start_line: 40
+          end_line: 366
+    - id: DOM-ENT-001-006
+      name: User
+      technical_ref: ENT-001-006
+      kind: entity
+      attributes:
+        - name: Tenant_Id
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _Tenant_Id
+              start: 4060
+              end: 4070
+              start_line: 62
+              end_line: 62
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: Tenant_Id
+              start: 4073
+              end: 4301
+              start_line: 63
+              end_line: 73
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 694
+              end: 720
+              start_line: 19
+              end_line: 19
+        - name: Id
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssId
+              start: 4473
+              end: 4478
+              start_line: 77
+              end_line: 77
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssId
+              start: 4481
+              end: 4689
+              start_line: 78
+              end_line: 88
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 722
+              end: 734
+              start_line: 19
+              end_line: 19
+        - name: Name
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssName
+              start: 4873
+              end: 4880
+              start_line: 92
+              end_line: 92
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssName
+              start: 4883
+              end: 5088
+              start_line: 93
+              end_line: 103
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 736
+              end: 752
+              start_line: 19
+              end_line: 19
+        - name: Username
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssUsername
+              start: 5280
+              end: 5291
+              start_line: 107
+              end_line: 107
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssUsername
+              start: 5294
+              end: 5515
+              start_line: 108
+              end_line: 118
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 754
+              end: 778
+              start_line: 19
+              end_line: 19
+        - name: Password
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssPassword
+              start: 5707
+              end: 5718
+              start_line: 122
+              end_line: 122
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssPassword
+              start: 5721
+              end: 5942
+              start_line: 123
+              end_line: 133
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 780
+              end: 804
+              start_line: 19
+              end_line: 19
+        - name: Email
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssEmail
+              start: 6128
+              end: 6136
+              start_line: 137
+              end_line: 137
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssEmail
+              start: 6139
+              end: 6348
+              start_line: 138
+              end_line: 148
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 806
+              end: 824
+              start_line: 19
+              end_line: 19
+        - name: MobilePhone
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssMobilePhone
+              start: 6545
+              end: 6559
+              start_line: 152
+              end_line: 152
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssMobilePhone
+              start: 6562
+              end: 6795
+              start_line: 153
+              end_line: 163
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 826
+              end: 856
+              start_line: 19
+              end_line: 19
+        - name: External_Id
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssExternal_Id
+              start: 6992
+              end: 7006
+              start_line: 167
+              end_line: 167
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssExternal_Id
+              start: 7009
+              end: 7242
+              start_line: 168
+              end_line: 178
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 858
+              end: 888
+              start_line: 19
+              end_line: 19
+        - name: Creation_Date
+          type: DateTime
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssCreation_Date
+              start: 7443
+              end: 7459
+              start_line: 182
+              end_line: 182
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssCreation_Date
+              start: 7462
+              end: 7705
+              start_line: 183
+              end_line: 193
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 890
+              end: 924
+              start_line: 19
+              end_line: 19
+        - name: Last_Login
+          type: DateTime
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssLast_Login
+              start: 7901
+              end: 7914
+              start_line: 197
+              end_line: 197
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssLast_Login
+              start: 7917
+              end: 8148
+              start_line: 198
+              end_line: 208
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 926
+              end: 954
+              start_line: 19
+              end_line: 19
+        - name: Is_Active
+          type: Boolean
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: _ssIs_Active
+              start: 8337
+              end: 8349
+              start_line: 212
+              end_line: 212
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: ssIs_Active
+              start: 8352
+              end: 8577
+              start_line: 213
+              end_line: 223
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+              member: entityAttributes
+              start: 956
+              end: 982
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserEntityRecord.cs
+          member: ENUserEntityRecord
+          start: 2104
+          end: 26680
+          start_line: 43
+          end_line: 654
+    - id: DOM-ENT-001-007
+      name: UserMovieRating
+      technical_ref: ENT-001-007
+      kind: entity
+      attributes:
+        - name: Id
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: _ssId
+              start: 2712
+              end: 2717
+              start_line: 52
+              end_line: 52
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: ssId
+              start: 2720
+              end: 2928
+              start_line: 53
+              end_line: 63
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: entityAttributes
+              start: 705
+              end: 717
+              start_line: 19
+              end_line: 19
+        - name: MovieId
+          type: LongInteger
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: _ssMovieId
+              start: 3113
+              end: 3123
+              start_line: 67
+              end_line: 67
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: ssMovieId
+              start: 3126
+              end: 3341
+              start_line: 68
+              end_line: 78
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: entityAttributes
+              start: 719
+              end: 741
+              start_line: 19
+              end_line: 19
+        - name: UserId
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: _ssUserId
+              start: 3523
+              end: 3532
+              start_line: 82
+              end_line: 82
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: ssUserId
+              start: 3535
+              end: 3745
+              start_line: 83
+              end_line: 93
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: entityAttributes
+              start: 743
+              end: 763
+              start_line: 19
+              end_line: 19
+        - name: Rating
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: _ssRating
+              start: 3928
+              end: 3937
+              start_line: 97
+              end_line: 97
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: ssRating
+              start: 3940
+              end: 4150
+              start_line: 98
+              end_line: 108
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+              member: entityAttributes
+              start: 765
+              end: 785
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENUserMovieRatingEntityRecord.cs
+          member: ENUserMovieRatingEntityRecord
+          start: 1634
+          end: 13096
+          start_line: 40
+          end_line: 366
+  value_objects:
+    - id: DOM-ENT-001-002
+      name: MovieGenre
+      technical_ref: ENT-001-002
+      kind: value_object
+      attributes:
+        - name: Id
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: _ssId
+              start: 3051
+              end: 3056
+              start_line: 60
+              end_line: 60
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: ssId
+              start: 3059
+              end: 3266
+              start_line: 61
+              end_line: 71
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: entityAttributes
+              start: 700
+              end: 712
+              start_line: 19
+              end_line: 19
+        - name: Label
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: _ssLabel
+              start: 3450
+              end: 3458
+              start_line: 75
+              end_line: 75
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: ssLabel
+              start: 3461
+              end: 3670
+              start_line: 76
+              end_line: 86
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: entityAttributes
+              start: 714
+              end: 732
+              start_line: 19
+              end_line: 19
+        - name: Order
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: _ssOrder
+              start: 3850
+              end: 3858
+              start_line: 90
+              end_line: 90
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: ssOrder
+              start: 3861
+              end: 4067
+              start_line: 91
+              end_line: 101
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: entityAttributes
+              start: 734
+              end: 752
+              start_line: 19
+              end_line: 19
+        - name: Is_Active
+          type: Boolean
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: _ssIs_Active
+              start: 4256
+              end: 4268
+              start_line: 105
+              end_line: 105
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: ssIs_Active
+              start: 4271
+              end: 4494
+              start_line: 106
+              end_line: 116
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: entityAttributes
+              start: 754
+              end: 780
+              start_line: 19
+              end_line: 19
+        - name: MinimumAge
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: _ssMinimumAge
+              start: 4685
+              end: 4698
+              start_line: 120
+              end_line: 120
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: ssMinimumAge
+              start: 4701
+              end: 4927
+              start_line: 121
+              end_line: 131
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+              member: entityAttributes
+              start: 782
+              end: 810
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENMovieGenreEntityRecord.cs
+          member: ENMovieGenreEntityRecord
+          start: 1865
+          end: 15100
+          start_line: 47
+          end_line: 414
+      values: null
+    - id: DOM-ENT-001-005
+      name: PersonRole
+      technical_ref: ENT-001-005
+      kind: value_object
+      attributes:
+        - name: Id
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: _ssId
+              start: 2892
+              end: 2897
+              start_line: 59
+              end_line: 59
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: ssId
+              start: 2900
+              end: 3107
+              start_line: 60
+              end_line: 70
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: entityAttributes
+              start: 700
+              end: 712
+              start_line: 19
+              end_line: 19
+        - name: Label
+          type: Text
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: _ssLabel
+              start: 3291
+              end: 3299
+              start_line: 74
+              end_line: 74
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: ssLabel
+              start: 3302
+              end: 3511
+              start_line: 75
+              end_line: 85
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: entityAttributes
+              start: 714
+              end: 732
+              start_line: 19
+              end_line: 19
+        - name: Order
+          type: Integer
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: _ssOrder
+              start: 3691
+              end: 3699
+              start_line: 89
+              end_line: 89
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: ssOrder
+              start: 3702
+              end: 3908
+              start_line: 90
+              end_line: 100
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: entityAttributes
+              start: 734
+              end: 752
+              start_line: 19
+              end_line: 19
+        - name: Is_Active
+          type: Boolean
+          constraints: []
+          evidence:
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: _ssIs_Active
+              start: 4097
+              end: 4109
+              start_line: 104
+              end_line: 104
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: ssIs_Active
+              start: 4112
+              end: 4335
+              start_line: 105
+              end_line: 115
+            - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+              member: entityAttributes
+              start: 754
+              end: 780
+              start_line: 19
+              end_line: 19
+      relationships: []
+      invariants: []
+      confidence: high
+      ambiguities:
+        - Relationships and business invariants are not inferred from identifier suffixes; see the review queue.
+      evidence:
+        - path: docs/outsystems-exports/OSMDb_Coremodule.v1/Entities.ENPersonRoleEntityRecord.cs
+          member: ENPersonRoleEntityRecord
+          start: 1835
+          end: 13151
+          start_line: 47
+          end_line: 373
+      values: null
+excluded_external_entities:
+  - ref: ENT-002-001
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-002
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-003
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-004
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-005
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-006
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-007
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-008
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-009
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-010
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-011
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-012
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-013
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-014
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-015
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-016
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-017
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-018
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-019
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-022
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-026
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-027
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-028
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-029
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-030
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-031
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-032
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-033
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-034
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-035
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-036
+    reason: Referenced platform or UI record; not promoted to an application domain concept.
+  - ref: ENT-002-039
+    reason: Referenced platform or UI record; not promoted to an application domain concept.

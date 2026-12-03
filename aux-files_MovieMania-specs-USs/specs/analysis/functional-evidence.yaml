@@ -1,0 +1,192 @@
+source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+model_sha256: ed62ca21520117960c83a9746aab326fd2c6533876ffe5d9548f0621e47589e2
+evidence:
+  - id: EV-P-001
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionSignUp.cs
+    member: ActionSignUp
+    file_sha256: c37a16cb13c8ab44238b19ad07c3e54ee1ece0c51cbcf32b590e7146520e0cc7
+    start_line: 55
+    end_line: 107
+    excerpt_sha256: e841cb6edd1a4a69637e9a15f24763fe80af78828816ea96341c079852b272cb
+  - id: EV-P-002
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Otp.mvc.js
+    member: Controller.prototype._validateOtpOnClick$Action
+    file_sha256: f3223625ae8855bb0c34516abdfed3e0d34eaea3e2264069e661b66a8b54138c
+    start_line: 342
+    end_line: 379
+    excerpt_sha256: f71727e73b6044f441ad0d0f7d08efab438998ab5496210fc78feae0cfcf6cbb
+  - id: EV-P-003
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionUserMovieRatingCreateOrUpdate.cs
+    member: ActionUserMovieRatingCreateOrUpdate
+    file_sha256: 6959474d30e7040d8ea976086d5df4672dc6b58a5d9db5ee805148362bd517c5
+    start_line: 53
+    end_line: 136
+    excerpt_sha256: 270755b2cbf6e8b9b3538d08e375477f982ef83b068b2b8d0c97e511c21978b6
+  - id: EV-P-004
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapMovies.cs
+    member: ActionBootstrapMovies and query/import helpers
+    file_sha256: c38955c93cebf3e9220b7a78d23348030a4aa0ee189083d9ce05fb501c72c10d
+    start_line: 49
+    end_line: 323
+    excerpt_sha256: 63c4360cf3710dea9bf21be1ebbdfc373ed1c4d376ff8cda72ebdd199fbde505
+  - id: EV-F-001
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+    member: Controller.prototype._login$Action
+    file_sha256: db419c62d27138b3a6db7944514bda2a234289f65607241cb15daa2fe400901f
+    start_line: 1954
+    end_line: 2015
+    excerpt_sha256: ddd7e6abea869b7d657c5942ad0169c13a9403bad061a010263e47da999b347b
+  - id: EV-F-002
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+    member: Controller.prototype._signupOnClick$Action
+    file_sha256: db419c62d27138b3a6db7944514bda2a234289f65607241cb15daa2fe400901f
+    start_line: 2063
+    end_line: 2186
+    excerpt_sha256: d990fe8a90827b26015eb0546e92e29eb522084b9bf3a63207445cfe971cf4a4
+  - id: EV-F-003
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.SignUp.mvc.js
+    member: Controller.prototype._signupOnClick$Action
+    file_sha256: 9584d5a48cbcafa2b3e63324215ae206801d9139b80ee3dd09312b5c76c501ab
+    start_line: 845
+    end_line: 899
+    excerpt_sha256: 455be3ef8c1708e0cdc25bf73330ea6c73ee0dc81321ab39ff41984d6f76298b
+  - id: EV-F-004
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionSignUpValidation.cs
+    member: ActionSignUpValidation
+    file_sha256: 3c5f2718116d37520907f4b81854bc9645d53465b62ed521fff9136d49a903da
+    start_line: 80
+    end_line: 179
+    excerpt_sha256: d827575d6451e32f3ecee4d770df7f2874e5426eb334c9f6e9a884d4e92fb3b6
+  - id: EV-F-005
+    path: docs/outsystems-exports/MovieMania.v10/Actions.ActionDoLogin.cs
+    member: ActionDoLogin
+    file_sha256: 453eef1cef55409851ff14245f8caf2378d0558c4fb593123cdedb9e2b34afb7
+    start_line: 41
+    end_line: 71
+    excerpt_sha256: 3c564084fa0dd46d89ee492b9e839c208298b35a84f532c4c49ef4e0d11af11a
+  - id: EV-F-006
+    path: docs/outsystems-exports/MovieMania.v10/Actions.ActionDoLogout.cs
+    member: ActionDoLogout
+    file_sha256: 8a3fe8d7f332bdb57f27c3c5324ef9f95700d6aa1e1b5c4905c5d1b245089cbb
+    start_line: 47
+    end_line: 113
+    excerpt_sha256: 521e2b69098578b9c6873d53f05456b545c863660344760c6f899a259b37e010
+  - id: EV-F-007
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+    member: Controller.prototype._forgotPassword$Action
+    file_sha256: db419c62d27138b3a6db7944514bda2a234289f65607241cb15daa2fe400901f
+    start_line: 1933
+    end_line: 1954
+    excerpt_sha256: 9de214acc8fd74cb06622cd72e028b0828f0163ef262fbfc2d8763aa8346c2b0
+  - id: EV-F-008
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.InvalidPermissions.mvc.js
+    member: View render permission feedback and actions
+    file_sha256: dba348aca4e1a48d1f6231357f98617d6c0f23755900db9a05bf282f44029484
+    start_line: 122
+    end_line: 274
+    excerpt_sha256: 6a35f31c95a69c6eb4b21d28ce78773762dd2e35aef5d0214a5a580a3667058a
+  - id: EV-F-009
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_MovieDetail_Controller.cs
+    member: CheckPermissions
+    file_sha256: fe462c72bee90416e91d84a87d2198476953415f8f96bb9f1e8811f649722bbb
+    start_line: 84
+    end_line: 100
+    excerpt_sha256: 3eb2e48270e7a2cb5924c69757394819f75efb7a0fac008e36861661a3730b99
+  - id: EV-F-010
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.Movies.mvc.js
+    member: Sorting, pagination and input-change handlers
+    file_sha256: ab08b4be4756fe4327bf9885e472fbec8987fa15170049607ff47df5711d7b7a
+    start_line: 735
+    end_line: 870
+    excerpt_sha256: d73bcaacfcff79c04045b64cd62b044dc103a032fabd3bd5baa137e41c2572f0
+  - id: EV-F-011
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_Movies_ScreenModel.cs
+    member: datasetMovie predicate and ordering
+    file_sha256: 4f2421cf87166e22bec94b22370eddfc9b27a3aba1e4019a52103b318a43de63
+    start_line: 57
+    end_line: 134
+    excerpt_sha256: a3d4ba06b0b35065e3e02c9d703feb15e106885f8712422af351cfc3d61ec42e
+  - id: EV-F-012
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+    member: Rating and movie-save handlers
+    file_sha256: 70a9e20e1cbd37e4f7ca523441c14d10c443d265f47cc257f04b8b96e40ead59
+    start_line: 1408
+    end_line: 1542
+    excerpt_sha256: 55fd2d88dccc7352d552a2c2b1a06a772062a6bb0a1b800dd3e5efc8267327bf
+  - id: EV-F-013
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionMovieCreateorUpdate.cs
+    member: ActionMovieCreateorUpdate
+    file_sha256: f1c6958fdbf6068f5d84c46b442de2e92634188e8884867321b62896450c1583
+    start_line: 39
+    end_line: 69
+    excerpt_sha256: b95eeae5494f362063485b9530dcf23f94034ccf3af2185d97f482650f7bbf15
+  - id: EV-F-014
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_Person_ScreenModel.cs
+    member: datasetGetPeople query
+    file_sha256: ed59082e56f38d9b604e6e67cdcbf65e0be73112f4698eacabae65126cad5368
+    start_line: 49
+    end_line: 91
+    excerpt_sha256: 67fdb26bb45966b9ecfc22795fdbf964f26a29b833ee4a4d08f5cc9d2886e382
+  - id: EV-F-015
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.PersonDetails.mvc.js
+    member: Controller.prototype._saveOnClick$Action
+    file_sha256: 93e1cf93ff342fdc928e798c3ff56585323235623eb21966ab64c30b137f1597
+    start_line: 612
+    end_line: 672
+    excerpt_sha256: b2e2fe47a982592c992965aedef16b1f24cdfaf9ba04085d6c861b006dedc154
+  - id: EV-F-016
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionPersonCreateOrUpdate.cs
+    member: ActionPersonCreateOrUpdate
+    file_sha256: 3955caf9fec4f881b392d3ce3f0e6e43ba86b722d6aded7e1c6810532c0b9859
+    start_line: 39
+    end_line: 69
+    excerpt_sha256: 27444525641ef5c73f981a3b924d30f166917bef9b2bd8128eef13f64b3f7bd0
+  - id: EV-F-017
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.AddCastAndCrew.mvc.js
+    member: Controller.prototype._saveOnClick$Action
+    file_sha256: 32675c107c1c7dab870431c763cd7577b652d093449482903ba7b99e78976999
+    start_line: 590
+    end_line: 647
+    excerpt_sha256: 69f83fb0e2880a9f28842c047df0bcdc0839168d6d6ea2287c1a8c10dc046638
+  - id: EV-F-018
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionPersonMovieRoleCreateOrUpdate.cs
+    member: ActionPersonMovieRoleCreateOrUpdate
+    file_sha256: 95e2e0bc9e0e274d91b73a86a75a2dcec8a868ec08f656ac604c42bea8dc9ec1
+    start_line: 51
+    end_line: 127
+    excerpt_sha256: 6e8c8be6a3695781c5692d05930afdb3ebc5b808d4ebbd4c0e2824a3acad338c
+  - id: EV-F-019
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapPersons.cs
+    member: ActionBootstrapPersons and query/import helpers
+    file_sha256: 2edc1a41df11de50e767e6ec7ab4eb998ea122f0dd561148ad95f5e1cd4361ba
+    start_line: 49
+    end_line: 313
+    excerpt_sha256: 33ba659a7895aab8f4c87b25c958df1f76a48562ddf68db8990cc578f44aa1c0
+  - id: EV-F-020
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/TimerBootstrapMovies.cs
+    member: Schedule
+    file_sha256: 20acbe8804e337663c21d89558b742e2a0f7b5f91f4e9da4597da142368d7125
+    start_line: 27
+    end_line: 37
+    excerpt_sha256: 8a0b04c095fa684c3f42e26184caed4ce2a418d6d81c54f35e81390b50f1fe80
+  - id: EV-F-021
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/TimerBootstrapPersons.cs
+    member: Schedule
+    file_sha256: 4b4b922da3721cae1d3808c8932d2c74c01ba5540fa9051fc45a8a2425e5b743
+    start_line: 27
+    end_line: 37
+    excerpt_sha256: 4271ffaed1e261729b04123d37ceba953c5bcfd054e50bdb5c51bfd208d64bae
+  - id: EV-F-022
+    path: docs/outsystems-exports/MovieMania.v10/ScreenServices.MovieMania_MainFlow_MovieDetail_ScreenModel.cs
+    member: datasetGetUserMovieRatingsByUserId predicate
+    file_sha256: 4a7f9dcfe384eb189ab363ca235dc2e5c0f51cb8fb4b369e60e08f76f52051d2
+    start_line: 678
+    end_line: 737
+    excerpt_sha256: f06966bc71143ac048cd045357e553c60c73353025d49346232d538e44eec8c3
+  - id: EV-F-024
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionRegex_Search.cs
+    member: Regex adapter
+    file_sha256: 4af0a6567511da1a91add37683f62a2df763a78864261e5bc17ae1a4f05ca2e1
+    start_line: 31
+    end_line: 31
+    excerpt_sha256: 0c69002246f0adfd4e40b1d0e49a0d8a80dc65cbd9761c4392df591185d46827

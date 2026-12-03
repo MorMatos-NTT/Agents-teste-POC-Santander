@@ -1,0 +1,529 @@
+home_screens:
+  - SCR-002-007
+flows:
+  - name: Common
+    screens:
+      - SCR-002-001
+      - SCR-002-002
+      - SCR-002-003
+      - SCR-002-004
+  - name: MainFlow
+    screens:
+      - SCR-002-005
+      - SCR-002-006
+      - SCR-002-007
+      - SCR-002-008
+      - SCR-002-009
+navigation_edges:
+  - id: SCR-002-001-N004
+    from: SCR-002-001
+    event: null
+    to: SCR-002-003
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Login"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.InvalidPermissions.mvc.js
+      member: navigation
+      start: 8258
+      end: 8316
+      start_line: 246
+      end_line: 246
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-002-N003
+    from: SCR-002-002
+    event: Controller.prototype._validateOtpOnClick$Action
+    to: SCR-002-003
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Login"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Otp.mvc.js
+      member: Controller.prototype._validateOtpOnClick$Action
+      start: 12146
+      end: 12204
+      start_line: 360
+      end_line: 360
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-003-N006
+    from: SCR-002-003
+    event: Controller.prototype._login$Action
+    to: null
+    path_type: dynamic_or_external
+    arguments:
+      - '((MovieManiaClientVariables.getLastURL() === "")) ? (OS.BuiltinFunctions.getOwnerURLPath()) : (MovieManiaClientVariables.getLastURL())'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+      member: Controller.prototype._login$Action
+      start: 61665
+      end: 61838
+      start_line: 1981
+      end_line: 1981
+    confidence: medium
+    ambiguities:
+      - Target URL is evaluated at runtime or belongs to a module outside the manifest.
+  - id: SCR-002-003-N010
+    from: SCR-002-003
+    event: Controller.prototype._signupOnClick$Action
+    to: SCR-002-002
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Otp"'
+      - "{\r
+
+        otp: OS.DataConversion.ServerDataConverter.asString(model.variables.otpVar, OS.DataTypes.DataTypes.Text)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Login.mvc.js
+      member: Controller.prototype._signupOnClick$Action
+      start: 73421
+      end: 73585
+      start_line: 2164
+      end_line: 2166
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-004-N003
+    from: SCR-002-004
+    event: null
+    to: SCR-002-003
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Login"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.SignUp.mvc.js
+      member: navigation
+      start: 21166
+      end: 21224
+      start_line: 775
+      end_line: 775
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-004-N008
+    from: SCR-002-004
+    event: Controller.prototype._signupOnClick$Action
+    to: SCR-002-002
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Otp"'
+      - "{\r
+
+        otp: OS.DataConversion.ServerDataConverter.asString(model.variables.otpVar, OS.DataTypes.DataTypes.Text)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.SignUp.mvc.js
+      member: Controller.prototype._signupOnClick$Action
+      start: 26556
+      end: 26720
+      start_line: 879
+      end_line: 881
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-005-N003
+    from: SCR-002-005
+    event: null
+    to: SCR-002-009
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"MovieDetail"'
+      - "{\r
+
+        MovieID: OS.DataConversion.ServerDataConverter.asString(model.variables.movieIdIn, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.AddCastAndCrew.mvc.js
+      member: navigation
+      start: 14069
+      end: 14255
+      start_line: 395
+      end_line: 397
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-005-N008
+    from: SCR-002-005
+    event: Controller.prototype._saveOnClick$Action
+    to: SCR-002-009
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"MovieDetail"'
+      - "{\r
+
+        MovieID: OS.DataConversion.ServerDataConverter.asString(model.variables.movieIdIn, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.AddCastAndCrew.mvc.js
+      member: Controller.prototype._saveOnClick$Action
+      start: 26773
+      end: 26959
+      start_line: 626
+      end_line: 628
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-006-N003
+    from: SCR-002-006
+    event: null
+    to: SCR-002-008
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"PersonDetails"'
+      - "{\r
+
+        PersonId: OS.DataConversion.ServerDataConverter.asString(OS.BuiltinFunctions.integerToLongInteger(OS.BuiltinFunctions.nullIdentifier()), OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.Person.mvc.js
+      member: navigation
+      start: 7742
+      end: 7984
+      start_line: 205
+      end_line: 207
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-006-N004
+    from: SCR-002-006
+    event: null
+    to: SCR-002-008
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"PersonDetails"'
+      - "{\r
+
+        PersonId: OS.DataConversion.ServerDataConverter.asString(model.variables.getPeopleAggr.listOut.getCurrent(callContext.iterationContext).personAttr.idAttr, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.Person.mvc.js
+      member: navigation
+      start: 10688
+      end: 10948
+      start_line: 295
+      end_line: 297
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-007-N003
+    from: SCR-002-007
+    event: null
+    to: SCR-002-009
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"MovieDetail"'
+      - "{\r
+
+        MovieID: OS.DataConversion.ServerDataConverter.asString(OS.BuiltinFunctions.integerToLongInteger(OS.BuiltinFunctions.nullIdentifier()), OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.Movies.mvc.js
+      member: navigation
+      start: 8913
+      end: 9152
+      start_line: 240
+      end_line: 242
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-007-N004
+    from: SCR-002-007
+    event: null
+    to: SCR-002-009
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"MovieDetail"'
+      - "{\r
+
+        MovieID: OS.DataConversion.ServerDataConverter.asString(model.variables.movieAggr.listOut.getCurrent(callContext.iterationContext).movieAttr.idAttr, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.Movies.mvc.js
+      member: navigation
+      start: 15427
+      end: 15679
+      start_line: 445
+      end_line: 447
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-008-N003
+    from: SCR-002-008
+    event: null
+    to: SCR-002-006
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Person"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.PersonDetails.mvc.js
+      member: navigation
+      start: 17294
+      end: 17353
+      start_line: 478
+      end_line: 478
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-008-N008
+    from: SCR-002-008
+    event: Controller.prototype._saveOnClick$Action
+    to: SCR-002-006
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Person"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.PersonDetails.mvc.js
+      member: Controller.prototype._saveOnClick$Action
+      start: 28226
+      end: 28285
+      start_line: 653
+      end_line: 653
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-009-N003
+    from: SCR-002-009
+    event: null
+    to: SCR-002-005
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"AddCastAndCrew"'
+      - "{\r
+
+        MovieId: OS.DataConversion.ServerDataConverter.asString(model.variables.movieIDIn, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+      member: navigation
+      start: 14766
+      end: 14955
+      start_line: 315
+      end_line: 317
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-009-N005
+    from: SCR-002-009
+    event: null
+    to: SCR-002-007
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Movies"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+      member: navigation
+      start: 27913
+      end: 27972
+      start_line: 692
+      end_line: 692
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-009-N006
+    from: SCR-002-009
+    event: null
+    to: SCR-002-008
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"PersonDetails"'
+      - "{\r
+
+        PersonId: OS.DataConversion.ServerDataConverter.asString(model.variables.getProductionTalentAggr.listOut.getCurrent(callContext.iterationContext).personAttr.idAttr, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+      member: navigation
+      start: 36466
+      end: 36736
+      start_line: 985
+      end_line: 987
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-009-N007
+    from: SCR-002-009
+    event: null
+    to: SCR-002-008
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"PersonDetails"'
+      - "{\r
+
+        PersonId: OS.DataConversion.ServerDataConverter.asString(model.variables.getProductionTalentAggr.listOut.getCurrent(callContext.iterationContext).personAttr.idAttr, OS.DataTypes.DataTypes.LongInteger)\r
+
+        }"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+      member: navigation
+      start: 40391
+      end: 40661
+      start_line: 1076
+      end_line: 1078
+    confidence: high
+    ambiguities: []
+  - id: SCR-002-009-N012
+    from: SCR-002-009
+    event: Controller.prototype._saveOnClick$Action
+    to: SCR-002-007
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Movies"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.MainFlow.MovieDetail.mvc.js
+      member: Controller.prototype._saveOnClick$Action
+      start: 70771
+      end: 70830
+      start_line: 1523
+      end_line: 1523
+    confidence: high
+    ambiguities: []
+  - id: BLK-002-001-N003
+    from: BLK-002-001
+    event: Controller.prototype._onClick$Action
+    to: null
+    path_type: dynamic_or_external
+    arguments:
+      - OS.BuiltinFunctions.getOwnerURLPath()
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.ApplicationTitle.mvc.js
+      member: Controller.prototype._onClick$Action
+      start: 8303
+      end: 8377
+      start_line: 225
+      end_line: 225
+    confidence: medium
+    ambiguities:
+      - Target URL is evaluated at runtime or belongs to a module outside the manifest.
+  - id: BLK-002-002-N002
+    from: BLK-002-002
+    event: null
+    to: SCR-002-007
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Movies"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Menu.mvc.js
+      member: navigation
+      start: 8196
+      end: 8255
+      start_line: 212
+      end_line: 212
+    confidence: high
+    ambiguities: []
+  - id: BLK-002-002-N003
+    from: BLK-002-002
+    event: null
+    to: SCR-002-006
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Person"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Menu.mvc.js
+      member: navigation
+      start: 8591
+      end: 8650
+      start_line: 225
+      end_line: 225
+    confidence: high
+    ambiguities: []
+  - id: BLK-002-004-N005
+    from: BLK-002-004
+    event: Controller.prototype._clientLogout$Action
+    to: null
+    path_type: dynamic_or_external
+    arguments:
+      - doLogoutVar.value.redirectURLOut
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.UserInfo.mvc.js
+      member: Controller.prototype._clientLogout$Action
+      start: 16420
+      end: 16489
+      start_line: 431
+      end_line: 431
+    confidence: medium
+    ambiguities:
+      - Target URL is evaluated at runtime or belongs to a module outside the manifest.
+  - id: BLK-002-004-N007
+    from: BLK-002-004
+    event: Controller.prototype._clientLogout$Action
+    to: SCR-002-003
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Login"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.UserInfo.mvc.js
+      member: Controller.prototype._clientLogout$Action
+      start: 16790
+      end: 16848
+      start_line: 435
+      end_line: 435
+    confidence: high
+    ambiguities: []
+  - id: BLK-002-004-N011
+    from: BLK-002-004
+    event: Controller.prototype._clientLogin$Action
+    to: null
+    path_type: dynamic_or_external
+    arguments:
+      - user_GetUnifiedLoginUrlVar.value.urlOut
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.UserInfo.mvc.js
+      member: Controller.prototype._clientLogin$Action
+      start: 18990
+      end: 19066
+      start_line: 475
+      end_line: 475
+    confidence: medium
+    ambiguities:
+      - Target URL is evaluated at runtime or belongs to a module outside the manifest.
+  - id: BLK-002-004-N013
+    from: BLK-002-004
+    event: Controller.prototype._clientLogin$Action
+    to: SCR-002-003
+    path_type: screen
+    arguments:
+      - '"MovieMania"'
+      - '"Login"'
+      - "{}"
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.UserInfo.mvc.js
+      member: Controller.prototype._clientLogin$Action
+      start: 19367
+      end: 19425
+      start_line: 479
+      end_line: 479
+    confidence: high
+    ambiguities: []

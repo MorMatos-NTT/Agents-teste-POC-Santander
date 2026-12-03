@@ -1,0 +1,67 @@
+forge_dependencies:
+  - id: DEP-001-001
+    name: Text
+    consumer: MOD-001
+    internal_module: null
+    category: extension
+    proxy_identity:
+      text: // Proxy for reference Extension with name Text and key neJWTLOUDEa5BmmgU7UDMQ
+      start_line: 1
+    source_file: docs/outsystems-exports/OSMDb_Coremodule.v1/referencesProxy/Extension_Text_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/referencesProxy/Extension_Text_proxy.cs
+      member: RssExtensionText
+      start: 873
+      end: 3662
+      start_line: 26
+      end_line: 77
+    usage:
+      entities: []
+      actions: []
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.
+  - id: DEP-002-001
+    name: Text
+    consumer: MOD-002
+    internal_module: null
+    category: extension
+    proxy_identity:
+      text: // Proxy for reference Extension with name Text and key tF77U2nOmU+OCvbTWEJmrw
+      start_line: 1
+    source_file: docs/outsystems-exports/MovieMania.v10/referencesProxy/Extension_Text_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/referencesProxy/Extension_Text_proxy.cs
+      member: RssExtensionText
+      start: 861
+      end: 5894
+      start_line: 26
+      end_line: 116
+    usage:
+      entities: []
+      actions: []
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.
+  - id: DEP-002-003
+    name: OutSystemsCharts
+    consumer: MOD-002
+    internal_module: null
+    category: outsystems_module
+    proxy_identity:
+      text: // Proxy for reference eSpace with name OutSystemsCharts and key Xpoj3_+vckeompMMuitaqw
+      start_line: 1
+    source_file: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_OutSystemsCharts_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_OutSystemsCharts_proxy.cs
+      member: RsseSpaceOutSystemsCharts
+      start: 879
+      end: 8555
+      start_line: 26
+      end_line: 178
+    usage:
+      entities:
+        - ENT-002-017
+        - ENT-002-034
+        - ENT-002-039
+      actions: []
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.

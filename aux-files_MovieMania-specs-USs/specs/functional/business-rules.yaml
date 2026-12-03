@@ -1,0 +1,307 @@
+status: pending_human_review
+business_rules:
+  - id: BR-001
+    type: navigation_rule
+    description: Successful sign-in uses LastURL when nonempty and otherwise the application root.
+    capability: CAP-001
+    enforcement_scope: Sign-in client handler after successful server response.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-001
+    technical_refs:
+      - SCR-002-003
+  - id: BR-002
+    type: validation_rule
+    description: Embedded registration accepts mobile phone length zero or ten; the inspected condition is not a digit-only test.
+    capability: CAP-002
+    enforcement_scope: Embedded Login registration client path.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+    technical_refs:
+      - SCR-002-003
+  - id: BR-003
+    type: validation_rule
+    description: Name uses pattern '^[a-zA-Z]*$'; email uses '^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$'; username uses '^[A-Za-z]'. All calls pass IgnoreCase true. Empty-name rejection is not supplied by the name regex alone.
+    capability: CAP-002
+    enforcement_scope: Validation helper outputs consumed by embedded registration; not invoked by the core create-user action.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+      - AMB-F-005
+    evidence_refs:
+      - EV-F-004
+      - EV-F-002
+    technical_refs:
+      - ACT-001-011
+  - id: BR-004
+    type: validation_rule
+    description: Password search uses ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$ with IgnoreCase true. Do not equate the UI uppercase/lowercase message with proven case-sensitive enforcement.
+    capability: CAP-002
+    enforcement_scope: Validation helper and external regex adapter; not a universal persistence invariant.
+    confidence: high
+    ambiguities:
+      - AMB-F-005
+    evidence_refs:
+      - EV-F-004
+      - EV-F-024
+    technical_refs:
+      - ACT-001-011
+      - ACT-001-009
+  - id: BR-005
+    type: validation_rule
+    description: Embedded registration marks password confirmation invalid when it differs from the password and creates only when Form1 is valid.
+    capability: CAP-002
+    enforcement_scope: Login registration client handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+    technical_refs:
+      - SCR-002-003
+  - id: BR-006
+    type: observed_security_behaviour
+    description: Both registration paths assign active true and creation time before calling registration; the core action creates the user before dispatching and returning the generated code.
+    capability: CAP-002
+    enforcement_scope: Inspected registration client and core action order; durable activation semantics not proven.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-P-001
+    technical_refs:
+      - ACT-001-010
+  - id: BR-007
+    type: validation_rule
+    description: A valid confirmation form compares entered code with a navigation input; equality navigates to Login and mismatch displays Invalid OTP.
+    capability: CAP-003
+    enforcement_scope: Browser confirmation handler only; no server activation write or expiry check in this handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-P-002
+    technical_refs:
+      - SCR-002-002
+  - id: BR-008
+    type: permission_rule
+    description: MovieDetail server CheckPermissions accepts Registered or OSMDbAdmin; if both checks fail it throws ExcptNotOSMDbAdmin with message OSMDbAdmin role required.
+    capability: CAP-005
+    enforcement_scope: MovieDetail generated server screen permission check
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+    technical_refs:
+      - SCR-002-009
+      - ROL-002-001
+  - id: BR-009
+    type: validation_rule
+    description: Movie save rejects gross takings below zero and requires exactly zero when the release year is later than the current year.
+    capability: CAP-005
+    enforcement_scope: MovieDetail client save; the core action delegates to persistence without these checks.
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+    technical_refs:
+      - SCR-002-009
+      - ACT-001-004
+  - id: BR-010
+    type: validation_rule
+    description: Person save rejects birth dates greater than or equal to today although its message mentions only future dates.
+    capability: CAP-008
+    enforcement_scope: PersonDetails client save only.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-015
+      - EV-F-016
+    technical_refs:
+      - SCR-002-008
+  - id: BR-011
+    type: validation_rule
+    description: Person save rejects birth after death unless death formats as 1900-01-01; equality is not rejected by this comparison.
+    capability: CAP-008
+    enforcement_scope: PersonDetails client save only.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+    technical_refs:
+      - SCR-002-008
+  - id: BR-012
+    type: permission_rule
+    description: Cast/crew persistence requires Functions.ssCheckOSMDbAdminRole; failure raises ExcptNotOSMDbAdmin with User Dont Have Access and is handled with rollback and IsSuccess false.
+    capability: CAP-009
+    enforcement_scope: Core person/movie/role action.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-018
+    technical_refs:
+      - ACT-001-008
+      - ROL-001-001
+  - id: BR-013
+    type: navigation_rule
+    description: Cast/crew save displays success or warning according to IsSuccess and navigates back to MovieDetail after either returned outcome.
+    capability: CAP-009
+    enforcement_scope: AddCastAndCrew client save after valid form and normal response.
+    confidence: high
+    ambiguities:
+      - AMB-F-013
+    evidence_refs:
+      - EV-F-017
+    technical_refs:
+      - SCR-002-005
+  - id: BR-014
+    type: permission_rule
+    description: Rating persistence requires Functions.ssCheckRegisteredRole; failure raises NotRegisteredException with You need to be registered to give a rating and is handled with rollback and Success false.
+    capability: CAP-006
+    enforcement_scope: Core rating action.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-P-003
+    technical_refs:
+      - ACT-001-012
+  - id: BR-015
+    type: suspected_defect
+    description: Rating returns the input record ID on both success and handled failure instead of the output ID produced by persistence.
+    capability: CAP-006
+    enforcement_scope: Core rating action output assignments.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+    technical_refs:
+      - ACT-001-012
+  - id: BR-016
+    type: observed_client_behaviour
+    description: After the rating action returns the client assigns the returned ID and selected stars and refreshes average data without branching on Success.
+    capability: CAP-006
+    enforcement_scope: MovieDetail star-click handler; displayed state is not proof of persistence success.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-F-012
+    technical_refs:
+      - SCR-002-009
+  - id: BR-017
+    type: query_rule
+    description: Existing rating lookup filters by both user ID and movie ID and uses a single-record query mode; this does not establish database uniqueness.
+    capability: CAP-006
+    enforcement_scope: Rating query construction.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-F-022
+    technical_refs:
+      - ENT-001-007
+      - SCR-002-009
+  - id: BR-018
+    type: query_rule
+    description: A nonempty movie keyword matches title or plot substrings but also admits rows whose title or plot is blank; an optional genre filter is combined with that expression.
+    capability: CAP-004
+    enforcement_scope: Movies query predicate; not a claim about intended search semantics.
+    confidence: high
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-011
+    technical_refs:
+      - SCR-002-007
+  - id: BR-019
+    type: list_rule
+    description: Sorting the same nonempty ascending sort appends DESC; otherwise the requested sort is assigned. Sorting resets start index to zero and refreshes; paging sets the supplied index. Search refresh has no explicit index reset in its handler.
+    capability: CAP-004
+    enforcement_scope: Movies client list handlers.
+    confidence: high
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-010
+    technical_refs:
+      - SCR-002-007
+  - id: BR-020
+    type: bootstrap_rule
+    description: Movie and person imports independently test table emptiness and skip workbook conversion when any row exists.
+    capability: CAP-010
+    enforcement_scope: Core background business actions.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+  - id: BR-021
+    type: import_rule
+    description: Movie imports copy title/year/plot/gross/DVD fields; person imports copy name/surname/birth/death fields. Zero-byte input and invalid spreadsheet column types raise exceptions.
+    capability: CAP-010
+    enforcement_scope: Core spreadsheet conversion and row loops.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+    technical_refs:
+      - ACT-001-001
+      - ACT-001-002
+  - id: BR-022
+    type: runtime_boundary
+    description: Both timer Schedule getters obtain schedule values from runtime storage; a production frequency is not a source constant.
+    capability: CAP-010
+    enforcement_scope: Timer Schedule properties.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-F-020
+      - EV-F-021
+    technical_refs:
+      - TMR-001-001
+      - TMR-001-002
+  - id: BR-023
+    type: identity_rule
+    description: A nonempty unified logout URL bypasses the local logout branch; otherwise local logout precedes the lookup of a unified login URL.
+    capability: CAP-011
+    enforcement_scope: Logout server action.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-006
+    technical_refs:
+      - ACT-002-002
+  - id: BR-024
+    type: visibility_rule
+    description: Access-denied Login action is rendered only when current user ID equals the null identifier; Go Back invokes navigateBack.
+    capability: CAP-012
+    enforcement_scope: Access-denied view.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-008
+    technical_refs:
+      - SCR-002-001

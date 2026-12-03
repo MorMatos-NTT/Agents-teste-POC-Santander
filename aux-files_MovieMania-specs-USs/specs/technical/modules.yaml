@@ -1,0 +1,96 @@
+modules:
+  - id: MOD-001
+    name: OSMDb_Coremodule
+    version: 1
+    namespace: ssOSMDb_Coremodule
+    type: service
+    layer: null
+    home_screen: null
+    application_key: 67440f77-4be8-42f9-8625-504dec590995
+    source_file: docs/outsystems-exports/OSMDb_Coremodule.v1/moduleDefinitions.json
+    metadata:
+      moduleName: OSMDb_Coremodule
+      ownerAppKey: 67440f77-4be8-42f9-8625-504dec590995
+      homeScreenName: null
+      splashScreenName: null
+      screens: []
+      staticEntities: {}
+  - id: MOD-002
+    name: MovieMania
+    version: 10
+    namespace: ssMovieMania
+    type: reactive-web
+    layer: null
+    home_screen: MainFlow.Movies
+    application_key: 67440f77-4be8-42f9-8625-504dec590995
+    source_file: docs/outsystems-exports/MovieMania.v10/moduleDefinitions.json
+    metadata:
+      moduleName: MovieMania
+      ownerAppKey: 67440f77-4be8-42f9-8625-504dec590995
+      homeScreenName: MainFlow.Movies
+      splashScreenName: null
+      screens:
+        - screenUrl: InvalidPermissions
+          screenKey: 2b4875e6-4842-4a90-bbe5-5e12808a4563
+          screenName: Common.InvalidPermissions
+          viewModuleName: MovieMania.Common.InvalidPermissions.mvc$view
+          modelModuleName: MovieMania.Common.InvalidPermissions.mvc$model
+          controllerModuleName: MovieMania.Common.InvalidPermissions.mvc$controller
+          webFlowControllerModuleName: MovieMania.Common.controller
+        - screenUrl: Otp
+          screenKey: 2d1fe730-708b-4e1b-a89b-becb611bcfea
+          screenName: Common.Otp
+          viewModuleName: MovieMania.Common.Otp.mvc$view
+          modelModuleName: MovieMania.Common.Otp.mvc$model
+          controllerModuleName: MovieMania.Common.Otp.mvc$controller
+          webFlowControllerModuleName: MovieMania.Common.controller
+        - screenUrl: Login
+          screenKey: 99f0ac75-d4fc-461b-97af-4cef92c6de58
+          screenName: Common.Login
+          viewModuleName: MovieMania.Common.Login.mvc$view
+          modelModuleName: MovieMania.Common.Login.mvc$model
+          controllerModuleName: MovieMania.Common.Login.mvc$controller
+          webFlowControllerModuleName: MovieMania.Common.controller
+        - screenUrl: SignUp
+          screenKey: f905cabc-687e-4ed9-b40d-1d505c3a1866
+          screenName: Common.SignUp
+          viewModuleName: MovieMania.Common.SignUp.mvc$view
+          modelModuleName: MovieMania.Common.SignUp.mvc$model
+          controllerModuleName: MovieMania.Common.SignUp.mvc$controller
+          webFlowControllerModuleName: MovieMania.Common.controller
+        - screenUrl: AddCastAndCrew
+          screenKey: 4ccba126-3933-4420-8d0a-b2d769bde304
+          screenName: MainFlow.AddCastAndCrew
+          viewModuleName: MovieMania.MainFlow.AddCastAndCrew.mvc$view
+          modelModuleName: MovieMania.MainFlow.AddCastAndCrew.mvc$model
+          controllerModuleName: MovieMania.MainFlow.AddCastAndCrew.mvc$controller
+          webFlowControllerModuleName: MovieMania.MainFlow.controller
+        - screenUrl: Person
+          screenKey: 521515e9-3a03-49b7-b288-b7c4dad9d8a8
+          screenName: MainFlow.Person
+          viewModuleName: MovieMania.MainFlow.Person.mvc$view
+          modelModuleName: MovieMania.MainFlow.Person.mvc$model
+          controllerModuleName: MovieMania.MainFlow.Person.mvc$controller
+          webFlowControllerModuleName: MovieMania.MainFlow.controller
+        - screenUrl: Movies
+          screenKey: 7d469cd7-fb7f-4254-89f7-c5ccdf4b6209
+          screenName: MainFlow.Movies
+          viewModuleName: MovieMania.MainFlow.Movies.mvc$view
+          modelModuleName: MovieMania.MainFlow.Movies.mvc$model
+          controllerModuleName: MovieMania.MainFlow.Movies.mvc$controller
+          webFlowControllerModuleName: MovieMania.MainFlow.controller
+        - screenUrl: PersonDetails
+          screenKey: ba8ba30d-dd99-4345-95c7-76365e6de8b7
+          screenName: MainFlow.PersonDetails
+          viewModuleName: MovieMania.MainFlow.PersonDetails.mvc$view
+          modelModuleName: MovieMania.MainFlow.PersonDetails.mvc$model
+          controllerModuleName: MovieMania.MainFlow.PersonDetails.mvc$controller
+          webFlowControllerModuleName: MovieMania.MainFlow.controller
+        - screenUrl: MovieDetail
+          screenKey: ff1fa586-a08b-4c6f-aba5-ae9f1bf03068
+          screenName: MainFlow.MovieDetail
+          viewModuleName: MovieMania.MainFlow.MovieDetail.mvc$view
+          modelModuleName: MovieMania.MainFlow.MovieDetail.mvc$model
+          controllerModuleName: MovieMania.MainFlow.MovieDetail.mvc$controller
+          webFlowControllerModuleName: MovieMania.MainFlow.controller
+      staticEntities: {}

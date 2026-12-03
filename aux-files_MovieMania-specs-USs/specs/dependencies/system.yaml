@@ -1,0 +1,123 @@
+system_dependencies:
+  - id: DEP-001-002
+    name: Users
+    consumer: MOD-001
+    internal_module: null
+    category: outsystems_module
+    proxy_identity:
+      text: // Proxy for reference eSpace with name Users and key uBbKSn26i0uQihplNOGGHg
+      start_line: 1
+    source_file: docs/outsystems-exports/OSMDb_Coremodule.v1/referencesProxy/eSpace_Users_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/referencesProxy/eSpace_Users_proxy.cs
+      member: RsseSpaceUsers
+      start: 869
+      end: 2825
+      start_line: 26
+      end_line: 83
+    usage:
+      entities: []
+      actions:
+        - ACT-001-003
+        - ACT-001-013
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.
+  - id: DEP-002-005
+    name: OutSystemsUIWeb
+    consumer: MOD-002
+    internal_module: null
+    category: outsystems_module
+    proxy_identity:
+      text: // Proxy for reference eSpace with name OutSystemsUIWeb and key myrbbCJ0SkWXenxwcThDrA
+      start_line: 1
+    source_file: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_OutSystemsUIWeb_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_OutSystemsUIWeb_proxy.cs
+      member: RsseSpaceOutSystemsUIWeb
+      start: 877
+      end: 2330
+      start_line: 26
+      end_line: 71
+    usage:
+      entities: []
+      actions:
+        - ACT-002-013
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.
+  - id: DEP-002-006
+    name: OutSystemsUI
+    consumer: MOD-002
+    internal_module: null
+    category: outsystems_module
+    proxy_identity:
+      text: // Proxy for reference eSpace with name OutSystemsUI and key KhBFfIXHMUKgK7kGt1Kasg
+      start_line: 1
+    source_file: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_OutSystemsUI_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_OutSystemsUI_proxy.cs
+      member: RsseSpaceOutSystemsUI
+      start: 871
+      end: 50678
+      start_line: 26
+      end_line: 1017
+    usage:
+      entities:
+        - ENT-002-001
+        - ENT-002-002
+        - ENT-002-003
+        - ENT-002-004
+        - ENT-002-005
+        - ENT-002-006
+        - ENT-002-007
+        - ENT-002-008
+        - ENT-002-009
+        - ENT-002-010
+        - ENT-002-011
+        - ENT-002-012
+        - ENT-002-013
+        - ENT-002-014
+        - ENT-002-015
+        - ENT-002-016
+        - ENT-002-018
+        - ENT-002-019
+        - ENT-002-022
+        - ENT-002-026
+        - ENT-002-027
+        - ENT-002-028
+        - ENT-002-029
+        - ENT-002-030
+        - ENT-002-031
+        - ENT-002-032
+        - ENT-002-033
+        - ENT-002-035
+        - ENT-002-036
+      actions: []
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.
+  - id: DEP-002-007
+    name: Users
+    consumer: MOD-002
+    internal_module: null
+    category: outsystems_module
+    proxy_identity:
+      text: // Proxy for reference eSpace with name Users and key FM_ROoQ8OkqswYweeOi0Wg
+      start_line: 1
+    source_file: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_Users_proxy.cs
+    evidence:
+      path: docs/outsystems-exports/MovieMania.v10/referencesProxy/eSpace_Users_proxy.cs
+      member: RsseSpaceUsers
+      start: 857
+      end: 4573
+      start_line: 26
+      end_line: 131
+    usage:
+      entities: []
+      actions:
+        - ACT-002-003
+        - ACT-002-015
+        - ACT-002-016
+        - ACT-002-017
+        - ACT-002-018
+        - ACT-002-019
+    unjustified: null
+    limitation: No absence-of-usage or migration criticality inferred from missing static callers.

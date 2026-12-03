@@ -1,0 +1,47 @@
+schema_version: 1
+source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+pilot_sha256: 02ff48d9cbe00e922d31e5e8bd0d3c6f607c3814f35c4eb4a5664dc37f6585e9
+status: source_anchors_and_references_validated
+runtime_tests_executed: false
+functional_completeness_claimed: false
+counts:
+  journeys: 3
+  rules: 3
+  scenarios: 6
+  ambiguities: 3
+  evidence: 4
+limitations:
+  - Anchor and reference checks do not independently prove the semantic interpretation.
+evidence:
+  - id: EV-P-001
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionSignUp.cs
+    module: MOD-001
+    symbol: ActionSignUp
+    file_sha256: c37a16cb13c8ab44238b19ad07c3e54ee1ece0c51cbcf32b590e7146520e0cc7
+    start_line: 55
+    end_line: 107
+    excerpt_sha256: e841cb6edd1a4a69637e9a15f24763fe80af78828816ea96341c079852b272cb
+  - id: EV-P-002
+    path: docs/outsystems-exports/MovieMania.v10/scripts/MovieMania.Common.Otp.mvc.js
+    module: MOD-002
+    symbol: Controller.prototype._validateOtpOnClick$Action
+    file_sha256: f3223625ae8855bb0c34516abdfed3e0d34eaea3e2264069e661b66a8b54138c
+    start_line: 342
+    end_line: 379
+    excerpt_sha256: f71727e73b6044f441ad0d0f7d08efab438998ab5496210fc78feae0cfcf6cbb
+  - id: EV-P-003
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionUserMovieRatingCreateOrUpdate.cs
+    module: MOD-001
+    symbol: ActionUserMovieRatingCreateOrUpdate
+    file_sha256: 6959474d30e7040d8ea976086d5df4672dc6b58a5d9db5ee805148362bd517c5
+    start_line: 53
+    end_line: 136
+    excerpt_sha256: 270755b2cbf6e8b9b3538d08e375477f982ef83b068b2b8d0c97e511c21978b6
+  - id: EV-P-004
+    path: docs/outsystems-exports/OSMDb_Coremodule.v1/Actions.ActionBootstrapMovies.cs
+    module: MOD-001
+    symbol: ActionBootstrapMovies and query/import helpers
+    file_sha256: c38955c93cebf3e9220b7a78d23348030a4aa0ee189083d9ce05fb501c72c10d
+    start_line: 49
+    end_line: 323
+    excerpt_sha256: 63c4360cf3710dea9bf21be1ebbdfc373ed1c4d376ff8cda72ebdd199fbde505

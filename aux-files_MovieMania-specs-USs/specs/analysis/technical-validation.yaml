@@ -1,0 +1,29 @@
+status: passed_with_explicit_boundaries
+source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+counts:
+  entities: 39
+  static_entities: 2
+  actions: 32
+  screens: 9
+  web_blocks: 10
+  roles: 2
+  exceptions: 2
+  structures: 31
+  processes: 0
+  timers: 2
+  email_templates: 1
+  site_properties: 4
+  dependencies_consumed: 9
+  supporting_sources: 91
+consumed_entity_copies: 7
+checks:
+  - Inventory detail gates passed
+  - Consumed entity attributes identical
+  - Owning screen metadata reconciled
+  - Top-level technical IDs unique
+  - Source hashes unchanged
+limitations:
+  - Roslyn provides syntax, not a compilation against platform DLLs.
+  - Attribute metadata positional flags are preserved without undocumented semantic defaults.
+  - Static values and resource payloads remain runtime/binary boundaries.
+  - CSS token extraction is deferred to Phase 5.

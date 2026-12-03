@@ -1,0 +1,13 @@
+statistics:
+  modules: 2
+  owned_entities: 6
+  external_entities: 33
+  actions: 32
+  screens: 9
+  web_blocks: 10
+  timers: 2
+  graph_nodes: 6311
+  graph_edges: 2152
+  navigation_edges: 26
+  unresolved_call_boundaries: 1034
+  possibly_unreachable: 13

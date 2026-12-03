@@ -1,0 +1,2141 @@
+email_templates:
+  - id: EML-001-001
+    name: Emails_SendEmail
+    module: MOD-001
+    source_file: docs/outsystems-exports/OSMDb_Coremodule.v1/Emails.SendEmail.cs
+    members:
+      - kind: ClassDeclaration
+        name: Emails_SendEmail
+        owner: null
+        member: null
+        span:
+          start: 671
+          end: 6798
+          start_line: 19
+          end_line: 153
+        type: null
+        modifiers: public
+        attributes: []
+        signature: null
+        bases:
+          - EmailScreen
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: binaryImages
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 787
+          end: 858
+          start_line: 21
+          end_line: 21
+        type: Dictionary<string, EmailProcessor.BinaryImageInfo>
+        modifiers: private
+        attributes: []
+        signature: null
+        bases: null
+        value: new Dictionary<string, EmailProcessor.BinaryImageInfo>()
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: inlineCss
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 891
+          end: 900
+          start_line: 22
+          end_line: 22
+        type: string
+        modifiers: private static
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: RecognizedProtocols
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 955
+          end: 1041
+          start_line: 23
+          end_line: 23
+        type: IEnumerable<string>
+        modifiers: private static readonly
+        attributes: []
+        signature: null
+        bases: null
+        value: new List<string> { "http:", "https:", "outsystems:", "mailto:" }
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: DateFormat
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1075
+          end: 1104
+          start_line: 25
+          end_line: 25
+        type: string
+        modifiers: private const
+        attributes: []
+        signature: null
+        bases: null
+        value: "\"yyyy'-'MM'-'dd\""
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: TimeFormat
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1136
+          end: 1163
+          start_line: 26
+          end_line: 26
+        type: string
+        modifiers: private const
+        attributes: []
+        signature: null
+        bases: null
+        value: "\"HH':'mm':'ss\""
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: DateTimeFormat
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1195
+          end: 1247
+          start_line: 27
+          end_line: 27
+        type: string
+        modifiers: private const
+        attributes: []
+        signature: null
+        bases: null
+        value: "\"yyyy'-'MM'-'dd'T'HH':'mm':'ss.ZZZ\""
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: _template
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1294
+          end: 1303
+          start_line: 31
+          end_line: 31
+        type: string
+        modifiers: private static
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: PropertyDeclaration
+        name: Template
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1314
+          end: 1461
+          start_line: 32
+          end_line: 34
+        type: string
+        modifiers: internal
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: "{\r
+
+          \            get { return _template ?? (_template = GetTemplateContent(\"Emails.SendEmail.html.resources\")); }\r
+
+          \        }"
+        documentation: []
+      - kind: VariableDeclarator
+        name: CssModuleName
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1494
+          end: 1528
+          start_line: 36
+          end_line: 36
+        type: string
+        modifiers: private const
+        attributes: []
+        signature: null
+        bases: null
+        value: '"OSMDb_Coremodule"'
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: CssFiles
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1583
+          end: 1626
+          start_line: 37
+          end_line: 39
+        type: IEnumerable<string>
+        modifiers: private static readonly
+        attributes: []
+        signature: null
+        bases: null
+        value: "new List<string> { \r\n\r\n        }"
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: CreateEmail
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 1639
+          end: 2989
+          start_line: 41
+          end_line: 64
+        type: int
+        modifiers: public
+        attributes: []
+        signature:
+          - name: heContext
+            type: HeContext
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1662
+              end: 1681
+              start_line: 41
+              end_line: 41
+          - name: from
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1683
+              end: 1694
+              start_line: 41
+              end_line: 41
+          - name: to
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1696
+              end: 1705
+              start_line: 41
+              end_line: 41
+          - name: cc
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1707
+              end: 1716
+              start_line: 41
+              end_line: 41
+          - name: bcc
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1718
+              end: 1728
+              start_line: 41
+              end_line: 41
+          - name: storeContent
+            type: bool
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1731
+              end: 1748
+              start_line: 41
+              end_line: 41
+          - name: inParamName
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1750
+              end: 1768
+              start_line: 41
+              end_line: 41
+          - name: inParamotp
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 1769
+              end: 1786
+              start_line: 41
+              end_line: 41
+        bases: null
+        value: null
+        body: "{\r
+
+          \            OSTrace.Debug(\"Sending email 'Emails_SendEmail' from: {0} to: {1} (cc: {2}, bbc: {3})\", from, to, cc, bcc);\r
+
+          \            try {\r
+
+          \                return EmailProcessor.CreateEmail(GetUrlForEmailProcessor(),\r
+
+          \                    GetEmailContent(heContext, inParamName,inParamotp), \r
+
+          \                    from,\r
+
+          \                    to,\r
+
+          \                    cc,\r
+
+          \                    bcc,\r
+
+          \                    activityId: 0,\r
+
+          \                    tenantId: heContext.Session.TenantId,\r
+
+          \                    eSpaceId: 1196,\r
+
+          \                    emailDefSSKey: \"13532e2f-19cb-4a3c-bd7e-99eb270091f6\",\r
+
+          \                    storeContent: storeContent,\r
+
+          \                    headers: new List<string> { }, // TODO: Headers\r
+
+          \                    attachments:   new List<EmailProcessor.EmailAttachment> { }, \r
+
+          \                    realHostname: heContext.AppInfo.Properties.DefaultDnsName,\r
+
+          \                    extraImagesToAppend: ImagesToEmbed());\r
+
+          \            } catch (Exception e) {\r
+
+          \                const string message = \"The email 'Emails_SendEmail' could not be created.\";\r
+
+          \                OSTrace.Error(message, e);\r
+
+          \                throw new EmailException(message, e);\r
+
+          \            }\r
+
+          \        }"
+        documentation: []
+      - kind: Parameter
+        name: heContext
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1662
+          end: 1681
+          start_line: 41
+          end_line: 41
+        type: HeContext
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: from
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1683
+          end: 1694
+          start_line: 41
+          end_line: 41
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: to
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1696
+          end: 1705
+          start_line: 41
+          end_line: 41
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: cc
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1707
+          end: 1716
+          start_line: 41
+          end_line: 41
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: bcc
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1718
+          end: 1728
+          start_line: 41
+          end_line: 41
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: storeContent
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1731
+          end: 1748
+          start_line: 41
+          end_line: 41
+        type: bool
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: inParamName
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1750
+          end: 1768
+          start_line: 41
+          end_line: 41
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: inParamotp
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 1769
+          end: 1786
+          start_line: 41
+          end_line: 41
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: message
+        owner: Emails_SendEmail
+        member: CreateEmail
+        span:
+          start: 2801
+          end: 2863
+          start_line: 60
+          end_line: 60
+        type: string
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: "\"The email 'Emails_SendEmail' could not be created.\""
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: GetEmailContent
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 3001
+          end: 3903
+          start_line: 66
+          end_line: 81
+        type: string
+        modifiers: internal
+        attributes: []
+        signature:
+          - name: heContext
+            type: HeContext
+            modifiers: ""
+            default_value: null
+            span:
+              start: 3033
+              end: 3052
+              start_line: 66
+              end_line: 66
+          - name: inParamName
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 3054
+              end: 3072
+              start_line: 66
+              end_line: 66
+          - name: inParamotp
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 3073
+              end: 3090
+              start_line: 66
+              end_line: 66
+        bases: null
+        value: null
+        body: "{\r
+
+          \            if (string.IsNullOrEmpty(inlineCss)) {\r
+
+          \                inlineCss = GetInlineStyleSheetInclude(CssFiles, CssModuleName, heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null);\r
+
+          \            }\r
+
+          \            binaryImages = new Dictionary<string, EmailProcessor.BinaryImageInfo>();\r
+
+          \            var expressions = new TemplateData();\r
+
+          \r
+
+          \            expressions.Add(\"STYLE\", inlineCss);\r
+
+          \            expressions.Add(\"KwahXyjSTa0y2EcIMQib_dQ_Value\", HtmlEncode(inParamName.ToString()));\r
+
+          \            expressions.Add(\"KkQBEEt8oyEeQY7CuzF2NXQ_Value\", HtmlEncode(inParamotp.ToString()));\r
+
+          \r
+
+          \r
+
+          \            var content = Render(Template, expressions);\r
+
+          \            OSTrace.Debug(\"Email 'Emails_SendEmail' content:{0}{1}\", Environment.NewLine, content);\r
+
+          \            return content;\r
+
+          \        }"
+        documentation: []
+      - kind: Parameter
+        name: heContext
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        span:
+          start: 3033
+          end: 3052
+          start_line: 66
+          end_line: 66
+        type: HeContext
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: inParamName
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        span:
+          start: 3054
+          end: 3072
+          start_line: 66
+          end_line: 66
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: inParamotp
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        span:
+          start: 3073
+          end: 3090
+          start_line: 66
+          end_line: 66
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: expressions
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        span:
+          start: 3418
+          end: 3450
+          start_line: 71
+          end_line: 71
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: new TemplateData()
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: content
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        span:
+          start: 3722
+          end: 3761
+          start_line: 78
+          end_line: 78
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: Render(Template, expressions)
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: Iterate
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 3915
+          end: 4249
+          start_line: 83
+          end_line: 94
+        type: void
+        modifiers: internal
+        attributes: []
+        signature:
+          - name: list
+            type: IOSList
+            modifiers: ""
+            default_value: null
+            span:
+              start: 3937
+              end: 3949
+              start_line: 83
+              end_line: 83
+          - name: action
+            type: Action
+            modifiers: ""
+            default_value: null
+            span:
+              start: 3951
+              end: 3964
+              start_line: 83
+              end_line: 83
+        bases: null
+        value: null
+        body: "{\r
+
+          \            list.StartIteration();\r
+
+          \            try {\r
+
+          \                while (!list.Eof) {\r
+
+          \                    action();\r
+
+          \                    list.Advance();\r
+
+          \                }\r
+
+          \            } \r
+
+          \            finally {\r
+
+          \                list.EndIteration();\r
+
+          \            }\r
+
+          \        }"
+        documentation: []
+      - kind: Parameter
+        name: list
+        owner: Emails_SendEmail
+        member: Iterate
+        span:
+          start: 3937
+          end: 3949
+          start_line: 83
+          end_line: 83
+        type: IOSList
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: action
+        owner: Emails_SendEmail
+        member: Iterate
+        span:
+          start: 3951
+          end: 3964
+          start_line: 83
+          end_line: 83
+        type: Action
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: ImagesToEmbed
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 4261
+          end: 4579
+          start_line: 96
+          end_line: 101
+        type: List<EmailProcessor.BinaryImageInfo>
+        modifiers: internal
+        attributes: []
+        signature: []
+        bases: null
+        value: null
+        body: "{\r
+
+          \            var result = binaryImages.Values\r
+
+          \                .Select(x => new EmailProcessor.BinaryImageInfo(x.ContentID.Replace(\"cid:\", \"\"), x.ImageContent, x.FileName, x.ContentType))\r
+
+          \                .ToList();\r
+
+          \            return result;\r
+
+          \        }"
+        documentation: []
+      - kind: VariableDeclarator
+        name: result
+        owner: Emails_SendEmail
+        member: ImagesToEmbed
+        span:
+          start: 4342
+          end: 4539
+          start_line: 97
+          end_line: 99
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: "binaryImages.Values\r
+
+          \                .Select(x => new EmailProcessor.BinaryImageInfo(x.ContentID.Replace(\"cid:\", \"\"), x.ImageContent, x.FileName, x.ContentType))\r
+
+          \                .ToList()"
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: x
+        owner: Emails_SendEmail
+        member: ImagesToEmbed
+        span:
+          start: 4396
+          end: 4397
+          start_line: 98
+          end_line: 98
+        type: null
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: ReturnDomain
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 4585
+          end: 4957
+          start_line: 103
+          end_line: 111
+        type: string
+        modifiers: private static
+        attributes: []
+        signature:
+          - name: heContext
+            type: HeContext
+            modifiers: ""
+            default_value: null
+            span:
+              start: 4620
+              end: 4639
+              start_line: 103
+              end_line: 103
+        bases: null
+        value: null
+        body: "{\r
+
+          \            const string defaultValue = \"https://localhost\";\r
+
+          \r
+
+          \            if (heContext == null || heContext.AppInfo.Properties.DefaultDnsName.IsEmpty()) {\r
+
+          \                return defaultValue;\r
+
+          \            }\r
+
+          \            \r
+
+          \            return \"https://\" + heContext.AppInfo.Properties.DefaultDnsName;\r
+
+          \        }"
+        documentation: []
+      - kind: Parameter
+        name: heContext
+        owner: Emails_SendEmail
+        member: ReturnDomain
+        span:
+          start: 4620
+          end: 4639
+          start_line: 103
+          end_line: 103
+        type: HeContext
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: defaultValue
+        owner: Emails_SendEmail
+        member: ReturnDomain
+        span:
+          start: 4669
+          end: 4703
+          start_line: 104
+          end_line: 104
+        type: string
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: '"https://localhost"'
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: GetUrlForEmailProcessor
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 4969
+          end: 5838
+          start_line: 113
+          end_line: 128
+        type: string
+        modifiers: protected virtual
+        attributes: []
+        signature: []
+        bases: null
+        value: null
+        body: "{\r
+
+          \            string moduleURL = AppUtils.Instance == null ? \"\" : AppUtils.Instance.GetImagePath(/*internalAccess*/true);\r
+
+          \            string domain = DeploymentZoneResolution.ByModuleKeyWithScheme(AppInfo.GetAppInfo().eSpaceUIDAsKey);\r
+
+          \            string url = \"\";\r
+
+          \        \r
+
+          \            try {\r
+
+          \                url = (moduleURL.IsNullOrEmpty() || domain.IsNullOrEmpty()) ? \"\" : new Uri(new Uri(domain), moduleURL).AbsoluteUri;\r
+
+          \            } catch (Exception e) {\r
+
+          \                var message = String.Format(\"There was a problem creating the url with the following information: Domain: {0}, ModuleURL: {1} \", domain, moduleURL);\r
+
+          \                OSTrace.Error(message, e);\r
+
+          \            }\r
+
+          \        \r
+
+          \            OSTrace.Debug(\"Url passed to Email Processor: {0}.\", url);\r
+
+          \            return url;\r
+
+          \        \r
+
+          \        }"
+        documentation: []
+      - kind: VariableDeclarator
+        name: moduleURL
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        span:
+          start: 5042
+          end: 5141
+          start_line: 114
+          end_line: 114
+        type: string
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: 'AppUtils.Instance == null ? "" : AppUtils.Instance.GetImagePath(/*internalAccess*/true)'
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: domain
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        span:
+          start: 5163
+          end: 5255
+          start_line: 115
+          end_line: 115
+        type: string
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: DeploymentZoneResolution.ByModuleKeyWithScheme(AppInfo.GetAppInfo().eSpaceUIDAsKey)
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: url
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        span:
+          start: 5277
+          end: 5285
+          start_line: 116
+          end_line: 116
+        type: string
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: '""'
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: message
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        span:
+          start: 5507
+          end: 5650
+          start_line: 121
+          end_line: 121
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: 'String.Format("There was a problem creating the url with the following information: Domain: {0}, ModuleURL: {1} ", domain, moduleURL)'
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: CheckNotNull
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 5862
+          end: 6071
+          start_line: 132
+          end_line: 136
+        type: void
+        modifiers: private static
+        attributes: []
+        signature:
+          - name: obj
+            type: object
+            modifiers: ""
+            default_value: null
+            span:
+              start: 5895
+              end: 5905
+              start_line: 132
+              end_line: 132
+          - name: objDisplayName
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 5907
+              end: 5928
+              start_line: 132
+              end_line: 132
+        bases: null
+        value: null
+        body: "{\r
+
+          \            if (obj == null) {\r
+
+          \                throw new EmailException(objDisplayName + \" must not be null.\");\r
+
+          \            }\r
+
+          \        }"
+        documentation: []
+      - kind: Parameter
+        name: obj
+        owner: Emails_SendEmail
+        member: CheckNotNull
+        span:
+          start: 5895
+          end: 5905
+          start_line: 132
+          end_line: 132
+        type: object
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: Parameter
+        name: objDisplayName
+        owner: Emails_SendEmail
+        member: CheckNotNull
+        span:
+          start: 5907
+          end: 5928
+          start_line: 132
+          end_line: 132
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: MethodDeclaration
+        name: GetTemplateContent
+        owner: Emails_SendEmail
+        member: null
+        span:
+          start: 6083
+          end: 6791
+          start_line: 138
+          end_line: 152
+        type: string
+        modifiers: protected virtual
+        attributes: []
+        signature:
+          - name: templateName
+            type: string
+            modifiers: ""
+            default_value: null
+            span:
+              start: 6127
+              end: 6146
+              start_line: 138
+              end_line: 138
+        bases: null
+        value: null
+        body: "{\r
+
+          \            try {\r
+
+          \                var assembly = GetType().Assembly;\r
+
+          \                using (var stream = assembly.GetManifestResourceStream(templateName)) {\r
+
+          \                    var buffer = new byte[stream.Length];\r
+
+          \                    stream.Read(buffer, 0, (int)stream.Length);\r
+
+          \                    return Encoding.UTF8.GetStringWithoutBOM(buffer);\r
+
+          \                }\r
+
+          \            }\r
+
+          \            catch (Exception e) {\r
+
+          \                var message = \"The resource \" + templateName + \" was not loaded properly.\";\r
+
+          \                OSTrace.Error(message, e);\r
+
+          \                throw new EmailException(message, e);\r
+
+          \            }\r
+
+          \        }"
+        documentation: []
+      - kind: Parameter
+        name: templateName
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        span:
+          start: 6127
+          end: 6146
+          start_line: 138
+          end_line: 138
+        type: string
+        modifiers: ""
+        attributes: []
+        signature: null
+        bases: null
+        value: null
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: assembly
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        span:
+          start: 6190
+          end: 6219
+          start_line: 140
+          end_line: 140
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: GetType().Assembly
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: stream
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        span:
+          start: 6249
+          end: 6306
+          start_line: 141
+          end_line: 141
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: assembly.GetManifestResourceStream(templateName)
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: buffer
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        span:
+          start: 6335
+          end: 6367
+          start_line: 142
+          end_line: 142
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: new byte[stream.Length]
+        body: null
+        documentation: []
+      - kind: VariableDeclarator
+        name: message
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        span:
+          start: 6595
+          end: 6665
+          start_line: 148
+          end_line: 148
+        type: var
+        modifiers: null
+        attributes: []
+        signature: null
+        bases: null
+        value: '"The resource " + templateName + " was not loaded properly."'
+        body: null
+        documentation: []
+    calls:
+      - kind: InvocationExpression
+        span:
+          start: 1393
+          end: 1446
+          start_line: 33
+          end_line: 33
+        owner: Emails_SendEmail
+        member: Template
+        text: GetTemplateContent("Emails.SendEmail.html.resources")
+        target: GetTemplateContent
+        arguments:
+          - '"Emails.SendEmail.html.resources"'
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 1803
+          end: 1909
+          start_line: 42
+          end_line: 42
+        owner: Emails_SendEmail
+        member: CreateEmail
+        text: "OSTrace.Debug(\"Sending email 'Emails_SendEmail' from: {0} to: {1} (cc: {2}, bbc: {3})\", from, to, cc, bcc)"
+        target: OSTrace.Debug
+        arguments:
+          - "\"Sending email 'Emails_SendEmail' from: {0} to: {1} (cc: {2}, bbc: {3})\""
+          - from
+          - to
+          - cc
+          - bcc
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 1954
+          end: 2732
+          start_line: 44
+          end_line: 58
+        owner: Emails_SendEmail
+        member: CreateEmail
+        text: "EmailProcessor.CreateEmail(GetUrlForEmailProcessor(),\r
+
+          \                    GetEmailContent(heContext, inParamName,inParamotp), \r
+
+          \                    from,\r
+
+          \                    to,\r
+
+          \                    cc,\r
+
+          \                    bcc,\r
+
+          \                    activityId: 0,\r
+
+          \                    tenantId: heContext.Session.TenantId,\r
+
+          \                    eSpaceId: 1196,\r
+
+          \                    emailDefSSKey: \"13532e2f-19cb-4a3c-bd7e-99eb270091f6\",\r
+
+          \                    storeContent: storeContent,\r
+
+          \                    headers: new List<string> { }, // TODO: Headers\r
+
+          \                    attachments:   new List<EmailProcessor.EmailAttachment> { }, \r
+
+          \                    realHostname: heContext.AppInfo.Properties.DefaultDnsName,\r
+
+          \                    extraImagesToAppend: ImagesToEmbed())"
+        target: EmailProcessor.CreateEmail
+        arguments:
+          - GetUrlForEmailProcessor()
+          - GetEmailContent(heContext, inParamName,inParamotp)
+          - from
+          - to
+          - cc
+          - bcc
+          - "activityId: 0"
+          - "tenantId: heContext.Session.TenantId"
+          - "eSpaceId: 1196"
+          - 'emailDefSSKey: "13532e2f-19cb-4a3c-bd7e-99eb270091f6"'
+          - "storeContent: storeContent"
+          - "headers: new List<string> { }"
+          - "attachments:   new List<EmailProcessor.EmailAttachment> { }"
+          - "realHostname: heContext.AppInfo.Properties.DefaultDnsName"
+          - "extraImagesToAppend: ImagesToEmbed()"
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 1981
+          end: 2006
+          start_line: 44
+          end_line: 44
+        owner: Emails_SendEmail
+        member: CreateEmail
+        text: GetUrlForEmailProcessor()
+        target: GetUrlForEmailProcessor
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 2029
+          end: 2079
+          start_line: 45
+          end_line: 45
+        owner: Emails_SendEmail
+        member: CreateEmail
+        text: GetEmailContent(heContext, inParamName,inParamotp)
+        target: GetEmailContent
+        arguments:
+          - heContext
+          - inParamName
+          - inParamotp
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 2716
+          end: 2731
+          start_line: 58
+          end_line: 58
+        owner: Emails_SendEmail
+        member: CreateEmail
+        text: ImagesToEmbed()
+        target: ImagesToEmbed
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 2882
+          end: 2907
+          start_line: 61
+          end_line: 61
+        owner: Emails_SendEmail
+        member: CreateEmail
+        text: OSTrace.Error(message, e)
+        target: OSTrace.Error
+        arguments:
+          - message
+          - e
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3111
+          end: 3142
+          start_line: 67
+          end_line: 67
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: string.IsNullOrEmpty(inlineCss)
+        target: string.IsNullOrEmpty
+        arguments:
+          - inlineCss
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: string.IsNullOrEmpty(inlineCss)
+            branch: else
+            span:
+              start: 3107
+              end: 3314
+              start_line: 67
+              end_line: 69
+      - kind: InvocationExpression
+        span:
+          start: 3175
+          end: 3298
+          start_line: 68
+          end_line: 68
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: "GetInlineStyleSheetInclude(CssFiles, CssModuleName, heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null)"
+        target: GetInlineStyleSheetInclude
+        arguments:
+          - CssFiles
+          - CssModuleName
+          - "heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null"
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: string.IsNullOrEmpty(inlineCss)
+            branch: then
+            span:
+              start: 3107
+              end: 3314
+              start_line: 67
+              end_line: 69
+      - kind: InvocationExpression
+        span:
+          start: 3467
+          end: 3502
+          start_line: 73
+          end_line: 73
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: expressions.Add("STYLE", inlineCss)
+        target: expressions.Add
+        arguments:
+          - '"STYLE"'
+          - inlineCss
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3517
+          end: 3601
+          start_line: 74
+          end_line: 74
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: expressions.Add("KwahXyjSTa0y2EcIMQib_dQ_Value", HtmlEncode(inParamName.ToString()))
+        target: expressions.Add
+        arguments:
+          - '"KwahXyjSTa0y2EcIMQib_dQ_Value"'
+          - HtmlEncode(inParamName.ToString())
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3566
+          end: 3600
+          start_line: 74
+          end_line: 74
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: HtmlEncode(inParamName.ToString())
+        target: HtmlEncode
+        arguments:
+          - inParamName.ToString()
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3577
+          end: 3599
+          start_line: 74
+          end_line: 74
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: inParamName.ToString()
+        target: inParamName.ToString
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3616
+          end: 3699
+          start_line: 75
+          end_line: 75
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: expressions.Add("KkQBEEt8oyEeQY7CuzF2NXQ_Value", HtmlEncode(inParamotp.ToString()))
+        target: expressions.Add
+        arguments:
+          - '"KkQBEEt8oyEeQY7CuzF2NXQ_Value"'
+          - HtmlEncode(inParamotp.ToString())
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3665
+          end: 3698
+          start_line: 75
+          end_line: 75
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: HtmlEncode(inParamotp.ToString())
+        target: HtmlEncode
+        arguments:
+          - inParamotp.ToString()
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3676
+          end: 3697
+          start_line: 75
+          end_line: 75
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: inParamotp.ToString()
+        target: inParamotp.ToString
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3732
+          end: 3761
+          start_line: 78
+          end_line: 78
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: Render(Template, expressions)
+        target: Render
+        arguments:
+          - Template
+          - expressions
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3776
+          end: 3862
+          start_line: 79
+          end_line: 79
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: OSTrace.Debug("Email 'Emails_SendEmail' content:{0}{1}", Environment.NewLine, content)
+        target: OSTrace.Debug
+        arguments:
+          - "\"Email 'Emails_SendEmail' content:{0}{1}\""
+          - Environment.NewLine
+          - content
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 3981
+          end: 4002
+          start_line: 84
+          end_line: 84
+        owner: Emails_SendEmail
+        member: Iterate
+        text: list.StartIteration()
+        target: list.StartIteration
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4081
+          end: 4089
+          start_line: 87
+          end_line: 87
+        owner: Emails_SendEmail
+        member: Iterate
+        text: action()
+        target: action
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4112
+          end: 4126
+          start_line: 88
+          end_line: 88
+        owner: Emails_SendEmail
+        member: Iterate
+        text: list.Advance()
+        target: list.Advance
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4203
+          end: 4222
+          start_line: 92
+          end_line: 92
+        owner: Emails_SendEmail
+        member: Iterate
+        text: list.EndIteration()
+        target: list.EndIteration
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4351
+          end: 4539
+          start_line: 97
+          end_line: 99
+        owner: Emails_SendEmail
+        member: ImagesToEmbed
+        text: "binaryImages.Values\r
+
+          \                .Select(x => new EmailProcessor.BinaryImageInfo(x.ContentID.Replace(\"cid:\", \"\"), x.ImageContent, x.FileName, x.ContentType))\r
+
+          \                .ToList()"
+        target: "binaryImages.Values\r
+
+          \                .Select(x => new EmailProcessor.BinaryImageInfo(x.ContentID.Replace(\"cid:\", \"\"), x.ImageContent, x.FileName, x.ContentType))\r
+
+          \                .ToList"
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4351
+          end: 4512
+          start_line: 97
+          end_line: 98
+        owner: Emails_SendEmail
+        member: ImagesToEmbed
+        text: "binaryImages.Values\r
+
+          \                .Select(x => new EmailProcessor.BinaryImageInfo(x.ContentID.Replace(\"cid:\", \"\"), x.ImageContent, x.FileName, x.ContentType))"
+        target: "binaryImages.Values\r
+
+          \                .Select"
+        arguments:
+          - x => new EmailProcessor.BinaryImageInfo(x.ContentID.Replace("cid:", ""), x.ImageContent, x.FileName, x.ContentType)
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4436
+          end: 4467
+          start_line: 98
+          end_line: 98
+        owner: Emails_SendEmail
+        member: ImagesToEmbed
+        text: x.ContentID.Replace("cid:", "")
+        target: x.ContentID.Replace
+        arguments:
+          - '"cid:"'
+          - '""'
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 4745
+          end: 4798
+          start_line: 106
+          end_line: 106
+        owner: Emails_SendEmail
+        member: ReturnDomain
+        text: heContext.AppInfo.Properties.DefaultDnsName.IsEmpty()
+        target: heContext.AppInfo.Properties.DefaultDnsName.IsEmpty
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context:
+          - condition: heContext == null || heContext.AppInfo.Properties.DefaultDnsName.IsEmpty()
+            branch: else
+            span:
+              start: 4720
+              end: 4854
+              start_line: 106
+              end_line: 108
+      - kind: InvocationExpression
+        span:
+          start: 5087
+          end: 5141
+          start_line: 114
+          end_line: 114
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: AppUtils.Instance.GetImagePath(/*internalAccess*/true)
+        target: AppUtils.Instance.GetImagePath
+        arguments:
+          - "true"
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5172
+          end: 5255
+          start_line: 115
+          end_line: 115
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: DeploymentZoneResolution.ByModuleKeyWithScheme(AppInfo.GetAppInfo().eSpaceUIDAsKey)
+        target: DeploymentZoneResolution.ByModuleKeyWithScheme
+        arguments:
+          - AppInfo.GetAppInfo().eSpaceUIDAsKey
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5219
+          end: 5239
+          start_line: 115
+          end_line: 115
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: AppInfo.GetAppInfo()
+        target: AppInfo.GetAppInfo
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5340
+          end: 5365
+          start_line: 119
+          end_line: 119
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: moduleURL.IsNullOrEmpty()
+        target: moduleURL.IsNullOrEmpty
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5369
+          end: 5391
+          start_line: 119
+          end_line: 119
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: domain.IsNullOrEmpty()
+        target: domain.IsNullOrEmpty
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5517
+          end: 5650
+          start_line: 121
+          end_line: 121
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: 'String.Format("There was a problem creating the url with the following information: Domain: {0}, ModuleURL: {1} ", domain, moduleURL)'
+        target: String.Format
+        arguments:
+          - '"There was a problem creating the url with the following information: Domain: {0}, ModuleURL: {1} "'
+          - domain
+          - moduleURL
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5669
+          end: 5694
+          start_line: 122
+          end_line: 122
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: OSTrace.Error(message, e)
+        target: OSTrace.Error
+        arguments:
+          - message
+          - e
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 5734
+          end: 5791
+          start_line: 125
+          end_line: 125
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: 'OSTrace.Debug("Url passed to Email Processor: {0}.", url)'
+        target: OSTrace.Debug
+        arguments:
+          - '"Url passed to Email Processor: {0}."'
+          - url
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 6201
+          end: 6210
+          start_line: 140
+          end_line: 140
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        text: GetType()
+        target: GetType
+        arguments: []
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 6258
+          end: 6306
+          start_line: 141
+          end_line: 141
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        text: assembly.GetManifestResourceStream(templateName)
+        target: assembly.GetManifestResourceStream
+        arguments:
+          - templateName
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 6390
+          end: 6432
+          start_line: 143
+          end_line: 143
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        text: stream.Read(buffer, 0, (int)stream.Length)
+        target: stream.Read
+        arguments:
+          - buffer
+          - "0"
+          - (int)stream.Length
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 6462
+          end: 6503
+          start_line: 144
+          end_line: 144
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        text: Encoding.UTF8.GetStringWithoutBOM(buffer)
+        target: Encoding.UTF8.GetStringWithoutBOM
+        arguments:
+          - buffer
+        condition: null
+        value: null
+        branches: null
+        context: []
+      - kind: InvocationExpression
+        span:
+          start: 6684
+          end: 6709
+          start_line: 149
+          end_line: 149
+        owner: Emails_SendEmail
+        member: GetTemplateContent
+        text: OSTrace.Error(message, e)
+        target: OSTrace.Error
+        arguments:
+          - message
+          - e
+        condition: null
+        value: null
+        branches: null
+        context: []
+    conditions:
+      - kind: IfStatement
+        span:
+          start: 3107
+          end: 3314
+          start_line: 67
+          end_line: 69
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: "if (string.IsNullOrEmpty(inlineCss)) {\r
+
+          \                inlineCss = GetInlineStyleSheetInclude(CssFiles, CssModuleName, heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null);\r
+
+          \            }"
+        target: null
+        arguments: null
+        condition: string.IsNullOrEmpty(inlineCss)
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                inlineCss = GetInlineStyleSheetInclude(CssFiles, CssModuleName, heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null);\r
+
+            \            }"
+          when_false: null
+        context: []
+      - kind: ConditionalExpression
+        span:
+          start: 3227
+          end: 3297
+          start_line: 68
+          end_line: 68
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: "heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null"
+        target: null
+        arguments: null
+        condition: heContext != null
+        value: null
+        branches: null
+        context:
+          - condition: string.IsNullOrEmpty(inlineCss)
+            branch: then
+            span:
+              start: 3107
+              end: 3314
+              start_line: 67
+              end_line: 69
+      - kind: WhileStatement
+        span:
+          start: 4040
+          end: 4146
+          start_line: 86
+          end_line: 89
+        owner: Emails_SendEmail
+        member: Iterate
+        text: "while (!list.Eof) {\r
+
+          \                    action();\r
+
+          \                    list.Advance();\r
+
+          \                }"
+        target: null
+        arguments: null
+        condition: "!list.Eof"
+        value: null
+        branches: null
+        context: []
+      - kind: IfStatement
+        span:
+          start: 4720
+          end: 4854
+          start_line: 106
+          end_line: 108
+        owner: Emails_SendEmail
+        member: ReturnDomain
+        text: "if (heContext == null || heContext.AppInfo.Properties.DefaultDnsName.IsEmpty()) {\r
+
+          \                return defaultValue;\r
+
+          \            }"
+        target: null
+        arguments: null
+        condition: heContext == null || heContext.AppInfo.Properties.DefaultDnsName.IsEmpty()
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                return defaultValue;\r
+
+            \            }"
+          when_false: null
+        context: []
+      - kind: ConditionalExpression
+        span:
+          start: 5054
+          end: 5141
+          start_line: 114
+          end_line: 114
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: 'AppUtils.Instance == null ? "" : AppUtils.Instance.GetImagePath(/*internalAccess*/true)'
+        target: null
+        arguments: null
+        condition: AppUtils.Instance == null
+        value: null
+        branches: null
+        context: []
+      - kind: ConditionalExpression
+        span:
+          start: 5339
+          end: 5447
+          start_line: 119
+          end_line: 119
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: '(moduleURL.IsNullOrEmpty() || domain.IsNullOrEmpty()) ? "" : new Uri(new Uri(domain), moduleURL).AbsoluteUri'
+        target: null
+        arguments: null
+        condition: (moduleURL.IsNullOrEmpty() || domain.IsNullOrEmpty())
+        value: null
+        branches: null
+        context: []
+      - kind: IfStatement
+        span:
+          start: 5945
+          end: 6060
+          start_line: 133
+          end_line: 135
+        owner: Emails_SendEmail
+        member: CheckNotNull
+        text: "if (obj == null) {\r
+
+          \                throw new EmailException(objDisplayName + \" must not be null.\");\r
+
+          \            }"
+        target: null
+        arguments: null
+        condition: obj == null
+        value: null
+        branches:
+          when_true: "{\r
+
+            \                throw new EmailException(objDisplayName + \" must not be null.\");\r
+
+            \            }"
+          when_false: null
+        context: []
+    assignments:
+      - kind: SimpleAssignmentExpression
+        span:
+          start: 1381
+          end: 1446
+          start_line: 33
+          end_line: 33
+        owner: Emails_SendEmail
+        member: Template
+        text: _template = GetTemplateContent("Emails.SendEmail.html.resources")
+        target: _template
+        arguments: null
+        condition: null
+        value: GetTemplateContent("Emails.SendEmail.html.resources")
+        branches: null
+        context: []
+      - kind: SimpleAssignmentExpression
+        span:
+          start: 3163
+          end: 3298
+          start_line: 68
+          end_line: 68
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: "inlineCss = GetInlineStyleSheetInclude(CssFiles, CssModuleName, heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null)"
+        target: inlineCss
+        arguments: null
+        condition: null
+        value: "GetInlineStyleSheetInclude(CssFiles, CssModuleName, heContext != null ? heContext.AppInfo.Properties.DefaultDnsName : null)"
+        branches: null
+        context:
+          - condition: string.IsNullOrEmpty(inlineCss)
+            branch: then
+            span:
+              start: 3107
+              end: 3314
+              start_line: 67
+              end_line: 69
+      - kind: SimpleAssignmentExpression
+        span:
+          start: 3328
+          end: 3399
+          start_line: 70
+          end_line: 70
+        owner: Emails_SendEmail
+        member: GetEmailContent
+        text: binaryImages = new Dictionary<string, EmailProcessor.BinaryImageInfo>()
+        target: binaryImages
+        arguments: null
+        condition: null
+        value: new Dictionary<string, EmailProcessor.BinaryImageInfo>()
+        branches: null
+        context: []
+      - kind: SimpleAssignmentExpression
+        span:
+          start: 5333
+          end: 5447
+          start_line: 119
+          end_line: 119
+        owner: Emails_SendEmail
+        member: GetUrlForEmailProcessor
+        text: 'url = (moduleURL.IsNullOrEmpty() || domain.IsNullOrEmpty()) ? "" : new Uri(new Uri(domain), moduleURL).AbsoluteUri'
+        target: url
+        arguments: null
+        condition: null
+        value: '(moduleURL.IsNullOrEmpty() || domain.IsNullOrEmpty()) ? "" : new Uri(new Uri(domain), moduleURL).AbsoluteUri'
+        branches: null
+        context: []
+    evidence:
+      path: docs/outsystems-exports/OSMDb_Coremodule.v1/Emails.SendEmail.cs
+      member: Emails_SendEmail
+      start: 671
+      end: 6798
+      start_line: 19
+      end_line: 153

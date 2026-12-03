@@ -1,0 +1,238 @@
+ambiguities:
+  - id: AMB-DEP-001
+    element: ACT-001-005
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-002
+    element: ACT-001-013
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-003
+    element: ACT-002-002
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-004
+    element: ACT-002-003
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-005
+    element: ACT-002-005
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-006
+    element: ACT-002-006
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-007
+    element: ACT-002-009
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-008
+    element: ACT-002-010
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-009
+    element: ACT-002-013
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-010
+    element: ACT-002-015
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-011
+    element: ACT-002-016
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-012
+    element: ACT-002-017
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-DEP-013
+    element: ACT-002-019
+    type: reachability
+    description: No resolved path from enumerated static roots; platform lifecycle, dynamic invocation and external consumers remain possible.
+    confidence: low
+    requires_human_review: true
+  - id: AMB-F-001
+    type: external_contract
+    description: Identity provider settings and session/logout effects are outside the supplied implementation; saved URL navigation is observed but not runtime-tested.
+    decision_needed: Obtain identity and environment contracts before approving target authentication behaviour.
+    confidence: medium
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-001
+      - EV-F-005
+      - EV-F-006
+    requires_human_review: true
+  - id: AMB-F-002
+    type: suspected_security_defect
+    description: Active user creation precedes OTP comparison and the comparison value is returned to the client and passed through navigation; secure activation is not established.
+    decision_needed: Decide target verification semantics separately from preserving the observed flow; investigate activation and transaction effects with runtime evidence.
+    confidence: medium
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-P-001
+      - EV-P-002
+    requires_human_review: true
+  - id: AMB-F-003
+    type: permission_boundary
+    description: Client Registered checks and server Registered-or-admin screen checks differ; core rating separately checks Registered.
+    decision_needed: Retain each enforcement boundary and verify provider role relationships; do not infer administrator inheritance or blanket write permissions.
+    confidence: medium
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-F-009
+      - EV-P-003
+    requires_human_review: true
+  - id: AMB-F-004
+    type: inconsistent_validation
+    description: Embedded registration calls the validation helper and checks phone length and confirmation; standalone registration does not perform the same checks in its submit handler.
+    decision_needed: Decide whether target entry points should preserve or unify this observed difference after widget constraints are extracted.
+    confidence: medium
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+      - EV-F-003
+      - EV-F-004
+    requires_human_review: true
+  - id: AMB-F-005
+    type: regex_boundary
+    description: Password pattern names both cases but IgnoreCase is true; UI wording must not be treated as proof of case-sensitive enforcement. The regex engine is an extension boundary.
+    decision_needed: Verify extension semantics where available and choose the intended target password policy without treating source UI text as approval.
+    confidence: medium
+    ambiguities:
+      - AMB-F-005
+    evidence_refs:
+      - EV-F-004
+      - EV-F-024
+    requires_human_review: true
+  - id: AMB-F-006
+    type: enforcement_scope
+    description: Movie and person business validation is in the client handlers, while their core actions directly delegate to persistence.
+    decision_needed: Finish endpoint and widget permission mapping from source and decide target server enforcement separately; do not infer it from hidden controls.
+    confidence: medium
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+      - EV-F-015
+      - EV-F-016
+    requires_human_review: true
+  - id: AMB-F-007
+    type: suspected_defect
+    description: Rating returns the input ID and the client does not branch on success; core body lacks explicit rating-range and user-ownership checks. Query lookup alone does not prove uniqueness.
+    decision_needed: Investigate persistence constraints and choose the saved-ID, ownership, range and failure-display contract before implementation.
+    confidence: medium
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-012
+      - EV-F-022
+    requires_human_review: true
+  - id: AMB-F-008
+    type: resource_runtime_boundary
+    description: Imports and their empty-table guards are visible; seed rows, production schedules, atomicity and effective retries are not established.
+    decision_needed: Decode available resource payloads where supported and obtain operational evidence for schedules and retries; retain both imports in scope.
+    confidence: medium
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+      - EV-F-020
+      - EV-F-021
+    requires_human_review: true
+  - id: AMB-F-009
+    type: unconfirmed_capability
+    description: CAP-013 and SC-030 are low-confidence recovery candidates because the named handler has no implemented recovery effect.
+    decision_needed: Continue analysis with recovery explicitly unconfirmed or supply an external recovery contract; do not invent a reset workflow.
+    confidence: low
+    ambiguities:
+      - AMB-F-009
+    evidence_refs:
+      - EV-F-007
+    requires_human_review: true
+  - id: AMB-F-010
+    type: observed_search_edge_case
+    description: Blank title or plot can satisfy nonempty keyword search; search refresh does not explicitly reset paging in its handler.
+    decision_needed: Review these observed edge cases separately from target search expectations.
+    confidence: medium
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-010
+      - EV-F-011
+    requires_human_review: true
+  - id: AMB-F-011
+    type: source_followup
+    description: People query has no explicit ordering and this draft has not established every widget-level limit, empty state or navigation condition.
+    decision_needed: Resolve widget and aggregate bindings during UI extraction from the supplied scripts; no user guess is required.
+    confidence: medium
+    ambiguities:
+      - AMB-F-011
+    evidence_refs:
+      - EV-F-014
+    requires_human_review: true
+  - id: AMB-F-012
+    type: date_semantics
+    description: Birth today is rejected although the message mentions future dates; death 1900-01-01 has sentinel handling.
+    decision_needed: Preserve exact conditions as observations and decide target date and null semantics before implementation.
+    confidence: medium
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+    requires_human_review: true
+  - id: AMB-F-013
+    type: failure_navigation
+    description: Cast/crew client navigates back after a returned failure result and core action does not explicitly enforce association uniqueness.
+    decision_needed: Review failure navigation and recover database constraints before choosing a target duplicate-credit policy.
+    confidence: medium
+    ambiguities:
+      - AMB-F-013
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+    requires_human_review: true
+  - id: AMB-F-014
+    type: external_contract
+    description: Email dispatch is visible but delivery, transport settings and persistence after failure are not established.
+    decision_needed: Obtain email environment and runtime failure evidence; static dispatch is not evidence of delivery.
+    confidence: medium
+    ambiguities:
+      - AMB-F-014
+    evidence_refs:
+      - EV-P-001
+    requires_human_review: true

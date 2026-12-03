@@ -1,0 +1,57 @@
+status: passed_pending_human_review
+source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+counts:
+  actors: 4
+  capabilities: 13
+  business_rules: 24
+  behaviours: 30
+  state_models: 2
+  external_interactions: 3
+  ambiguities: 14
+  confidence:
+    high: 74
+    medium: 0
+    low: 2
+continuation_review:
+  status: pending
+  business_decisions_approved: false
+  presented_on: 2026-09-28
+  source_snapshot: 099d47c43ec2337b3531bb475b391a74dd1c934cc372144a51f27a13645d4e03
+  report: docs/specs/docs/functional-review.md
+  scope: Current functional draft; continuation does not approve target behaviour or resolve open questions.
+  open_questions: 14
+  low_confidence_items:
+    - CAP-013
+    - SC-030
+  requested_choice: Continue analysis with gaps explicitly retained, or prioritize evidence and mappings before continuation.
+target_requirements_approved: false
+technical_elements_assessed:
+  server_actions_syntax_reconciled: 32
+  server_actions_call_evidence_assessed: 32
+  screens_assessed: 9
+  owned_entity_records: 6
+  external_domain_records: 1
+  background_timers: 2
+  bpt_processes: 0
+  method: Full syntax inventories plus selected complete business bodies, screen handlers, permission checks and query predicates.
+  boundary: Functional associations are not exhaustive execution-path verification; source-level gaps remain below.
+  infrastructure_disposition: Lifecycle stubs, forwarding actions, regex adapters, password visibility and generated platform methods remain technical evidence, not independent business capabilities.
+low_confidence_items:
+  - CAP-013
+  - SC-030
+checks:
+  - Source anchors resolve
+  - Technical and functional references resolve
+  - Every capability has scenarios
+  - Non-high confidence entries reference the review queue
+limitations:
+  - Draft recovered behaviour, not approved target requirements or a 100 percent functional-equivalence claim.
+  - No original-runtime, deployment, database or email delivery tests have been executed.
+  - Source census accounts for 804 files; infrastructure exclusions and binary boundaries are explicit in the per-module ledgers.
+  - The dependency graph retains 1034 unresolved call boundaries; 13 possibly unreachable actions are not deletion recommendations.
+  - UI layout, full control constraints, visibility, block composition, CSS and localization validation await authorized Phase 5.
+  - Domain attributes are preserved, but the current functional helper does not model proven relationship cardinalities or positional database constraint semantics; do not infer constraints from ID suffixes.
+  - No BPT process was extracted; state_models describe observed sequences rather than invented persisted status machines.
+  - Login contains a fixed-email sample-user query; its complete output/use path remains a source-answerable follow-up before implementation.
+  - Static genre and person-role values require runtime metadata or resource evidence; names must not be invented from opaque keys.
+  - User Stories remain blocked by current functional and traceability reviews; the required grouping is one story for each of the nine screens, with shared and offscreen dependencies retained.

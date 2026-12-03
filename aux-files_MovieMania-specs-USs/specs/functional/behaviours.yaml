@@ -1,0 +1,331 @@
+status: pending_human_review
+behaviours:
+  - id: SC-001
+    description: Successful sign-in navigation.
+    capability: CAP-001
+    given: Credentials are accepted by the identity boundary.
+    when: Sign-in completes.
+    then: Navigate to the saved URL or application root.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-001
+  - id: SC-002
+    description: Handled sign-in failure.
+    capability: CAP-001
+    given: Sign-in is executing.
+    when: A non-system exception is returned.
+    then: Reset executing state and show its error message.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-001
+  - id: SC-003
+    description: Embedded registration success path.
+    capability: CAP-002
+    given: Embedded registration passes field checks and Form1 is valid.
+    when: Registration is submitted.
+    then: Set creation time and active true; invoke registration and navigate to Otp with the returned code.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-002
+      - EV-P-001
+  - id: SC-004
+    description: Embedded registration invalid phone or confirmation.
+    capability: CAP-002
+    given: Phone length is neither zero nor ten or password confirmation differs.
+    when: Embedded registration is submitted.
+    then: Mark the respective field invalid; invalid Form1 does not reach user creation.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+    evidence_refs:
+      - EV-F-002
+  - id: SC-005
+    description: Standalone registration path.
+    capability: CAP-002
+    given: Standalone LoginForm reports valid.
+    when: Registration is submitted.
+    then: Set creation time and active true and request registration without invoking SignUpValidation in this handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-004
+      - AMB-F-002
+    evidence_refs:
+      - EV-F-003
+  - id: SC-006
+    description: Confirmation equality.
+    capability: CAP-003
+    given: Confirmation form is valid.
+    when: Entered code equals the navigation input.
+    then: Show Otp Verified Successfully and navigate to Login without a server activation operation in this handler.
+    confidence: high
+    ambiguities:
+      - AMB-F-002
+    evidence_refs:
+      - EV-P-002
+  - id: SC-007
+    description: Confirmation mismatch.
+    capability: CAP-003
+    given: Confirmation form is valid.
+    when: Entered code differs from navigation input.
+    then: Show Invalid OTP and remain on the current path.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-P-002
+  - id: SC-008
+    description: Sort the movie list.
+    capability: CAP-004
+    given: A nonempty ascending sort is already selected.
+    when: The same sort is requested.
+    then: Append DESC and reset the start index before refreshing the list.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-010
+  - id: SC-009
+    description: Page through movies.
+    capability: CAP-004
+    given: Movie list is available.
+    when: Pagination supplies a new start index.
+    then: Assign that index and refresh the movie aggregate.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-010
+  - id: SC-010
+    description: Keyword search with a blank plot.
+    capability: CAP-004
+    given: Keyword is nonempty and a movie has blank plot summary.
+    when: The query is evaluated.
+    then: The keyword expression admits that row independently of its title match; any selected genre condition still applies.
+    confidence: high
+    ambiguities:
+      - AMB-F-010
+    evidence_refs:
+      - EV-F-011
+  - id: SC-011
+    description: Save movie.
+    capability: CAP-005
+    given: Client movie checks and form validation pass.
+    when: Save is invoked and persistence succeeds.
+    then: Show Update Or Created Successfully and navigate to Movies.
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-012
+      - EV-F-013
+  - id: SC-012
+    description: Reject negative takings.
+    capability: CAP-005
+    given: Movie gross takings are negative.
+    when: Client save is invoked.
+    then: Mark gross takings invalid and do not call save when the form is invalid.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-012
+  - id: SC-013
+    description: Reject future-year nonzero takings.
+    capability: CAP-005
+    given: Movie year is later than the current year and takings are nonzero.
+    when: Client save is invoked.
+    then: Mark gross takings invalid with Value should 0 for unreleased movie.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-012
+  - id: SC-014
+    description: Submit registered rating.
+    capability: CAP-006
+    given: Registered permission passes.
+    when: Rating persistence completes.
+    then: Return success and the input ID; client uses that ID and refreshes average data.
+    confidence: high
+    ambiguities:
+      - AMB-F-007
+    evidence_refs:
+      - EV-P-003
+      - EV-F-012
+  - id: SC-015
+    description: Reject unregistered rating.
+    capability: CAP-006
+    given: Registered permission fails.
+    when: Core rating is invoked.
+    then: Skip persistence and handle NotRegistered with rollback and failure outputs.
+    confidence: high
+    ambiguities:
+      - AMB-F-003
+    evidence_refs:
+      - EV-P-003
+  - id: SC-016
+    description: Read people.
+    capability: CAP-007
+    given: The people query is requested.
+    when: Data retrieval succeeds.
+    then: Return selected person fields without an explicit search predicate or order-by clause in this query.
+    confidence: high
+    ambiguities:
+      - AMB-F-011
+    evidence_refs:
+      - EV-F-014
+  - id: SC-017
+    description: Save person.
+    capability: CAP-008
+    given: Date checks and form validity pass.
+    when: Person persistence succeeds.
+    then: Show Person Updated Successfully and navigate to Person.
+    confidence: high
+    ambiguities:
+      - AMB-F-006
+    evidence_refs:
+      - EV-F-015
+      - EV-F-016
+  - id: SC-018
+    description: Birth date is today.
+    capability: CAP-008
+    given: Birth date equals today.
+    when: Client save runs.
+    then: Mark birth invalid with DOB cannot be in future despite equality being the failing condition.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+  - id: SC-019
+    description: Birth after death.
+    capability: CAP-008
+    given: Death is not the 1900-01-01 sentinel and birth is later than death.
+    when: Client save runs.
+    then: Mark birth invalid with DOB cannot be greater than DOD.
+    confidence: high
+    ambiguities:
+      - AMB-F-012
+    evidence_refs:
+      - EV-F-015
+  - id: SC-020
+    description: Administrator assigns a credit.
+    capability: CAP-009
+    given: Form is valid and administrator permission passes.
+    when: The association is saved.
+    then: Assign the input movie ID and persist; show Added Successfully and return to MovieDetail.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+  - id: SC-021
+    description: Non-administrator credit update.
+    capability: CAP-009
+    given: Core administrator permission fails.
+    when: The association action is invoked.
+    then: Roll back and return IsSuccess false with User Dont Have Access; the client warns and navigates back if it receives this normal response.
+    confidence: high
+    ambiguities:
+      - AMB-F-013
+    evidence_refs:
+      - EV-F-017
+      - EV-F-018
+  - id: SC-022
+    description: Initial movie load.
+    capability: CAP-010
+    given: Movie query is empty and workbook conversion succeeds.
+    when: BootstrapMovies runs.
+    then: Create movie rows from five imported fields.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+  - id: SC-023
+    description: Initial person load.
+    capability: CAP-010
+    given: Person query is empty and workbook conversion succeeds.
+    when: BootstrapPersons runs.
+    then: Create person rows from four imported fields.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-F-019
+  - id: SC-024
+    description: Existing catalogue data.
+    capability: CAP-010
+    given: The relevant table query is nonempty.
+    when: Its bootstrap runs.
+    then: Skip workbook conversion and row creation.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+  - id: SC-025
+    description: Invalid import bytes.
+    capability: CAP-010
+    given: Table is empty and the workbook byte array is empty.
+    when: Conversion is attempted.
+    then: Raise Error - Empty (0 bytes) excel file received. before reading rows.
+    confidence: high
+    ambiguities:
+      - AMB-F-008
+    evidence_refs:
+      - EV-P-004
+      - EV-F-019
+  - id: SC-026
+    description: Unified logout available.
+    capability: CAP-011
+    given: Unified logout lookup returns a nonempty URL.
+    when: Logout runs.
+    then: Return that redirect URL without invoking local User_Logout in that branch.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-006
+  - id: SC-027
+    description: Local logout fallback.
+    capability: CAP-011
+    given: Unified logout lookup returns no URL.
+    when: Logout runs.
+    then: Invoke local logout and return the unified login URL when supplied or the default empty redirect.
+    confidence: high
+    ambiguities:
+      - AMB-F-001
+    evidence_refs:
+      - EV-F-006
+  - id: SC-028
+    description: Anonymous access-denied screen.
+    capability: CAP-012
+    given: Current user ID is the null identifier.
+    when: Access-denied screen renders.
+    then: Show administrator-contact guidance and back and Login actions.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-008
+  - id: SC-029
+    description: Authenticated access-denied screen.
+    capability: CAP-012
+    given: Current user ID is not the null identifier.
+    when: Access-denied screen renders.
+    then: Omit the conditional Login button while retaining guidance and Go Back.
+    confidence: high
+    ambiguities: []
+    evidence_refs:
+      - EV-F-008
+  - id: SC-030
+    description: Unimplemented recovery handler observation.
+    capability: CAP-013
+    given: The inspected forgotten-password handler is available.
+    when: It is invoked.
+    then: Its body demonstrates no recovery request or navigation; working password recovery remains unconfirmed.
+    confidence: low
+    ambiguities:
+      - AMB-F-009
+    evidence_refs:
+      - EV-F-007
