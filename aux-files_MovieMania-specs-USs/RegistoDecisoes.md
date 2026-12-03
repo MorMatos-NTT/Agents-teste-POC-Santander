@@ -142,8 +142,24 @@ Medição (sessão do Lead, 12:50–12:59 UTC, inclui os 4 subagentes e as chama
 - **Armadilha de `@Size(max = 50)`:** o DTO gerado usa `@Size`, que conta unidades UTF-16 e não code points (contrato, AC-12). O Backend tem de o tratar; a suite tem teste com carácter fora do plano básico. Bom indicador de qualidade na R1.
 - **Surefire:** `-Dtest='pacote.*'` não corre testes com Surefire 3.5.5; usar `pacote.**` ou `*AcceptanceTest`.
 - **A suite exige Spring Security no backend**, que o `pom.xml` do exemplo não tem: o agente Backend tem de o acrescentar (decorre do ADR-0002).
-## 10. Próximos passos
+## 10. Fase 3: R1 baseline (2026-12-03)
 
-1. **Revisão humana por amostragem** da suite de aceitação (`poc\acceptance\AC-MAP.md` e alguns testes): confirmar que traduzem as ACs e o contrato.
-2. **Fase 3, R1 (baseline):** agente Backend em `poc\backend`, contrato `v0.1.0`, suite `acceptance-v1`. **Lembrete: fixar manualmente o agente Backend e o modelo nas runs R1–R6.** Registar início/fim (UTC) para `usage.mjs --since/--until`.
-3. Gates, Reviewer (contexto diferente), avaliação com a rubrica e registo em `poc\runs\R1-<data>\metrics.md`.
+Suite de aceitação aprovada pelo responsável. R1 executada com o agente `Backend` e o `Reviewer`, ambos em **contexto novo (subagentes)**. Motivo: esta sessão já continha os resumos da suite de aceitação, o que enviesaria a baseline. Prompt reproduzível em `poc\runs\R1-baseline\prompt.md`. Detalhe em [R1_Metricas.md](R1_Metricas.md).
+
+| Métrica | Resultado | Meta M1 |
+|---|---|---|
+| Gates (`verify`, `ac-coverage`) | Verdes (132 testes) | cumprida |
+| Iterações até verde | 3 | ≤ 2: **não cumprida** |
+| Suite independente (oficial) | 238/259 = 91,9 % | ≥ 90 %: cumprida |
+| Suite independente (isolamento de BD corrigido) | 259/259 | |
+| Defeitos A / B / C | 0 / 5 / 3 | 0 A: cumprida |
+| Reviewer | PARTIAL | |
+| Custo e tempo (Backend + Reviewer) | 57 chamadas, 262,7 AIU, 13,3 min | referência para R2+ |
+
+Conclusão: o código cumpre o contrato (sem falhas de lógica). A única causa das 21 falhas oficiais é a configuração de teste (H2 de nome fixo). Principais melhorias candidatas: skill de testes (isolamento H2, datas e fuso), brief do Backend (run-record, negação por omissão), `ac-coverage` por US, contrato (`Error.fieldErrors`), `setup.mjs` em Windows (A5).
+
+## 11. Próximos passos
+
+1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
+2. Revisão humana por amostragem da suite de aceitação e do código R1.
+3. Fixar o plano R2–R6 e repetir a baseline (N=3) para medir a variância. **Lembrete: fixar manualmente o agente Backend e o modelo; registar a versão do Copilot.**
