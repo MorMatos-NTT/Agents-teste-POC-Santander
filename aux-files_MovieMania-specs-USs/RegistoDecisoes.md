@@ -128,9 +128,22 @@ Achados para o harness:
 - **Valor do ciclo Readiness→Analyst→Readiness:** o 2.º Readiness apanhou uma contradição real entre duas ACs e vários detalhes que o Analyst deixou implícitos.
 
 Medição (sessão do Lead, 12:50–12:59 UTC, inclui os 4 subagentes e as chamadas do Lead; `scripts/usage.mjs --since`): 41 chamadas, `claude-sonnet-5.5`, 9,2 min, tokens in 3,23 M (quase tudo cache) / out 63,5 k, 135,8 AIU. Não separa agente a agente (decidido: medir por tarefa).
+### Aprovação do contrato e congelamento (2026-12-03)
+
+- Contrato `people` **0.1.0 aprovado** pelo responsável (com as `ASSUMPTION` do Analyst). `poc\contracts`: commit `4c756d6`, tag `v0.1.0`. DTOs gerados e publicados em `~/.m2` (`mvnw.cmd -B install`). O driver passa a indicar `implement` / 0.1.0 nas duas US.
+- Suite de aceitação independente (M2): `poc\acceptance` (repo próprio, tag `acceptance-v1`), escrita por um agente general-purpose sem acesso ao backend: **28/28 ACs** (US-006 9, US-008 19) com tag `US-0nn/AC-nn`, 83 métodos de teste (259 execuções, parametrizados). Compila e passa contra um fake descartável do contrato; **ainda não correu contra o backend real**. Mapa em `poc\acceptance\AC-MAP.md`. Rubrica de defeitos: [RubricaDefeitos.md](RubricaDefeitos.md).
+- Requisitos que a suite impõe ao backend: `spring-boot-starter-security` (compile) e `spring-boot-starter-security-test` (test); `Clock` lido no momento do pedido; base H2 nova por contexto (não usar URL fixa com `DB_CLOSE_DELAY=-1`); corpos 401/403 da aplicação; `Location` relativo `/people/{id}`.
+- Revisão humana por amostragem da suite (M2): **por fazer** (ver `AC-MAP.md`).
+
+### Achados desta etapa
+
+- **Template de `contracts`:** o gerador de DTOs usa `@DateTimeFormat` (spring-context) para datas e o `pom.xml` do template não o inclui; foi acrescentado em `poc\contracts\pom.xml` (cópia do POC, original não alterado). O template só serve para o módulo `example` (C8, resolvido na cópia com uma 2.ª execução `people`).
+- **Driver vs Analyst:** o Analyst escreveu texto livre na linha `Contract version`, e o driver (`decide`) só aceita `x.y.z`: o passo ficava preso em `model`. Corrigido à mão (campo `Contract operations` à parte). Sugestão: o brief do Analyst indicar que o campo é lido por máquina, ou o driver tolerar texto a seguir à versão.
+- **Armadilha de `@Size(max = 50)`:** o DTO gerado usa `@Size`, que conta unidades UTF-16 e não code points (contrato, AC-12). O Backend tem de o tratar; a suite tem teste com carácter fora do plano básico. Bom indicador de qualidade na R1.
+- **Surefire:** `-Dtest='pacote.*'` não corre testes com Surefire 3.5.5; usar `pacote.**` ou `*AcceptanceTest`.
+- **A suite exige Spring Security no backend**, que o `pom.xml` do exemplo não tem: o agente Backend tem de o acrescentar (decorre do ADR-0002).
 ## 10. Próximos passos
 
-1. **Aprovação humana do contrato** (passo 14 do plano): rever `poc\contracts\openapi\people.yaml` e as duas US contra as decisões; confirmar ou alterar as `ASSUMPTION` do Analyst.
-2. Wiring do `pom.xml` para `people` (C8), `mvnw.cmd -B install`, `Contract version: 0.1.0` nas US, commit e tag; congelar.
-3. Escrever e congelar a suite de aceitação independente (M2) e a rubrica de defeitos, antes da R1.
-4. Fase 3: R1 (baseline). **Lembrete: fixar manualmente o agente Backend (e o modelo) nas runs R1–R6.**
+1. **Revisão humana por amostragem** da suite de aceitação (`poc\acceptance\AC-MAP.md` e alguns testes): confirmar que traduzem as ACs e o contrato.
+2. **Fase 3, R1 (baseline):** agente Backend em `poc\backend`, contrato `v0.1.0`, suite `acceptance-v1`. **Lembrete: fixar manualmente o agente Backend e o modelo nas runs R1–R6.** Registar início/fim (UTC) para `usage.mjs --since/--until`.
+3. Gates, Reviewer (contexto diferente), avaliação com a rubrica e registo em `poc\runs\R1-<data>\metrics.md`.
