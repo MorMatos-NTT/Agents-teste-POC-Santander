@@ -41,8 +41,9 @@ Princípio aprovado: preservar o comportamento observado na origem, mas **aplica
 
 | # | Questão | Proposta | Estado | Limitações | Sugestões |
 |---|---|---|---|---|---|
-| E1 | As referências das US às specs estão desfasadas (`CAP`, `BR`, `SC`, `AMB`). O `intake` só valida a existência dos IDs, por isso passa e copia regras erradas. | Corrigir o frontmatter **numa cópia** das US da fatia (tabela 4.1 do plano). Não alterar os originais. | **Proposta** (por confirmar) | Os IDs corretos foram inferidos por comparação das descrições. Quem mantém o gerador das US deve confirmar. | Corrigir na origem do gerador. Acrescentar ao `intake` uma verificação semântica (por exemplo, o título da capability citada) ou, no mínimo, avisar quando os `scenarios` não correspondem. |
-| E2 | O `intake` atribui um módulo por ecrã (`mainflow-person`, `mainflow-persondetails`). | Editar `Module:` para `people` nas duas US depois do intake. | **Proposta** | Passo manual, fácil de esquecer. | Permitir um mapa de módulos em `decisions.json`. |
+| E1 | As referências das US às specs estão desfasadas (`CAP`, `BR`, `SC`, `AMB`). O `intake` só valida a existência dos IDs, por isso passa e copia regras erradas. | Corrigir o frontmatter **numa cópia** das US da fatia (tabela 4.1 do plano). Não alterar os originais. | **Aprovada e feita** (cópias em `poc\intake-in`; intake com `ready: 2`) | Os IDs corretos foram inferidos por comparação das descrições. Quem mantém o gerador das US deve confirmar. O corpo das US mantém referências antigas na secção "Open questions" (ver E6). | Corrigir na origem do gerador. Acrescentar ao `intake` uma verificação semântica (por exemplo, o título da capability citada) ou, no mínimo, avisar quando os `scenarios` não correspondem. |
+| E2 | O `intake` atribui um módulo por ecrã (`mainflow-person`, `mainflow-persondetails`). | Editar `Module:` para `people` nas duas US depois do intake. | **Feita** (`poc\contracts\functional\US-006.md` e `US-008.md`) | Passo manual, fácil de esquecer. | Permitir um mapa de módulos em `decisions.json`. |
+| E6 | O `intake` copia a secção "Open questions" do corpo das US sem a corrigir: continua a citar `AMB-F-005` (US-006) e `AMB-F-005/007` (US-008), que nas specs são outros assuntos. Também deixa as ACs de UI misturadas (E3). | Não alterar à mão: deixar o Readiness e o Analyst lidarem com isto e registar o resultado. | **Proposta** | Pode induzir o Analyst em erro; é ruído real do pipeline. | Se o Analyst for enganado, corrigir o `intake` para regenerar essa secção a partir das decisões. |
 | E3 | As ACs misturam backend e UI; o gate `ac-coverage` exige teste para todas as ACs do ficheiro. | O Analyst reescreve para ACs de API e move a UI para "Fora do âmbito BE" **sem ids `AC-nn`**. | **Proposta** | Depende do Analyst fazer isto bem: é parte do que se mede. | Se falhar de forma consistente, tratar no brief ou na ferramenta de intake. |
 | E4 | Specs e US têm snapshots diferentes e os links das US não resolvem neste layout. | Usar as specs (mais recentes) como fonte de verdade e registar como limitação. | **Proposta** | As evidências das US não são navegáveis. | Reexportar US e specs do mesmo snapshot. |
 | E5 | Os inventários (até 31 MB) são inutilizáveis como contexto. | Os agentes só recebem as US e os excertos das specs gerados pelo `intake`. | **Proposta** | Se faltar informação, o agente não a encontra sozinho. | Medir (R5) se contexto reduzido perde qualidade. |
@@ -53,8 +54,8 @@ Princípio aprovado: preservar o comportamento observado na origem, mas **aplica
 
 | # | Questão | Proposta | Estado | Limitações |
 |---|---|---|---|---|
-| M1 | Metas de qualidade, custo e tempo (por exemplo, aceitação independente ≥ 90 %, 0 defeitos de severidade A, gates verdes em ≤ 2 iterações). | Fixar antes da R1. | **Em aberto** | Valores meramente indicativos; só vocês podem fixá-los. |
-| M2 | Suite de aceitação independente e rubrica de defeitos. | Escritas fora do agente Backend, antes da R1. | **Em aberto** | Exige esforço humano; sem isto a qualidade só se mede pelos testes do próprio agente. |
+| M1 | Metas de qualidade, custo e tempo. | Fixar antes da R1. | **Aprovada** (2026-12-03): gates verdes (`verify` + `ac-coverage`); aceitação independente ≥ 90 %; 0 defeitos de severidade A; gates verdes em ≤ 2 iterações; custo: a R1 define a referência e a partir da R2 o objetivo é reduzir ≥ 20 % de tokens ou tempo sem baixar a qualidade. | Valores iniciais; rever depois da R1, mas só antes de começar a R2 (não mudar metas a meio das comparações). |
+| M2 | Suite de aceitação independente e rubrica de defeitos. | Gerada por um agente independente do Backend, revista por amostragem pelo responsável, e **congelada** antes da R1. | **Aprovada** (forma 1) | IA a avaliar IA: a revisão humana por amostragem é o contrapeso. Os testes HTTP dependem dos caminhos do OpenAPI, por isso só podem ser escritos **depois** de o contrato ser aprovado e congelado (passo 15) e **antes** do Backend (passo 16). A rubrica de defeitos ainda por escrever. |
 | M3 | Repetições por variante. | N = 3 a partir do mesmo commit-base e do contrato congelado. | **Proposta** | Triplica o custo; com N pequeno a variância ainda pode esconder diferenças. |
 | M4 | Onde registar as métricas. | Ficheiro por run em `poc\runs\R<n>\metrics.md` (ou CSV); `run-record.json` não tem campos de custo/tempo. | **Proposta** | O template do harness não foi alterado. |
 
@@ -77,7 +78,7 @@ Não decididas nem necessárias para `people`: `AMB-F-001` (identidade e logout)
 
 | Passo | Estado |
 |---|---|
-| `poc\contracts` e `poc\backend` criados (c?pia dos exemplos), `git init`, harness ligado com `setup.mjs` | Feito. Commit-base por fazer (humano). |
+| `poc\contracts` e `poc\backend` criados (c?pia dos exemplos), `git init`, harness ligado com `setup.mjs` | Feito. Commit-base feito (`contracts` `fd97a43`, `backend` `ddaa9a3`; o de `contracts` inclui os ADRs). |
 | Smoke test com `US-EXAMPLE`: lint, `mvnw.cmd install`, `mvnw.cmd verify` (8 testes), gate Java, driver (`implement`, 0.1.0) | **PASS** |
 | `npm run generate:ts` | FALHA no Windows (`npx` sem shell); s? frontend; ver A4 em [AlteracoesAgentes.md](AlteracoesAgentes.md) |
 | ADRs `0001` (H2) e `0002` (pap?is simulados) | Feitos pelo agente Architect, em `poc\contracts\architecture\adr` |
@@ -85,8 +86,17 @@ Não decididas nem necessárias para `people`: `AMB-F-001` (identidade e logout)
 
 Trabalho da Fase 0 delegado: `usage.mjs` (general-purpose), smoke test (task), ADRs (Architect).
 
-## 8. Pr?ximos passos sugeridos
+## 8. Fase 1: estado (2026-12-03)
 
-1. Confirmar E1?E5 e M1?M4.
-2. Fazer o commit-base de `poc\contracts` e `poc\backend` e commitar as altera??es do harness (A2, A3).
-3. Fase 1: corrigir o frontmatter das US, escrever `decisions.json` e correr o intake.
+| Passo | Estado |
+|---|---|
+| US-006 e US-008 corrigidas (cópia em `poc\intake-in`), `poc\decisions.json` escrito (ASSUMPTION aprovadas) | Feito |
+| Intake: `ready: 2`; `Module: people` nas duas US | Feito |
+| Driver (`next.mjs`) para US-006 e US-008 | `model` / Analyst (o contrato ainda não existe) |
+
+## 9. Próximos passos
+
+1. Fase 2: Readiness (go/no-go) sobre as duas US, depois Analyst (`openapi/people.yaml`, US reescritas para API, `modules.md`).
+2. Lint e aprovação humana do contrato; wiring do `pom.xml` para `people` (C8); publicar `0.1.0` e congelar.
+3. Escrever e congelar a suite de aceitação independente (M2) e a rubrica de defeitos, antes da R1.
+4. Fase 3: R1 (baseline) com o agente Backend fixado manualmente.
