@@ -94,9 +94,43 @@ Trabalho da Fase 0 delegado: `usage.mjs` (general-purpose), smoke test (task), A
 | Intake: `ready: 2`; `Module: people` nas duas US | Feito |
 | Driver (`next.mjs`) para US-006 e US-008 | `model` / Analyst (o contrato ainda não existe) |
 
-## 9. Próximos passos
+## 9. Fase 2: Readiness (2026-12-03, agente Readiness, só leitura)
 
-1. Fase 2: Readiness (go/no-go) sobre as duas US, depois Analyst (`openapi/people.yaml`, US reescritas para API, `modules.md`).
-2. Lint e aprovação humana do contrato; wiring do `pom.xml` para `people` (C8); publicar `0.1.0` e congelar.
+Resultado: **no-go** para US-006 e US-008. Triagem do Lead sobre os bloqueios:
+
+| Bloqueio do Readiness | Avaliação | Origem |
+|---|---|---|
+| B-C1 sem aprovação registada na US | **Válido.** A aprovação está em `decisions.json`, mas o intake não a escreve na US (só `Readiness: ready`). | Defeito do intake |
+| B-C2 dependências não listadas (US-006 usa US-008) | **Válido.** O template de US não tem campo de dependências. | Template/intake |
+| B-C3 Design System não sinalizado | **Válido pelo brief**; irrelevante para BE (n/a). | Template/intake |
+| B-C4 autorização (401/403) sem AC | **Parcialmente válido.** Está no ADR-0002 e na `ASSUMPTION`; o Analyst deve acrescentar ACs. | Trabalho do Analyst |
+| B-C5 sem contrato HTTP / ACs de ecrã, não de API | **Esperado.** É o que o passo Model resolve; mas o brief do Readiness não o distingue, o que cria um impasse (Readiness exige ACs testáveis em BE, e quem as reescreve é o Analyst, que só corre após `go`). | Lacuna do harness |
+| US-006 AC-02/03 "representação de data nula" vs `AMB-F-012` (null = desconhecida) | **Válido e útil**: incoerência real. | US |
+| US-008 BR-011/AC-05 citam a sentinela 1900-01-01; `AMB-F-012` diz sem sentinela | **Válido e útil**: contradição real. | US/specs |
+| "Hoje" sem fuso horário/relógio definido (BR-010/AC-04) | **Válido e útil**: ambiguidade nova. | US |
+| Mensagens em inglês nas ACs vs política (códigos, não texto) | **Válido.** | US |
+| AC-06 diz "Updated" também na criação; sem AC de criar vs atualizar, nem Name/Surname ≤ 50 | **Válido.** | US |
+| `AMB-F-005`/`AMB-F-007` "em aberto" | **Falso positivo causado por E6**: o agente tratou as referências antigas como ambiguidades reais, não detetou o desfasamento. | Intake (E6) |
+### Decisão do responsável sobre o no-go (2026-12-03)
+
+Aprovado com condições (override registado): metadados acrescentados às US (aprovação, dependências, Design System n/a) e três novas `ASSUMPTION`: **A-1** "hoje" = data do servidor em UTC via `Clock` injetável; **A-2** a sentinela 1900-01-01 de `BR-011`/`AC-05` não se aplica (compara-se nascimento com morte só quando existe morte); **A-3** data de morte desconhecida = `null` na resposta. O Analyst reescreve as ACs ao nível da API.
+
+### Resultado da modelação (agente Analyst) e 2.º Readiness
+
+- Analyst (1.ª passagem): `openapi/people.yaml` 0.1.0 (4 operações: `GET/POST /people`, `GET/PUT /people/{id}`), 9 ACs de API na US-006 e 18 na US-008, UI em "Out of backend scope" sem ids `AC-nn`, `modules.md` atualizado. Lint Spectral: 0 erros.
+- 2.º Readiness: **US-006 go; US-008 no-go**, com 1 bloqueio real (AC-13 vs AC-18: tipo JSON errado em campos de data) e vários detalhes não bloqueantes (nulos no schema, ordenação só nas "open questions", ordem de `fieldErrors`, contagem de caracteres, id fora de int64, rastreabilidade do cabeçalho).
+- Analyst (correção): 8 alterações, sem renumerar ACs; passa a haver 19 ACs na US-008 (novo AC-19: id malformado). Lint: 0 erros.
+- Novas `ASSUMPTION` do Analyst (a confirmar): PUT substitui por completo; criação devolve 201 + `Location`; ordem de verificação 401, 403, 400, 404; ordenação por code point; um erro por campo; tipo JSON errado = `MALFORMED_REQUEST` e data inválida = `VALIDATION_FAILED/INVALID_FORMAT`; limite de 50 conta code points; CSRF e nome do cookie fora do âmbito do POC; atualizações concorrentes: última escrita ganha.
+
+Achados para o harness:
+- **Impasse Readiness/Analyst:** o Readiness exige ACs testáveis em BE mas o Analyst, que as reescreve, só corre após `go`. Resolvido com override humano. Sugestão: o brief do Readiness distinguir "pronto para modelar" de "pronto para implementar".
+- **E6 confirmado:** o Readiness tratou as referências antigas `AMB-F-005/007` como ambiguidades reais.
+- **Valor do ciclo Readiness→Analyst→Readiness:** o 2.º Readiness apanhou uma contradição real entre duas ACs e vários detalhes que o Analyst deixou implícitos.
+
+Medição (sessão do Lead, 12:50–12:59 UTC, inclui os 4 subagentes e as chamadas do Lead; `scripts/usage.mjs --since`): 41 chamadas, `claude-sonnet-5.5`, 9,2 min, tokens in 3,23 M (quase tudo cache) / out 63,5 k, 135,8 AIU. Não separa agente a agente (decidido: medir por tarefa).
+## 10. Próximos passos
+
+1. **Aprovação humana do contrato** (passo 14 do plano): rever `poc\contracts\openapi\people.yaml` e as duas US contra as decisões; confirmar ou alterar as `ASSUMPTION` do Analyst.
+2. Wiring do `pom.xml` para `people` (C8), `mvnw.cmd -B install`, `Contract version: 0.1.0` nas US, commit e tag; congelar.
 3. Escrever e congelar a suite de aceitação independente (M2) e a rubrica de defeitos, antes da R1.
-4. Fase 3: R1 (baseline) com o agente Backend fixado manualmente.
+4. Fase 3: R1 (baseline). **Lembrete: fixar manualmente o agente Backend (e o modelo) nas runs R1–R6.**
