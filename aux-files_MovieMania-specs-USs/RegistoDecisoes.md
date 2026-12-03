@@ -158,7 +158,17 @@ Suite de aceitação aprovada pelo responsável. R1 executada com o agente `Back
 
 Conclusão: o código cumpre o contrato (sem falhas de lógica). A única causa das 21 falhas oficiais é a configuração de teste (H2 de nome fixo). Principais melhorias candidatas: skill de testes (isolamento H2, datas e fuso), brief do Backend (run-record, negação por omissão), `ac-coverage` por US, contrato (`Error.fieldErrors`), `setup.mjs` em Windows (A5).
 
-## 11. Próximos passos
+## 11. Estrutura do Git (2026-12-03, decisão do responsável)
+
+Decisão: `dev-harness-main` continua um repositório independente (remoto `MorMatos-NTT/Agents-teste-POC-Santander`) e `poc` passa a ser **um único repositório novo**, também independente, para se poder trabalhar em ambos e fazer `push` de cada um para o seu remoto. `C:\AgentsTestePOC_Santander` não é repositório. Alternativas descartadas: repositório-pai com submódulos, monorepo único (ver conversa).
+
+- **O que mudou:** `poc\contracts`, `poc\backend` e `poc\acceptance` deixaram de ter Git próprio e são pastas do repo `poc`, juntamente com `runs\`, `intake-in\` e `decisions.json`. Isto **desvia-se da política do harness** (repos `contracts` e `backend` separados) e é só para o POC; os repos reais continuam separados.
+- **Histórico preservado:** cada repo antigo foi ligado por um commit de merge (`git log --graph`); as tags antigas ficam com prefixo: `contracts/v0.1.0`, `acceptance/acceptance-v1`, `backend/r1-output`. Tag `poc-import` marca a importação. A branch `backend/r1-baseline` ficou como ramo remoto local.
+- **Cópias de segurança** (fora de qualquer repo): `C:\AgentsTestePOC_Santander\_backup-git\*.bundle` e `*.git` (os `.git` originais). Podem apagar-se quando estiveres satisfeito.
+- **Remoto de `poc`:** ainda **não existe**. Quando criares o repositório no GitHub: `git -C C:\AgentsTestePOC_Santander\poc remote add origin <url>` e depois `git push -u origin main --follow-tags`. Não faço `push` sem autorização expressa.
+- **Repor o backend para a base antes de cada run (R2+):** o commit-base `ddaa9a3` está no histórico, mas sem o prefixo `backend\`. Procedimento: apagar `poc\backend\src` e `poc\backend\pom.xml` alterados e extrair a base com `git archive --format=zip -o %TEMP%\base.zip ddaa9a3` + `Expand-Archive` para `poc\backend` (validado; não usar o pipe `| tar` no PowerShell, corrompe o ficheiro). Em alternativa, `git checkout poc-import -- backend` repõe o resultado da R1 (não a base).
+- **Pasta `build` em `C:\AgentsTestePOC_Santander`:** mantida a pedido (resíduo do Spring Modulith, fora de qualquer repo).
+## 12. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
 2. Revisão humana por amostragem da suite de aceitação e do código R1.
