@@ -12,14 +12,11 @@ Contexto e decisões: [RegistoDecisoes.md](RegistoDecisoes.md) e [Passos_TesteGe
 
 | # | Data | Tipo | Ficheiros | Decisão | Estado |
 |---|---|---|---|---|---|
-| A1 | 2026-12-03 | Gate | `gates/lib.mjs`, `gates/run.mjs`, `gates/test/gates.test.mjs` | D1 | Feita, testada |
+| A1 | 2026-12-03 | Gate | `gates/lib.mjs`, `gates/run.mjs`, `gates/test/gates.test.mjs` | D1 | Feita, testada, commitada (`803a4e1`) |
+| A2 | 2026-12-03 | Skill | `stacks/java/skills/java-testing-boot4.md` | D2 | Feita, por commitar |
+| A3 | 2026-12-03 | Script | `scripts/usage.mjs`, `scripts/lib/usage.mjs`, `scripts/test/usage.test.mjs` | D5 | Feita, testada, por commitar |
 
-Alterações previstas (ainda não feitas):
-
-| Previsto | Ficheiros prováveis | Decisão |
-|---|---|---|
-| Ajustar a skill de testes Java e/ou o brief do Backend para permitir H2 no POC, com ADR de exceção | `stacks/java/skills/java-testing-boot4.md`, eventualmente `core/briefs/backend.md` | D2 |
-| Novo script de medição de tokens e custo, com teste | `scripts/usage.mjs`, `scripts/test/usage.test.mjs` | D5 |
+Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ver A4.
 
 ---
 
@@ -37,3 +34,25 @@ Alterações previstas (ainda não feitas):
 - **Verificação:** `node --test gates/test` com 4 testes a passar; `mvnw.cmd -v` em `examples/backend` com saída 0 e Maven 3.9.11 / Java 21. O `mvnw.cmd -B verify` completo ainda não foi corrido.
 - **Notas:** a documentação (`README.md`, `examples/README.md`, `examples/contracts/README.md`, `docs/PILOT.md`) continua com `./mvnw`; não foi alterada. Em Windows usar `.\mvnw.cmd`.
 - **Sugestão para o projeto original:** se o harness for usado em Windows, atualizar os exemplos de comandos ou indicar a diferença.
+
+### A2: Exceção condicional ao H2 na skill de testes Java (D2)
+
+- **Data:** 2026-12-03
+- **Problema:** `stacks/java/skills/java-testing-boot4.md` exige Testcontainers e proíbe H2; o PC do POC não tem Docker. Sem ajuste o agente Backend recebia instruções contraditórias.
+- **Alteração:** acrescentada uma exceção condicional: H2 em modo de compatibilidade com a base de produção só é permitido se existir um ADR aceite em `contracts/architecture/adr/` que o registe. Sem ADR, a regra original mantém-se.
+- **Impacto:** afeta todos os projetos que usem esta skill, mas só quando existir o ADR. No POC o ADR é `poc\contracts\architecture\adr\0001-poc-h2-postgresql-mode-for-tests.md`.
+- **Baseline:** as runs R1–R6 partem desta versão da skill. Alterações posteriores à skill são variáveis das experiências (R3) e devem ser registadas aqui.
+- **Verificação:** alteração só de texto; `node --test gates/test` e `node --test scripts/test` passam.
+
+### A3: Script de medição de tokens e custo (D5)
+
+- **Data:** 2026-12-03
+- **Alteração:** novos `scripts/usage.mjs` (CLI), `scripts/lib/usage.mjs` (lógica) e `scripts/test/usage.test.mjs` (5 testes). Uso: `node scripts/usage.mjs <session-id|caminho> [--sessions-dir <dir>] [--since <ISO>] [--until <ISO>] [--json]`. Lê `~/.copilot/session-state/<id>/events.jsonl`.
+- **Saída:** por modelo, chamadas, tokens (entrada, saída, cache), custo, duração, linhas ignoradas, e uma linha de tabela de métricas. O uso de subagentes está incluído sob o respetivo modelo; `--since/--until` permite medir uma tarefa dentro de uma sessão longa (a medição é por tarefa, não por agente).
+- **Limitações:** o custo vem em nanoAIU (unidade da ferramenta, sem moeda). "tokens in" soma entrada, cache lido e cache escrito (a cache domina). O formato do log é interno e pode mudar. Uma janela com um só evento mostra duração 0.
+- **Verificação:** `node --test scripts/test` (17 testes) e `node --test gates/test` (4) passam; corrido sobre uma sessão real com resultado coerente.
+
+### A4: Achados sem alteração ao projeto original
+
+- **`examples/contracts/scripts/generate-ts.mjs`:** chama `npx` sem shell; em Windows falha com código 1 e sem mensagem (`npm run generate:ts`). Mesma causa que A1. Só serve o frontend, por isso não foi corrigido nem bloqueia o teste de BE. Sugestão: `shell: process.platform === 'win32'` no `spawnSync`.
+- **`examples/contracts/pom.xml`:** o `openapi-generator` só tem a execução `example`. Um novo `openapi/people.yaml` não gera DTOs sem acrescentar uma execução (`inputSpec`, `modelPackage`). O brief do Analyst não cobre este passo. Tratado na cópia `poc\contracts`, não no original.

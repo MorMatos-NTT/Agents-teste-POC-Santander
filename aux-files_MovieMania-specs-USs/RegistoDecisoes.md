@@ -15,10 +15,10 @@ Regra da política do harness: uma `ASSUMPTION` é uma decisão provisória para
 | # | Decisão necessária | Proposta | Decisão tomada | Estado | Limitações / riscos | Sugestões |
 |---|---|---|---|---|---|---|
 | D1 | O gate `gates/run.mjs` chama `./mvnw`, que falha em Windows (`'.' is not recognized`). | Corrigir o gate para usar `mvnw.cmd` em Windows, com teste. | Corrigir o gate. | **Feita** | Só foi verificado o `mvnw.cmd -v` e os testes unitários do gate. O `mvnw.cmd -B verify` completo ainda não correu (precisa do contrato publicado e de rede). | Validar no smoke test da Fase 0 com `US-EXAMPLE`. No `README` do harness e dos exemplos os comandos continuam com `./mvnw`: usar `.\mvnw.cmd` em Windows. |
-| D2 | Que base de dados usar nos testes. A skill `java-testing-boot4` exige Testcontainers e proíbe H2, mas o PC não tem Docker. | Docker + Testcontainers se possível; senão H2 com ADR de exceção. | **H2 em modo PostgreSQL + ADR de exceção.** | **Por fazer** (ADR e ajuste da skill) | H2 não se comporta exatamente como PostgreSQL (tipos, SQL específico). A qualidade medida em persistência é menos realista. Sem o ajuste da skill o agente recebe instruções contraditórias. | Escrever o ADR na Fase 0, antes da R1. Usar a mesma configuração em todas as runs. Se Docker passar a estar disponível, repetir a baseline com Testcontainers e comparar. |
-| D3 | Como tratar autenticação (a política pede BFF OAuth2; não há servidor de identidade). | Papéis simulados em testes; BFF/OIDC fora do âmbito. | **Papéis simulados em testes; BFF/OIDC fora do âmbito.** | **Aprovada** | O fluxo de login não é testado. `AMB-F-001` (identidade externa) fica em aberto. Os nomes reais dos papéis e a sua relação (admin inclui registado?) são desconhecidos (`AMB-F-003`). | Registar a exclusão no ADR. Declarar o esquema de segurança por cookie no OpenAPI, como pede a política, mesmo sem implementar o login. |
+| D2 | Que base de dados usar nos testes. A skill `java-testing-boot4` exige Testcontainers e proíbe H2, mas o PC não tem Docker. | Docker + Testcontainers se possível; senão H2 com ADR de exceção. | **H2 em modo PostgreSQL + ADR de exceção.** | **Feita** (ADR `0001` em `poc\contracts`; skill ajustada, ver A2) | H2 não se comporta exatamente como PostgreSQL (tipos, SQL específico). A qualidade medida em persistência é menos realista. A skill tem agora uma exceção condicional (só com ADR aceite). | Escrever o ADR na Fase 0, antes da R1. Usar a mesma configuração em todas as runs. Se Docker passar a estar disponível, repetir a baseline com Testcontainers e comparar. |
+| D3 | Como tratar autenticação (a política pede BFF OAuth2; não há servidor de identidade). | Papéis simulados em testes; BFF/OIDC fora do âmbito. | **Papéis simulados em testes; BFF/OIDC fora do âmbito.** | **Aprovada** | O fluxo de login não é testado. `AMB-F-001` (identidade externa) fica em aberto. Os nomes reais dos papéis e a sua relação (admin inclui registado?) são desconhecidos (`AMB-F-003`). | Exclusão registada no ADR `0002` (papéis Registered/OSMDbAdmin marcados como ASSUMPTION). Declarar o esquema de segurança por cookie no OpenAPI, como pede a política, mesmo sem implementar o login. |
 | D4 | Ferramenta para executar os agentes. | Copilot CLI. | **Copilot CLI (usado no VS Code).** | **Aprovada** | O Devin continua não validado (`docs/PILOT.md`). Mudar de ferramenta a meio mistura o efeito da ferramenta com o do agente. | Uma ferramenta por experiência. Guardar a versão do Copilot em cada run. Comparar com o Devin só numa experiência separada, depois da baseline. |
-| D5 | Como medir tokens e custo. | Script que lê o `events.jsonl` da sessão. | **Script que lê o `events.jsonl`.** | **Por fazer** (`scripts/usage.mjs` + teste) | O `events.jsonl` tem formato interno da ferramenta e pode mudar. Só mede o que passa pela sessão. Os campos `usage` existem (modelo, tokens, custo), mas o script ainda não foi escrito nem testado. | Uma sessão por agente e por run, para atribuir custo a cada agente. Se o formato mudar, ajustar o script e registar a versão do Copilot. |
+| D5 | Como medir tokens e custo. | Script que lê o `events.jsonl` da sessão. | **Script que lê o `events.jsonl`.** | **Feita** (`scripts/usage.mjs`, ver A3) | O `events.jsonl` tem formato interno da ferramenta e pode mudar. Só mede o que passa pela sessão. Inclui o uso de subagentes; a medição é por tarefa (`--since/--until`), não por agente. O custo vem em nanoAIU (unidade da ferramenta). | Uma sessão por agente e por run, para atribuir custo a cada agente. Se o formato mudar, ajustar o script e registar a versão do Copilot. |
 | D6 | Que fatia gerar primeiro. | Só `people`; `movies` depois. | **Só `people` primeiro; `movies` depois (Run B).** | **Aprovada** | Com um só módulo, `ApplicationModules.verify()` e os eventos entre módulos quase não são exercitados. | Run B (`movies`, US-007) só depois da baseline e de 1–2 otimizações. Run C (US-005) para eventos entre módulos. |
 
 ---
@@ -73,9 +73,20 @@ Princípio aprovado: preservar o comportamento observado na origem, mas **aplica
 
 Não decididas nem necessárias para `people`: `AMB-F-001` (identidade e logout), `AMB-F-002` (OTP e ativação), `AMB-F-004` e `AMB-F-005` (validação de registo e regex de password), `AMB-F-007` (ratings), `AMB-F-008` (importações iniciais e géneros), `AMB-F-009` (recuperação de password), `AMB-F-010` (pesquisa de filmes), `AMB-F-013` (elenco/equipa), `AMB-F-014` (email) e as `AMB-DEP-001..013`. Devem ser decididas quando se avançar para as Runs B/C.
 
-## 7. Próximos passos sugeridos
+## 7. Fase 0: estado (2026-12-03)
 
-1. Confirmar E1–E5 e M1–M4.
-2. Escrever o ADR de exceção H2 (D2) e ajustar a skill (registar em [AlteracoesAgentes.md](AlteracoesAgentes.md)).
-3. Criar `scripts/usage.mjs` com teste (D5).
-4. Fase 0 do plano: criar `poc\contracts` e `poc\backend`, correr o smoke test com `US-EXAMPLE`.
+| Passo | Estado |
+|---|---|
+| `poc\contracts` e `poc\backend` criados (c?pia dos exemplos), `git init`, harness ligado com `setup.mjs` | Feito. Commit-base por fazer (humano). |
+| Smoke test com `US-EXAMPLE`: lint, `mvnw.cmd install`, `mvnw.cmd verify` (8 testes), gate Java, driver (`implement`, 0.1.0) | **PASS** |
+| `npm run generate:ts` | FALHA no Windows (`npx` sem shell); s? frontend; ver A4 em [AlteracoesAgentes.md](AlteracoesAgentes.md) |
+| ADRs `0001` (H2) e `0002` (pap?is simulados) | Feitos pelo agente Architect, em `poc\contracts\architecture\adr` |
+| Prepara??o do `pom.xml` para `people` (C8) | **Adiada**: a execu??o do generator exige `openapi/people.yaml`, que o Analyst produz na Fase 2. Fazer antes de publicar o contrato (passo 15). |
+
+Trabalho da Fase 0 delegado: `usage.mjs` (general-purpose), smoke test (task), ADRs (Architect).
+
+## 8. Pr?ximos passos sugeridos
+
+1. Confirmar E1?E5 e M1?M4.
+2. Fazer o commit-base de `poc\contracts` e `poc\backend` e commitar as altera??es do harness (A2, A3).
+3. Fase 1: corrigir o frontmatter das US, escrever `decisions.json` e correr o intake.
