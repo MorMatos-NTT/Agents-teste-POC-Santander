@@ -18,6 +18,7 @@ description: Write and review tests for a Java 21 / Spring Boot 4 / Spring Modul
 - Tag every test with the US and AC: `@Tag("US-012/AC-03")` or a comment `US-012/AC-03`. The `ac-coverage` gate fails if an AC has no test.
 - Error paths are tested, not only the happy path.
 - Real databases through Testcontainers when persistence matters; no H2 as a stand-in for the production DB, no `Thread.sleep`, no unexplained `@Disabled`.
+- Exception: where Docker is unavailable, H2 in the production database's compatibility mode (for example `MODE=PostgreSQL`) is allowed only if an accepted ADR in `contracts/architecture/adr/` records it. Without such an ADR the rule above applies. Do not use database-specific SQL that H2 cannot run.
 - Never skip tests or hooks to make a gate green.
 
 ## Gate
