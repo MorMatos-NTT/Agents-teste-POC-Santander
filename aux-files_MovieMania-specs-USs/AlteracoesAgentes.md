@@ -17,6 +17,7 @@ Contexto e decisões: [RegistoDecisoes.md](RegistoDecisoes.md) e [Passos_TesteGe
 | A3 | 2026-12-03 | Script | `scripts/usage.mjs`, `scripts/lib/usage.mjs`, `scripts/test/usage.test.mjs` | D5 | Feita, testada, commitada (`85f40dc`) |
 | A5 | 2026-12-04 | Script | `scripts/lib/adapters.mjs`, `scripts/setup.mjs`, `scripts/test/adapters.test.mjs` | R1 | Feita, testada, commitada |
 | A6 | 2026-12-04 | Exemplo | `examples/contracts/scripts/generate-ts.mjs` | FE | Feita, commitada |
+| A7 | 2026-12-04 | Config | `.gitignore` | - | Feita, commitada |
 
 Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ver A4.
 
@@ -73,3 +74,7 @@ Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ve
 ### Ambiente: Node 22 em paralelo (2026-12-04)
 
 O Angular 22 exige Node 22.12 ou superior; o PC tinha Node 20.20.2. Com autorização do responsável, instalou-se o Node 22.23.5 (zip oficial, SHA-256 verificado) em `%LOCALAPPDATA%\Programs\node22`, **sem substituir o Node 20**, que continua o predefinido (os gates e scripts do harness usam-no). Para o frontend: `$env:PATH="$env:LOCALAPPDATA\Programs\node22;$env:PATH"` na sessão. Não há alterações a ficheiros do projeto original.
+### A7: `build/` no `.gitignore` do harness (2026-12-04)
+
+- **Problema:** o Spring Modulith (processador de anotações) escreve `build/generated-spring-modulith/javadoc.json` quando o VS Code compila o backend, e a pasta aparecia como alteração por commitar no harness.
+- **Alteração:** `build/` acrescentado ao `.gitignore` (junto a `target/` e `dist/`). O ficheiro gerado não foi commitado.
