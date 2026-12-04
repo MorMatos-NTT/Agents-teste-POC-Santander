@@ -183,8 +183,16 @@ Decisão: `dev-harness-main` continua um repositório independente (remoto `MorM
 - **Diferenças face à R1** (a registar nos resultados da R1b): (1) gate oficial a funcionar; (2) nomes dos artefactos `poc-*` (o prompt está em `poc\runs\R1b\prompt.md`); (3) a regra de gate do harness que verifica o `.jar` do contrato deixa de se aplicar (procura o nome antigo); (4) o Backend não tem o resíduo `target` nem estado anterior. O resto (contrato `v0.1.0`, suite `acceptance-v1`, ADRs, briefs e skills) é igual.
 - **Procedimento de cada repetição** (`poc\tools\reset-backend.ps1`, testado): (a) repor o backend (`.\tools\reset-backend.ps1`, não faz commit); (b) registar hora de início; (c) lançar o agente `Backend` em contexto novo com `runs\R1b\prompt.md`; (d) registar o fim, medir com `usage.mjs --since/--until`; (e) correr os gates, a suite `acceptance-v1` (copiando-a ou com `poc\acceptance`) e o Reviewer; (f) **commit do resultado e tag `r1b-<n>-output`**; só depois repor para a repetição seguinte.
 - **Lembretes:** fixar manualmente o agente Backend e o modelo em cada run (o responsável); registar a versão do Copilot (a R1 não a registou).
+### Fim da medição de tokens e tempo (2026-12-04)
+
+Decisão do responsável: deixar de medir tokens, custo e tempo. O objetivo passa a ser **gerar e testar**. Mantêm-se os gates, a suite de aceitação, o Reviewer e a rubrica de defeitos. `scripts/usage.mjs` (A3) fica no harness sem uso. As metas de custo e velocidade de M1 (iterações até verde ≤ 2 mantém-se como indicador de qualidade; objetivo de reduzir 20 % de tokens ou tempo) ficam **sem efeito**.
+
+### R1b-1 (2026-12-04)
+
+Resultados em [R1b-1_Resultados.md](R1b-1_Resultados.md): gates verdes, suite independente 238/259 (as mesmas 21 falhas da R1, causa única: base H2 partilhada), 259/259 com a base isolada, Reviewer PARTIAL (0 A, 3 B, 5 C). Defeitos sistémicos confirmados.
+
 ## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
 2. Revisão humana por amostragem da suite de aceitação e do código R1.
-3. Fixar o plano R2–R6 e repetir a baseline (N=3) para medir a variância. **Lembrete: fixar manualmente o agente Backend e o modelo; registar a versão do Copilot.**
+3. Repetir a baseline (R1b-2 e R1b-3) e depois planear R2 em diante. **Lembrete: fixar manualmente o agente Backend e o modelo; registar a versão do Copilot.**
