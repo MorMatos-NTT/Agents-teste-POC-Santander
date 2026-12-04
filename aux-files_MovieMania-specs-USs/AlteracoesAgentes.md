@@ -15,7 +15,7 @@ Contexto e decisões: [RegistoDecisoes.md](RegistoDecisoes.md) e [Passos_TesteGe
 | A1 | 2026-12-03 | Gate | `gates/lib.mjs`, `gates/run.mjs`, `gates/test/gates.test.mjs` | D1 | Feita, testada, commitada (`803a4e1`) |
 | A2 | 2026-12-03 | Skill | `stacks/java/skills/java-testing-boot4.md` | D2 | Feita, commitada (`8f0fd05`) |
 | A3 | 2026-12-03 | Script | `scripts/usage.mjs`, `scripts/lib/usage.mjs`, `scripts/test/usage.test.mjs` | D5 | Feita, testada, commitada (`85f40dc`) |
-| A5 | 2026-12-03 | Achado | `scripts/setup.mjs` (gates.mjs inválido em Windows) | - | Por decidir |
+| A5 | 2026-12-04 | Script | `scripts/lib/adapters.mjs`, `scripts/setup.mjs`, `scripts/test/adapters.test.mjs` | R1 | Feita, testada, commitada |
 
 Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ver A4.
 
@@ -57,9 +57,9 @@ Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ve
 
 - **`examples/contracts/scripts/generate-ts.mjs`:** chama `npx` sem shell; em Windows falha com código 1 e sem mensagem (`npm run generate:ts`). Mesma causa que A1. Só serve o frontend, por isso não foi corrigido nem bloqueia o teste de BE. Sugestão: `shell: process.platform === 'win32'` no `spawnSync`.
 - **`examples/contracts/pom.xml`:** o `openapi-generator` só tem a execução `example`. Um novo `openapi/people.yaml` não gera DTOs sem acrescentar uma execução (`inputSpec`, `modelPackage`). O brief do Analyst não cobre este passo. Tratado na cópia `poc\contracts`, não no original.
-### A5: Achado (sem alteração): `setup.mjs` gera `.harness/gates.mjs` inválido em Windows
+### A5: `setup.mjs` gera `.harness/gates.mjs` inválido em Windows (corrigido em 2026-12-04)
 
 - **Data:** 2026-12-03 (detetado na R1 pelo agente Backend)
 - **Problema:** `scripts/setup.mjs` escreve o caminho do harness dentro de uma string JavaScript sem o escapar. Em Windows, `'C:\AgentsTestePOC_Santander\dev-harness-main/gates/run.mjs'` perde as barras invertidas (`\A`, `\d` são sequências de escape) e o Node procura `...\backend\AgentsTestePOC_Santanderdev-harness-main\gates\run.mjs`. O comando oficial `node .harness\gates.mjs` falha. O comando equivalente `node <harness>\gates\run.mjs --stack java --us <US>` funciona.
 - **Impacto:** o fluxo documentado (`README.md`, `core/briefs`, prompts do `setup`) depende deste ficheiro. Em Windows nenhum agente consegue correr o gate "oficial".
-- **Sugestão:** escrever o caminho com `JSON.stringify(...)` ou `pathToFileURL`, e acrescentar um teste ao `scripts/test`. Também em `scripts/lib/adapters.mjs` (prompts com caminhos). **Não corrigido**: aguarda decisão do responsável (é o mesmo tipo de correção da A1).
+- **Sugestão:** escrever o caminho com `JSON.stringify(...)` ou `pathToFileURL`, e acrescentar um teste ao `scripts/test`. Também em `scripts/lib/adapters.mjs` (prompts com caminhos). **Corrigido (opção 1, aprovada):** nova função `gatesLauncher(harness, stack)` em `scripts/lib/adapters.mjs` que usa `JSON.stringify` para escrever o caminho; `setup.mjs` usa-a; novo teste `scripts/test/adapters.test.mjs` (importa o launcher gerado com um caminho Windows com espaços e verifica o argumento). 22 testes passam (gates + scripts). `setup.mjs` voltou a correr em `poc\backend` e `node .harness\gates.mjs` dá `PASS mvn verify`. Em Linux e Mac o comportamento não muda. **Impacto na medição:** a R1 perdeu tempo com este bug; a partir da R1b/R2 o gate oficial funciona, e é a única diferença de infraestrutura face à R1.

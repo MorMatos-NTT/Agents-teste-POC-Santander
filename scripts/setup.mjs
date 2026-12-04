@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { copilotAgents, devinPrompt, writeAll } from './lib/adapters.mjs';
+import { copilotAgents, devinPrompt, gatesLauncher, writeAll } from './lib/adapters.mjs';
 
 const harness = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [target, flag, stack] = process.argv.slice(2);
@@ -16,11 +16,7 @@ if (!existsSync(root)) { console.error(`not found: ${target}`); process.exit(1);
 const dir = join(root, '.harness');
 mkdirSync(join(dir, 'runs'), { recursive: true });
 writeFileSync(join(dir, 'install.json'), JSON.stringify({ harness, stack, linkedAt: new Date().toISOString() }, null, 2) + '\n');
-writeFileSync(
-  join(dir, 'gates.mjs'),
-  `import { spawnSync } from 'node:child_process';\n` +
-    `const r = spawnSync('node', ['${harness}/gates/run.mjs', '--stack', '${stack}'], { stdio: 'inherit' });\nprocess.exit(r.status ?? 1);\n`,
-);
+writeFileSync(join(dir, 'gates.mjs'), gatesLauncher(harness, stack));
 writeFileSync(join(dir, 'devin-start-prompt.md'), devinPrompt(harness, stack));
 writeAll(root, copilotAgents(harness, stack));
 

@@ -37,6 +37,15 @@ export function devinPrompt(harness, stack) {
   ].join('\n');
 }
 
+export function gatesLauncher(harness, stack) {
+  // JSON.stringify escapes backslashes, so Windows paths survive as JavaScript string literals.
+  return (
+    `import { spawnSync } from 'node:child_process';\n` +
+    `const r = spawnSync('node', [${JSON.stringify(`${harness}/gates/run.mjs`)}, '--stack', ${JSON.stringify(stack)}], { stdio: 'inherit' });\n` +
+    `process.exit(r.status ?? 1);\n`
+  );
+}
+
 export function writeAll(target, files) {
   for (const [rel, content] of Object.entries(files)) {
     const p = join(target, rel);
