@@ -174,7 +174,16 @@ Decisão: `dev-harness-main` continua um repositório independente (remoto `MorM
 - **Correção (opção A):** artefactos renomeados em `poc`: `com.example:poc-backend`, `com.example.contracts:poc-contracts-dto`, `com.example:poc-acceptance`. Pacotes Java, contrato e testes inalterados. Commit em `poc`. O `contracts` foi republicado em `~/.m2`.
 - **Efeitos:** (1) o artefacto do contrato passa a chamar-se `poc-contracts-dto`; as runs seguintes partem deste estado e o prompt de `runs\R1-baseline\prompt.md` refere o nome antigo (a R1 correu com ele); (2) o preflight do gate Java (`gates/run.mjs`) procura `contracts-dto` exato e passa a não verificar o `.jar` (só ignora a verificação, não falha); (3) `mvnw.cmd verify` a partir de `poc\` corre também a suite de aceitação e falha com as 21 falhas da R1: é esperado.
 - **Abordagens que não resultaram:** `pom.xml` do `acceptance`, agregador com `contracts` como módulo e `build-helper` no `contracts` (revertido); eram tentativas sobre a causa errada.
-## 12. Próximos passos
+## 12. Repetição da baseline: R1b (decisões de 2026-12-04)
+
+- **A5 corrigido** (opção 1): o gate oficial `node .harness\gates.mjs` funciona em Windows (ver [AlteracoesAgentes.md](AlteracoesAgentes.md)).
+- **N=3** repetições da baseline (aprovado) para medir a variância.
+- **Defeitos B da R1: opção A**, manter tudo como está. Não se corrige código, contrato nem suite; as melhorias candidatas (R2 e R3, opção C) só se testam depois da baseline. Opção D (contrato 0.1.1 ou `acceptance-v2`) fica como melhoria futura.
+- **Ponto de partida das repetições:** tag `base-r1b` em `poc` (commit `3abe7a0`): esqueleto do exemplo em `poc\backend` com os nomes `poc-backend` e `poc-contracts-dto` e o launcher de gates corrigido. O resultado da R1 continua nas tags `backend/r1-output` e `poc-import`.
+- **Diferenças face à R1** (a registar nos resultados da R1b): (1) gate oficial a funcionar; (2) nomes dos artefactos `poc-*` (o prompt está em `poc\runs\R1b\prompt.md`); (3) a regra de gate do harness que verifica o `.jar` do contrato deixa de se aplicar (procura o nome antigo); (4) o Backend não tem o resíduo `target` nem estado anterior. O resto (contrato `v0.1.0`, suite `acceptance-v1`, ADRs, briefs e skills) é igual.
+- **Procedimento de cada repetição** (`poc\tools\reset-backend.ps1`, testado): (a) repor o backend (`.\tools\reset-backend.ps1`, não faz commit); (b) registar hora de início; (c) lançar o agente `Backend` em contexto novo com `runs\R1b\prompt.md`; (d) registar o fim, medir com `usage.mjs --since/--until`; (e) correr os gates, a suite `acceptance-v1` (copiando-a ou com `poc\acceptance`) e o Reviewer; (f) **commit do resultado e tag `r1b-<n>-output`**; só depois repor para a repetição seguinte.
+- **Lembretes:** fixar manualmente o agente Backend e o modelo em cada run (o responsável); registar a versão do Copilot (a R1 não a registou).
+## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
 2. Revisão humana por amostragem da suite de aceitação e do código R1.
