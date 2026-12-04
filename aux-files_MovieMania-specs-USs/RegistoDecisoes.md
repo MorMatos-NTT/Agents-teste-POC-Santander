@@ -191,6 +191,10 @@ Decisão do responsável: deixar de medir tokens, custo e tempo. O objetivo pass
 
 Resultados em [R1b-1_Resultados.md](R1b-1_Resultados.md): gates verdes, suite independente 238/259 (as mesmas 21 falhas da R1, causa única: base H2 partilhada), 259/259 com a base isolada, Reviewer PARTIAL (0 A, 3 B, 5 C). Defeitos sistémicos confirmados.
 
+### Basic Auth local para testes manuais (2026-12-04)
+
+A pedido do responsável (testes manuais da API): perfil Spring `local` em `poc\backend` com HTTP Basic e 2 utilizadores de teste: `admin` / `admin123` (só `OSMDbAdmin`) e `registered` / `registered123` (só `Registered`). Sem o perfil nada muda (ADR-0002, sem utilizadores). **Desvio ao ADR-0002** só para desenvolvimento local; os utilizadores e as passwords são públicos de propósito e nunca devem ser ativados fora de uma máquina de desenvolvimento. Está no commit seguinte à tag `r1b-1-output`, que mantém o resultado puro do agente. A reposição para a base (`reset-backend.ps1`) remove-o. Arranque: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"`.
+
 ## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
