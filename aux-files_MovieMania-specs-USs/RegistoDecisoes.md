@@ -195,6 +195,23 @@ Resultados em [R1b-1_Resultados.md](R1b-1_Resultados.md): gates verdes, suite in
 
 A pedido do responsável (testes manuais da API): perfil Spring `local` em `poc\backend` com HTTP Basic e 2 utilizadores de teste: `admin` / `admin123` (só `OSMDbAdmin`) e `registered` / `registered123` (só `Registered`). Sem o perfil nada muda (ADR-0002, sem utilizadores). **Desvio ao ADR-0002** só para desenvolvimento local; os utilizadores e as passwords são públicos de propósito e nunca devem ser ativados fora de uma máquina de desenvolvimento. Está no commit seguinte à tag `r1b-1-output`, que mantém o resultado puro do agente. A reposição para a base (`reset-backend.ps1`) remove-o. Arranque: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"`.
 
+## Frontend de teste (2026-12-04)
+
+Objetivo (responsável): gerar um frontend simples para testar o BE e testar a capacidade dos agentes de gerar código e testes de FE. Agente na sessão: Lead; delegação automática (não se compara qualidade entre variantes).
+
+| Decisão | Escolha |
+|---|---|
+| Node.js | Angular 22 exige Node 22.12 ou superior. Instalado o Node 22.23.5 em paralelo (`%LOCALAPPDATA%\Programs\node22`); o Node 20 continua o predefinido. |
+| Âmbito | Lista de pessoas e formulário de ver, criar e atualizar; Transloco en e pt; componentes neutros; sem login. |
+| Autenticação | Proxy de desenvolvimento com credenciais Basic fixas (utilizadores do perfil `local`) e seletor de utilizador de teste que envia `X-Dev-User`. Só em `ng serve`, nunca no build de produção. O frontend não trata credenciais. |
+| `generate-ts` | Corrigido no original (`examples/contracts`) e na cópia (A6). |
+| ACs de FE | Duas US novas, `US-006-FE` (15 ACs → 16) e `US-008-FE` (21), sem alterar o contrato `0.1.0` nem as US de backend. Escritas pelo Analyst. |
+
+Achados desta etapa:
+- **Lacuna do contrato:** não há endpoint com o papel do utilizador, por isso "Add Person só para administrador" não é implementável no FE. `ASSUMPTION` (por confirmar): controlos visíveis para todos e o 403 do backend mostrado como mensagem. Esconder por papel exige contrato novo e reabre a modelação.
+- **Colisão de rotas:** o contrato usa `servers: /`, logo a API vive em `/people`. As rotas da SPA ficam em `/app/people...`.
+- **Types vs cliente:** `@team/contracts` só gera tipos (`openapi-typescript`), não um cliente; a política fala em "cliente gerado". Decisão: um ficheiro de aliases `api-types.ts` e `HttpClient`.
+- **Readiness:** 1.º no-go nas duas (ACs ambíguas, colisão de rotas, datas pt); depois de uma ronda de correções, 2.º Readiness em go. Falta a aprovação das ACs pelo responsável.
 ## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
