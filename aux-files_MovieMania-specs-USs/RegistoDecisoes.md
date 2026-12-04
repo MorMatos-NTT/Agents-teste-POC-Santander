@@ -168,6 +168,12 @@ Decisão: `dev-harness-main` continua um repositório independente (remoto `MorM
 - **Remoto de `poc`:** ainda **não existe**. Quando criares o repositório no GitHub: `git -C C:\AgentsTestePOC_Santander\poc remote add origin <url>` e depois `git push -u origin main --follow-tags`. Não faço `push` sem autorização expressa.
 - **Repor o backend para a base antes de cada run (R2+):** o commit-base `ddaa9a3` está no histórico, mas sem o prefixo `backend\`. Procedimento: apagar `poc\backend\src` e `poc\backend\pom.xml` alterados e extrair a base com `git archive --format=zip -o %TEMP%\base.zip ddaa9a3` + `Expand-Archive` para `poc\backend` (validado; não usar o pipe `| tar` no PowerShell, corrompe o ficheiro). Em alternativa, `git checkout poc-import -- backend` repõe o resultado da R1 (não a base).
 - **Pasta `build` em `C:\AgentsTestePOC_Santander`:** mantida a pedido (resíduo do Spring Modulith, fora de qualquer repo).
+### Coordenadas Maven e erros de imports no VS Code (2026-12-04)
+
+- **Causa:** `poc\backend` e `poc\contracts` eram cópias de `dev-harness-main\examples\*` com o mesmo `groupId:artifactId`. Com o workspace em `C:\AgentsTestePOC_Santander`, o Java Language Server importou os de `examples\` e recusou os do `poc` ("a project with the same name already exists"), ficando sem o `contracts-dto` no classpath.
+- **Correção (opção A):** artefactos renomeados em `poc`: `com.example:poc-backend`, `com.example.contracts:poc-contracts-dto`, `com.example:poc-acceptance`. Pacotes Java, contrato e testes inalterados. Commit em `poc`. O `contracts` foi republicado em `~/.m2`.
+- **Efeitos:** (1) o artefacto do contrato passa a chamar-se `poc-contracts-dto`; as runs seguintes partem deste estado e o prompt de `runs\R1-baseline\prompt.md` refere o nome antigo (a R1 correu com ele); (2) o preflight do gate Java (`gates/run.mjs`) procura `contracts-dto` exato e passa a não verificar o `.jar` (só ignora a verificação, não falha); (3) `mvnw.cmd verify` a partir de `poc\` corre também a suite de aceitação e falha com as 21 falhas da R1: é esperado.
+- **Abordagens que não resultaram:** `pom.xml` do `acceptance`, agregador com `contracts` como módulo e `build-helper` no `contracts` (revertido); eram tentativas sobre a causa errada.
 ## 12. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
