@@ -16,6 +16,7 @@ Contexto e decisões: [RegistoDecisoes.md](RegistoDecisoes.md) e [Passos_TesteGe
 | A2 | 2026-12-03 | Skill | `stacks/java/skills/java-testing-boot4.md` | D2 | Feita, commitada (`8f0fd05`) |
 | A3 | 2026-12-03 | Script | `scripts/usage.mjs`, `scripts/lib/usage.mjs`, `scripts/test/usage.test.mjs` | D5 | Feita, testada, commitada (`85f40dc`) |
 | A5 | 2026-12-04 | Script | `scripts/lib/adapters.mjs`, `scripts/setup.mjs`, `scripts/test/adapters.test.mjs` | R1 | Feita, testada, commitada |
+| A6 | 2026-12-04 | Exemplo | `examples/contracts/scripts/generate-ts.mjs` | FE | Feita, commitada |
 
 Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ver A4.
 
@@ -63,3 +64,12 @@ Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ve
 - **Problema:** `scripts/setup.mjs` escreve o caminho do harness dentro de uma string JavaScript sem o escapar. Em Windows, `'C:\AgentsTestePOC_Santander\dev-harness-main/gates/run.mjs'` perde as barras invertidas (`\A`, `\d` são sequências de escape) e o Node procura `...\backend\AgentsTestePOC_Santanderdev-harness-main\gates\run.mjs`. O comando oficial `node .harness\gates.mjs` falha. O comando equivalente `node <harness>\gates\run.mjs --stack java --us <US>` funciona.
 - **Impacto:** o fluxo documentado (`README.md`, `core/briefs`, prompts do `setup`) depende deste ficheiro. Em Windows nenhum agente consegue correr o gate "oficial".
 - **Sugestão:** escrever o caminho com `JSON.stringify(...)` ou `pathToFileURL`, e acrescentar um teste ao `scripts/test`. Também em `scripts/lib/adapters.mjs` (prompts com caminhos). **Corrigido (opção 1, aprovada):** nova função `gatesLauncher(harness, stack)` em `scripts/lib/adapters.mjs` que usa `JSON.stringify` para escrever o caminho; `setup.mjs` usa-a; novo teste `scripts/test/adapters.test.mjs` (importa o launcher gerado com um caminho Windows com espaços e verifica o argumento). 22 testes passam (gates + scripts). `setup.mjs` voltou a correr em `poc\backend` e `node .harness\gates.mjs` dá `PASS mvn verify`. Em Linux e Mac o comportamento não muda. **Impacto na medição:** a R1 perdeu tempo com este bug; a partir da R1b/R2 o gate oficial funciona, e é a única diferença de infraestrutura face à R1.
+### A6: `generate-ts.mjs` em Windows (2026-12-04, achado A4 corrigido)
+
+- **Problema:** `spawnSync('npx', ...)` sem shell falha em Windows (`npx` é um `.cmd`): `npm run generate:ts` terminava com código 1 e sem mensagem. Passou a bloquear o frontend, que só pode usar o cliente TS gerado.
+- **Alteração:** `shell: process.platform === 'win32'` no `spawnSync` de `examples/contracts/scripts/generate-ts.mjs` (original do harness, a pedido do responsável) e na cópia `poc/contracts/scripts/generate-ts.mjs`. Linux e Mac inalterados.
+- **Verificação:** `npm run generate:ts` em `poc\contracts` gera `ts/people.d.ts` com as 4 operações (`listPeople`, `createPerson`, `getPerson`, `updatePerson`).
+
+### Ambiente: Node 22 em paralelo (2026-12-04)
+
+O Angular 22 exige Node 22.12 ou superior; o PC tinha Node 20.20.2. Com autorização do responsável, instalou-se o Node 22.23.5 (zip oficial, SHA-256 verificado) em `%LOCALAPPDATA%\Programs\node22`, **sem substituir o Node 20**, que continua o predefinido (os gates e scripts do harness usam-no). Para o frontend: `$env:PATH="$env:LOCALAPPDATA\Programs\node22;$env:PATH"` na sessão. Não há alterações a ficheiros do projeto original.
