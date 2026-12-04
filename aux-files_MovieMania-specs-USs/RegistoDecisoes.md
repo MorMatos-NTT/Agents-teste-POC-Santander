@@ -212,6 +212,11 @@ Achados desta etapa:
 - **Colisão de rotas:** o contrato usa `servers: /`, logo a API vive em `/people`. As rotas da SPA ficam em `/app/people...`.
 - **Types vs cliente:** `@team/contracts` só gera tipos (`openapi-typescript`), não um cliente; a política fala em "cliente gerado". Decisão: um ficheiro de aliases `api-types.ts` e `HttpClient`.
 - **Readiness:** 1.º no-go nas duas (ACs ambíguas, colisão de rotas, datas pt); depois de uma ronda de correções, 2.º Readiness em go. Falta a aprovação das ACs pelo responsável.
+### Frontend FE-1 (2026-12-04)
+
+ACs de FE aprovadas pelo responsável (com as 10 `ASSUMPTION` listadas nas US). `poc\frontend` criado a partir de `examples/frontend` (tag `base-fe`), implementado pelo agente `Frontend` (tag `fe-1-output`). Resultados e defeitos em [FE-1_Resultados.md](FE-1_Resultados.md): 116 testes verdes, gates PASS, 37/37 ACs com teste, teste real através do proxy OK, Reviewer PARTIAL (2 A, 3 B, 1 C). Achado para o harness: o esqueleto do exemplo viola a política de versão exata do Angular.
+
+Como correr: backend (`poc\backend`, `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"`) e frontend (`$env:PATH="$env:LOCALAPPDATA\Programs\node22;$env:PATH"; cd poc\frontend; npm start`, abrir `http://localhost:4200/`). Escolher `admin` ou `registered` no cabeçalho.
 ## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
