@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { walk, read } from './lib.mjs';
+import { walk, read, isMain } from './lib.mjs';
 
 const GENERATED_DIR = /generated|api-client/i;
 
@@ -16,7 +16,7 @@ export function checkNoHandwrittenDtos(root) {
   return { name: 'no-handwritten-dtos', ok: findings.length === 0, findings };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const r = checkNoHandwrittenDtos(process.cwd());
   console.log(r.ok ? 'PASS no-handwritten-dtos' : `FAIL\n${r.findings.join('\n')}`);
   process.exit(r.ok ? 0 : 1);

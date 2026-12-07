@@ -1,5 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// True when the module is run directly. `file://${argv[1]}` is wrong on Windows (C:\... vs file:///C:/...).
+export const isMain = (metaUrl, argv1 = process.argv[1]) => Boolean(argv1) && metaUrl === pathToFileURL(argv1).href;
 
 export function walk(dir, exts, ignore = ['node_modules', 'target', 'dist', '.git', '.angular']) {
   const out = [];

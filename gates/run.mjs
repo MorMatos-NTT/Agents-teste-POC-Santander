@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { checkNoHandwrittenDtos } from './no-handwritten-dtos.mjs';
 import { checkI18nParity } from './i18n-parity.mjs';
+import { checkAngularPin } from './angular-pin.mjs';
 import { checkAcCoverage } from './ac-coverage.mjs';
 import { mavenWrapper } from './lib.mjs';
 
@@ -45,6 +46,7 @@ if (stack === 'java') {
   cmd('build', 'npm', ['run', 'build']);
   results.push(checkNoHandwrittenDtos(root));
   results.push(checkI18nParity(root));
+  results.push(checkAngularPin(root));
 } else {
   console.error('usage: run.mjs --stack java|angular');
   process.exit(2);

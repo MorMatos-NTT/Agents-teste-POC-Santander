@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { isMain } from './lib.mjs';
 
 const flatten = (o, p = '') =>
   Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flatten(v, `${p}${k}.`) : [`${p}${k}`]));
@@ -21,7 +22,7 @@ export function checkI18nParity(root, source = 'en') {
   return { name: 'i18n-parity', ok: findings.length === 0, findings };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const r = checkI18nParity(process.cwd());
   console.log(r.ok ? 'PASS i18n-parity' : `FAIL\n${r.findings.join('\n')}`);
   process.exit(r.ok ? 0 : 1);
