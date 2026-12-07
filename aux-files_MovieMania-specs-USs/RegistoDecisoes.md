@@ -224,6 +224,15 @@ Decisões do responsável: (1) ronda de correções do frontend; (2) corrigir o 
 - **FE-2** ([FE-2_Resultados.md](FE-2_Resultados.md)): F1 a F6 corrigidos, 147 testes, gates PASS, F1, F3 e o foco confirmados em Chromium contra o backend, **Reviewer PASS**. Pin exato do Angular e anotações desativadas (`poc` commit `db452ac`).
 - **Harness (branch `dev-harness-mor`, ver A8 a A10):** pin exato no esqueleto e gate `angular-pin`; `ac-coverage` por US; correção do modo autónomo dos gates em Windows; melhorias de texto às skills e briefs, sem validação em runs.
 - **Sem alterar (propostas para depois):** o DTO gerado `Error` inicia `fieldErrors` como `[]` (contrato ou gerador); `contracts/v0.1.1` para papel do utilizador (esconder "Add person" por papel); R1b-2/3 e R2 em diante, se quiseres voltar a medir desempenho.
+### Integração do original (2026-12-07)
+
+Decisões do responsável: alinhar `dev-harness-main` com `dev-harness-main-original` sem alterar o original; fazer push da branch `integrar-original` (feito); no `poc`, **só migrar `application.properties` para `application.yaml`** no backend (feito: `poc` commit "move spring configuration to application.yaml", 90 testes, gate `spring-config-yaml` PASS).
+
+Detalhe da fusão em `AlteracoesAgentes.md` (A11). **O `poc` fica desalinhado do original em dois pontos, por decisão tua:**
+- **Angular 22 contra a política (21):** o gate `angular-pin` falha em `poc\frontend`.
+- **Socket Pattern e regras de negócio no backend:** `socket-pattern-java` falha em `poc\backend` e `socket-pattern` em `poc\frontend`; as validações de cliente do frontend (em branco, 50 code points) também entram em tensão com a política nova.
+
+Registado como pergunta aberta: regenerar backend e frontend com as skills do original, para medir se os agentes cumprem o Socket Pattern.
 ## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?
