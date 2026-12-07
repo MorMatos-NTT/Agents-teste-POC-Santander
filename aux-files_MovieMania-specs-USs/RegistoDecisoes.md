@@ -217,6 +217,13 @@ Achados desta etapa:
 ACs de FE aprovadas pelo responsável (com as 10 `ASSUMPTION` listadas nas US). `poc\frontend` criado a partir de `examples/frontend` (tag `base-fe`), implementado pelo agente `Frontend` (tag `fe-1-output`). Resultados e defeitos em [FE-1_Resultados.md](FE-1_Resultados.md): 116 testes verdes, gates PASS, 37/37 ACs com teste, teste real através do proxy OK, Reviewer PARTIAL (2 A, 3 B, 1 C). Achado para o harness: o esqueleto do exemplo viola a política de versão exata do Angular.
 
 Como correr: backend (`poc\backend`, `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"`) e frontend (`$env:PATH="$env:LOCALAPPDATA\Programs\node22;$env:PATH"; cd poc\frontend; npm start`, abrir `http://localhost:4200/`). Escolher `admin` ou `registered` no cabeçalho.
+### Ronda de correções do FE e melhorias do harness (2026-12-07)
+
+Decisões do responsável: (1) ronda de correções do frontend; (2) corrigir o esqueleto no original, numa branch própria (`dev-harness-mor`); (3) ignorar testes de desempenho dos agentes (as repetições R1b-2 e R1b-3 ficam por fazer) e avançar com os restantes testes e melhorias; (4) revisão humana da suite de aceitação mais tarde, com sugestões minhas no fim; (5) desativar as anotações do Angular CLI.
+
+- **FE-2** ([FE-2_Resultados.md](FE-2_Resultados.md)): F1 a F6 corrigidos, 147 testes, gates PASS, F1, F3 e o foco confirmados em Chromium contra o backend, **Reviewer PASS**. Pin exato do Angular e anotações desativadas (`poc` commit `db452ac`).
+- **Harness (branch `dev-harness-mor`, ver A8 a A10):** pin exato no esqueleto e gate `angular-pin`; `ac-coverage` por US; correção do modo autónomo dos gates em Windows; melhorias de texto às skills e briefs, sem validação em runs.
+- **Sem alterar (propostas para depois):** o DTO gerado `Error` inicia `fieldErrors` como `[]` (contrato ou gerador); `contracts/v0.1.1` para papel do utilizador (esconder "Add person" por papel); R1b-2/3 e R2 em diante, se quiseres voltar a medir desempenho.
 ## 13. Próximos passos
 
 1. Rever e decidir: corrigir `setup.mjs` (A5)? Aceitar ou corrigir os defeitos B da R1?

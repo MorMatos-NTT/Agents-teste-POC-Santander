@@ -18,6 +18,9 @@ Contexto e decisões: [RegistoDecisoes.md](RegistoDecisoes.md) e [Passos_TesteGe
 | A5 | 2026-12-04 | Script | `scripts/lib/adapters.mjs`, `scripts/setup.mjs`, `scripts/test/adapters.test.mjs` | R1 | Feita, testada, commitada |
 | A6 | 2026-12-04 | Exemplo | `examples/contracts/scripts/generate-ts.mjs` | FE | Feita, commitada |
 | A7 | 2026-12-04 | Config | `.gitignore` | - | Feita, commitada |
+| A8 | 2026-12-07 | Exemplo + gate | `examples/frontend/package.json`, `package-lock.json`, `.npmrc`, `gates/angular-pin.mjs`, `gates/run.mjs`, `gates/test/gates.test.mjs` | FE-1 F2 | Feita, testada (branch `dev-harness-mor`) |
+| A9 | 2026-12-07 | Gates | `gates/ac-coverage.mjs`, `gates/lib.mjs` (`isMain`), `gates/i18n-parity.mjs`, `gates/no-handwritten-dtos.mjs` | R1, achado | Feita, testada |
+| A10 | 2026-12-07 | Skills e briefs | `stacks/java/skills/java-testing-boot4.md`, `stacks/java/skills/java-modulith-backend.md`, `stacks/angular/skills/angular-generated-client.md`, `core/briefs/readiness.md`, `core/briefs/analyst.md`, `core/briefs/frontend.md` | R1, R1b-1, FE-1 | Feita, **sem validação em runs** |
 
 Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ver A4.
 
@@ -78,3 +81,27 @@ O Angular 22 exige Node 22.12 ou superior; o PC tinha Node 20.20.2. Com autoriza
 
 - **Problema:** o Spring Modulith (processador de anotações) escreve `build/generated-spring-modulith/javadoc.json` quando o VS Code compila o backend, e a pasta aparecia como alteração por commitar no harness.
 - **Alteração:** `build/` acrescentado ao `.gitignore` (junto a `target/` e `dist/`). O ficheiro gerado não foi commitado.
+
+### A8: pin exato do Angular no esqueleto e gate `angular-pin` (2026-12-07)
+
+- **Problema:** o `POLICY.md` exige "Angular 22 (pin the exact 22.x version)", mas `examples/frontend/package.json` tinha `^22.3.0`. O agente Frontend herdou-o (achado F2 do Reviewer).
+- **Alteração:** `@angular/*` fixados nas versões já resolvidas no lockfile (22.3.2; `build` e `cli` em 22.3.0), no `package.json` e na raiz do `package-lock.json`; novo `.npmrc` com `save-exact=true`. Novo gate `gates/angular-pin.mjs` (exige versão exata 22.x em todos os `@angular/*`), ligado ao `gates/run.mjs --stack angular`, com teste.
+- **Impacto:** só projetos Angular. A mesma mudança foi aplicada à cópia `poc/frontend`.
+
+### A9: gates em Windows e `ac-coverage` por US (2026-12-07)
+
+- **`ac-coverage`:** quando a US tem id no título (`# US-006: ...`) exige a referência qualificada (`US-006/AC-01`, `US-006-FE/AC-01`). Sem id mantém o comportamento antigo. Resolve o achado da R1 (`AC-01` de US diferentes cobriam-se mutuamente). Verificado nas 4 US reais do POC, com teste novo.
+- **Modo autónomo dos gates:** `import.meta.url === file://${argv[1]}` nunca é verdadeiro em Windows, por isso `node gates/ac-coverage.mjs ...` não imprimia nada (e o mesmo nos outros três gates). Nova função `isMain` em `gates/lib.mjs` (com `pathToFileURL`) usada nos 4 gates, com teste.
+
+### A10: melhorias de texto às skills e briefs (2026-12-07)
+
+Cada linha liga-se a um defeito observado; **não foram validadas com runs** (decisão do responsável: sem testes de desempenho dos agentes).
+
+| Ficheiro | Acrescento | Origem |
+|---|---|---|
+| `java-testing-boot4.md` | isolamento da BD por contexto (`${random.uuid}`), teste de ordenação que prove numérico vs texto, cobrir defaults dos DTOs gerados, `ac-coverage` qualificado | R1 e R1b-1: 21 falhas da suite; defeito B de R1b-1 |
+| `java-modulith-backend.md` | negação por omissão e cobertura de outros caminhos, corpos de erro só com códigos e defaults dos DTOs, code points, datas e `Clock`, run-record | R1 e R1b-1 (defeitos B de segurança, `fieldErrors: []`, datas antigas) |
+| `angular-generated-client.md` | pin exato, tipos apenas gerados, armadilhas: `type="date"`, `history.state`, "em branco", cancelamento de pedidos, colisão de rotas, foco, verificar em browser | FE-1 (Reviewer F1 a F6) |
+| `readiness.md` | dois níveis ("pronto para modelar" e "pronto para implementar"); ASSUMPTION decidida não bloqueia | impasse Readiness/Analyst (Fase 2) |
+| `analyst.md` | campo `Contract version` só com `x.y.z`; ACs para a camada alvo; UI fora de âmbito sem ids `AC-nn`; lacunas do contrato como pergunta aberta | driver preso em `model`; ACs de ecrã; lacuna do papel no FE |
+| `frontend.md` | lista de gates completa (`i18n-parity`, `angular-pin`, `ac-coverage`) | A8 |
