@@ -2,7 +2,23 @@
 
 - From / To:
 - Contract version:
+- Human model approval (backend-owned contract changes): approver, status, approval evidence:
 - Done:
 - Pending:
 - Blockers:
 - Files touched:
+
+## Mandatory skill conformity
+- Coding guidelines assumptions (explicitly none if none):
+- Verifiable success criteria and scope trace (including newly orphaned code cleanup):
+- Every AC -> change/test or evidence-grounded no-change reason:
+- Checks actually run -> command, status, evidence/log:
+- Unverified work / manual checks (explicitly none if none):
+- Backend security review (Java backend): scope/mode, report location, verdict, counts, findings (SEC-nn, criticality, confidence, location, introduced by change), checked/not checked, reviewer verification evidence (recorded evidence is not human approval):
+- Backend-owned business rules (frontend): frontend-business-rules command, status and log; approved OpenAPI reference for business data/constraints/defaults/validation decisions; distinct reviewer evidence tracing all rules to backend ownership, including heuristic blind spots (`frontendBusinessRules` and `.review`; no not-applicable bypass; human approvals still required):
+- Socket Pattern (Angular screens): screen -> contracts/viewmodel/component; gate evidence; non-screen components explicitly not-applicable:
+- Socket Pattern (Java boundaries): module -> root inbound port/use case/internal outbound ports/adapters; framework-free domain; gate evidence:
+- Spring configuration (Java): application.yaml / application-<profile>.yaml only; spring-config-yaml command, passing status/log and reviewer verification (`springConfigYaml`):
+- Conventional Commit (only if authorized): proposed message, format-gate evidence, one concern; otherwise pending/not-applicable with reason:
+- Reviewer conformity verdict / evidence:
+- Human approval (pending until actually granted):

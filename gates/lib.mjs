@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // True when the module is run directly. `file://${argv[1]}` is wrong on Windows (C:\... vs file:///C:/...).
@@ -23,3 +23,6 @@ export const read = (p) => readFileSync(p, 'utf8');
 
 // `./mvnw` is not valid in cmd.exe, so Windows needs the .cmd wrapper.
 export const mavenWrapper = (platform = process.platform) => (platform === 'win32' ? 'mvnw.cmd' : './mvnw');
+
+// Relative path with / separators, so messages and comparisons are the same on every OS.
+export const relPosix = (from, to) => relative(from, to).split(sep).join('/');

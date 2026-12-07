@@ -1,10 +1,16 @@
 # Frontend
 
-Repo: `frontend` (Angular 22, pinned).
+Repo: `frontend` (Angular 21, pinned).
 
-- Use only the generated TypeScript client at the pinned contract version. No hand-written DTOs.
+- Mandatory for every implementation: `skills/coding-guidelines/SKILL.md`; record assumptions, success criteria, scope review, check evidence and every AC in the handoff/run-record.
+- Mandatory for an explicitly authorized commit: `skills/conventional-commit/SKILL.md`; no automatic commit/push.
+- Mandatory for every screen: `skills/socket-pattern/SKILL.md`. Define sibling contracts first, viewmodel implements Model + View, component implements View + Controller. See `stacks/angular/README.md`; shared components/application shell are not screens.
+
+- Use only the generated TypeScript client at the pinned contract version. No hand-written DTOs. Backend-owned contract mode: `npm run generate:contracts` then `npm install` (the package is built by the backend Maven build).
+- Business rules ALWAYS belong in the backend, in both contract layouts. Never own formulas, business constants, limits, business defaults or business-rule validations in viewmodels, services, pages, templates or helpers. Only present/format data, collect input and call the generated client; get business data, constraints, defaults and validation decisions through the backend's approved OpenAPI contract. Missing data reopens the model step for human approval and regeneration, not a local fallback.
+- Socket viewmodels own UI state (loading/error/presentation), not business rules. Bind backend-supplied metadata and display backend validation decisions; never reimplement the policy behind them.
 - Until the backend is ready, use the generated mock (Prism/MSW) from the same spec.
 - Neutral components; no brand tokens until the Design System arrives (`stacks/angular/design-system/`).
 - Follow `angular-ui-rules` (accessibility lint preset + design checklist).
-- Tests carry `US-xxx/AC-yy`. Gate: build, lint, test, `gates/no-handwritten-dtos`, `i18n-parity`, `angular-pin`, `ac-coverage`.
+- Tests carry `US-xxx/AC-yy` (qualified with the story id; the `ac-coverage` gate requires it). Gates: build, lint, test, no-handwritten-dtos, i18n-parity, angular-pin, socket-pattern, frontend-business-rules, ac-coverage; pass `--record <run-record.json>` for coding-guidelines and frontend-business-rules evidence before review. Record `frontendBusinessRules` with `status: go`, execution `evidence`, approved OpenAPI `contract` reference; missing/failing evidence blocks review/delivery. The lexical gate is not proof: a distinct reviewer must record `frontendBusinessRules.review` (`status: go`, evidence of backend ownership including undetected rules) before delivery. Human approvals remain mandatory.
 - Skills: `stacks/angular/skills/` and the socket-pattern skill.

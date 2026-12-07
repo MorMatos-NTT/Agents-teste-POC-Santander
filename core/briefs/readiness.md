@@ -11,3 +11,5 @@ Two levels. State which one you assess:
 - **Ready to implement** (after the model step): ACs are testable at the target layer (status codes, error codes, fields, ordering, authorization), the contract version is published, and nothing in the story contradicts the contract or another story.
 
 Items already decided and recorded as an explicit `ASSUMPTION` with a stated default are decisions, not blockers; list those the owner still has to confirm.
+
+Before implementation, read the mandatory coding-guidelines skill and record verifiable success criteria and explicit assumptions; Angular screens and Java business boundaries require Socket Pattern contracts. Read conventional-commit before preparing an authorized commit; this does not authorize one.

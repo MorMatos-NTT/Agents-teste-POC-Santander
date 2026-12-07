@@ -21,6 +21,7 @@ Contexto e decisões: [RegistoDecisoes.md](RegistoDecisoes.md) e [Passos_TesteGe
 | A8 | 2026-12-07 | Exemplo + gate | `examples/frontend/package.json`, `package-lock.json`, `.npmrc`, `gates/angular-pin.mjs`, `gates/run.mjs`, `gates/test/gates.test.mjs` | FE-1 F2 | Feita, testada (branch `dev-harness-mor`) |
 | A9 | 2026-12-07 | Gates | `gates/ac-coverage.mjs`, `gates/lib.mjs` (`isMain`), `gates/i18n-parity.mjs`, `gates/no-handwritten-dtos.mjs` | R1, achado | Feita, testada |
 | A10 | 2026-12-07 | Skills e briefs | `stacks/java/skills/java-testing-boot4.md`, `stacks/java/skills/java-modulith-backend.md`, `stacks/angular/skills/angular-generated-client.md`, `core/briefs/readiness.md`, `core/briefs/analyst.md`, `core/briefs/frontend.md` | R1, R1b-1, FE-1 | Feita, **sem validação em runs** |
+| A11 | 2026-12-07 | Integração | **Fusão de `dev-harness-main-original`** (branch `integrar-original`): ver secção A11 | - | Feita, 73 testes a passar, por rever |
 
 Alterações previstas (ainda não feitas): nenhuma. Achados sem alteração: ver A4.
 
@@ -105,3 +106,23 @@ Cada linha liga-se a um defeito observado; **não foram validadas com runs** (de
 | `readiness.md` | dois níveis ("pronto para modelar" e "pronto para implementar"); ASSUMPTION decidida não bloqueia | impasse Readiness/Analyst (Fase 2) |
 | `analyst.md` | campo `Contract version` só com `x.y.z`; ACs para a camada alvo; UI fora de âmbito sem ids `AC-nn`; lacunas do contrato como pergunta aberta | driver preso em `model`; ACs de ecrã; lacuna do papel no FE |
 | `frontend.md` | lista de gates completa (`i18n-parity`, `angular-pin`, `ac-coverage`) | A8 |
+### A11: integração das alterações de `dev-harness-main-original` (2026-12-07)
+
+O original (pasta sem Git, intocada) foi importado para a branch `upstream-original` (commit `1b17b54`, sobre o commit inicial `b84d820`) e fundido a três vias na branch `integrar-original`, criada a partir de `dev-harness-mor`.
+
+- **Do original** (95 ficheiros novos, 33 alterados, 12 apagados): gates novos (`socket-pattern`, `socket-pattern-java`, `frontend-business-rules`, `spring-config-yaml`, `coding-guidelines`, `security-review`, `conventional-commit`, `contracts-mode`), skills (`coding-guidelines`, `conventional-commit`, `backend-security-review`, `socket-pattern`) instaladas por `setup.mjs`, modo de contratos `repo|backend`, `examples/two-repo`, exemplo de backend hexagonal, `POLICY.md` novo, `driver.mjs`, briefs e `run-record.json`. Apagou `.github/agents/*` (passam a ser gerados por `setup.mjs`). **Desceu o Angular para 21** (TypeScript 5.9, Vitest 4, `angular-eslint` 21).
+- **Conflitos resolvidos (11 ficheiros):**
+
+| Ficheiro | Resolução |
+|---|---|
+| `.gitignore` | ambos: `build/` e `.local-private/` |
+| `scripts/setup.mjs`, `scripts/lib/adapters.mjs` | versão do original (modo de contratos, `installSkills`) com a nossa função `gatesLauncher` (testada), que aceita o modo e reencaminha `--record`. **O original corrigiu o mesmo bug dos caminhos em Windows (A5) em paralelo.** |
+| `gates/run.mjs` e teste | todos os gates novos do original, mais `angular-pin` e `mvnw.cmd` em Windows (o original ainda usa `./mvnw`) |
+| `core/briefs/frontend.md` | linha de gates do original com `angular-pin` e `ac-coverage` |
+| `core/briefs/readiness.md` | os dois níveis (nosso) e o parágrafo de skills obrigatórias (original) |
+| `stacks/java/skills/java-modulith-backend.md` | versão do original (Socket Pattern, módulos) mais as nossas 5 linhas (negação por omissão, códigos de erro, code points, datas, run-record) |
+| `stacks/angular/skills/angular-generated-client.md` | versão do original (Angular 21, Socket Pattern, regras no backend) com pin exato, aliases de tipos, `ac-coverage` e o nosso bloco de armadilhas, ajustado ("verificações no cliente são conveniência, nunca a regra") |
+| `examples/frontend/package.json` e `package-lock.json` | Angular 21 do original, **com pin exato** nas versões que o lockfile dele já resolvia (21.2.27; `build` e `cli` 21.2.31). `.npmrc` com `save-exact` mantido |
+
+- **Ajustes aos gates, para Windows e coerência:** `angular-pin` lê a versão major do `POLICY.md` (agora 21) e passa a "não aplicável" sem dependências Angular; novo `relPosix` em `gates/lib.mjs` normaliza os separadores nas mensagens dos 4 gates do original (`socket-pattern`, `socket-pattern-java`, `frontend-business-rules`, `spring-config-yaml`); o teste do runner Java ganha um `mvnw.cmd` falso. **3 testes do original falhavam em Windows antes da fusão** (confirmado correndo o original puro); passam todos agora (73/73).
+- **Sem alterar nada em `dev-harness-main-original`.**
