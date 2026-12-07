@@ -9,3 +9,9 @@ Produce, from the approved US:
 - Update `architecture/modules.md` (module map must match backend packages).
 
 Rules: no implementation detail; no invented fields beyond the US; run the contracts lint and diff before requesting approval.
+
+Story files are read by tools:
+- Header lines keep one value each. `- Contract version: x.y.z` holds only the version (the driver reads it); put anything else, such as operation names, on another line.
+- Write ACs for the target layer (for example API level for the backend). Move behaviour that belongs to another layer to a section "Out of backend scope" (or the equivalent) and do not write `AC-nn` ids there: the `ac-coverage` gate counts every `AC-nn` string in the file.
+- Every rule, state or error row links to an AC id. Mark each default you choose as `ASSUMPTION:` and keep open questions at the end.
+- If the contract cannot express something the story needs (for example the caller's role for the UI), do not invent it: record it as an open question that needs a contract change.

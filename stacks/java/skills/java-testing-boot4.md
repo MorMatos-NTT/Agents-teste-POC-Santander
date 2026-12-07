@@ -20,6 +20,10 @@ description: Write and review tests for a Java 21 / Spring Boot 4 / Spring Modul
 - Real databases through Testcontainers when persistence matters; no H2 as a stand-in for the production DB, no `Thread.sleep`, no unexplained `@Disabled`.
 - Exception: where Docker is unavailable, H2 in the production database's compatibility mode (for example `MODE=PostgreSQL`) is allowed only if an accepted ADR in `contracts/architecture/adr/` records it. Without such an ADR the rule above applies. Do not use database-specific SQL that H2 cannot run.
 - Never skip tests or hooks to make a gate green.
+- Isolation: every Spring context gets its own database. With H2 use a unique name per context (`jdbc:h2:mem:${random.uuid};MODE=PostgreSQL` or `spring.datasource.generate-unique-name=true`), never a fixed name with `DB_CLOSE_DELAY=-1`: contexts of different test classes share a JVM, so a fixed name leaks rows and identity sequences between them. Tests must not depend on execution order.
+- An ordering test must prove the rule: to tell numeric from text order of ids, use ids that cross a digit boundary (9 and 10) with deterministic setup, not creation order.
+- Cover the defaults of generated DTOs: a generated list or optional field can default to `[]` or `null` and break "present only when" rules; assert the real JSON, not the Java object.
+- The `ac-coverage` gate reads the story id from the US title and requires the qualified reference (`US-006/AC-01`); a bare `AC-01` does not count.
 
 ## Gate
 `./mvnw verify` must pass, then `node .harness/gates.mjs`.
