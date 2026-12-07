@@ -1,4 +1,8 @@
 // Pure decision logic: given the US text and the run-record, say what happens next.
+import { checkCodingGuidelines } from '../../gates/coding-guidelines.mjs';
+import { checkSecurityReview } from '../../gates/security-review.mjs';
+import { checkFrontendBusinessRulesEvidence } from '../../gates/frontend-business-rules.mjs';
+import { checkSpringConfigYamlEvidence } from '../../gates/spring-config-yaml.mjs';
 
 const field = (text, name) => {
   const m = text.match(new RegExp(`^- ${name}:\\s*\`?([^\`\\n]*)\`?\\s*$`, 'mi'));
@@ -27,7 +31,7 @@ export function readiness(us) {
 
 const isVersion = (v) => /^\d+\.\d+\.\d+$/.test(v) && v !== '0.0.0';
 
-export function decide({ usText, runRecord }) {
+export function decide({ usText, runRecord, contractsMode = 'repo' }) {
   if (!usText) return { step: 'blocked', role: 'human', reason: 'US file not found in contracts/functional' };
   const us = parseUs(usText);
   const r = readiness(us);
@@ -35,10 +39,43 @@ export function decide({ usText, runRecord }) {
   if (us.impact !== 'none' && !isVersion(us.contractVersion)) {
     return { step: 'model', role: 'analyst', reason: 'Contract change needs a published contract version (PR to contracts, human approval, CI publish).' };
   }
+  if (contractsMode === 'backend' && us.impact !== 'none') {
+    const approval = runRecord?.modelApproval;
+    if (approval?.status !== 'go' || !approval.approvedBy?.trim() || !approval.evidence?.trim()) {
+      return { step: 'model', role: 'human', reason: 'Backend-owned contract changes require recorded human model approval before implementation; a spec version is not approval.' };
+    }
+  }
   const g = runRecord?.gates ?? {};
   if (!runRecord) return { step: 'implement', role: 'backend|frontend', contractVersion: us.contractVersion || null };
   if (g.readyForReview !== 'go') return { step: 'gates', role: 'lead', reason: 'Run gates and fix until green.' };
+  const evidence = checkCodingGuidelines(runRecord, us.acs.map((ac) => ac.id));
+  if (!evidence.ok) return { step: 'gates', role: 'lead', reason: 'Mandatory coding-guidelines evidence is incomplete.', blockers: evidence.findings };
+  if (['backend', 'frontend'].includes(runRecord.repo) && (!['go', 'not-applicable'].includes(runRecord.socketPattern?.status) || !runRecord.socketPattern?.evidence?.trim())) {
+    return { step: 'gates', role: 'lead', reason: 'Mandatory Socket Pattern gate evidence is pending.' };
+  }
+  if (runRecord.repo === 'backend') {
+    const config = checkSpringConfigYamlEvidence(runRecord);
+    if (!config.ok) return { step: 'gates', role: 'lead', reason: 'Mandatory spring-config-yaml evidence is incomplete or failing.', blockers: config.findings };
+    const security = checkSecurityReview(runRecord);
+    if (!security.ok) return { step: 'gates', role: 'lead', reason: 'Mandatory backend-security-review evidence is incomplete or its verdict blocks review.', blockers: security.findings };
+  }
+  if (runRecord.repo === 'frontend') {
+    const ownership = checkFrontendBusinessRulesEvidence(runRecord);
+    if (!ownership.ok) return { step: 'gates', role: 'lead', reason: 'Mandatory frontend-business-rules evidence is incomplete or failing.', blockers: ownership.findings };
+  }
   if (!runRecord.reviewer) return { step: 'review', role: 'reviewer', reason: 'Use a context different from the author.' };
+  if (runRecord.codingGuidelines?.review?.status !== 'go' || !runRecord.codingGuidelines.review.evidence?.trim()) {
+    return { step: 'review', role: 'reviewer', reason: 'Mandatory skill conformity needs review evidence.' };
+  }
+  if (runRecord.repo === 'backend' && (runRecord.securityReview?.review?.status !== 'go' || !runRecord.securityReview.review.evidence?.trim())) {
+    return { step: 'review', role: 'reviewer', reason: 'Backend security review report needs independent reviewer verification evidence.' };
+  }
+  if (runRecord.repo === 'frontend' && (runRecord.frontendBusinessRules?.review?.status !== 'go' || !runRecord.frontendBusinessRules.review.evidence?.trim())) {
+    return { step: 'review', role: 'reviewer', reason: 'Backend ownership of all business rules needs independent reviewer evidence; lexical success is not semantic proof.' };
+  }
+  if (runRecord.conventionalCommit?.authorized && (runRecord.conventionalCommit.status !== 'go' || !runRecord.conventionalCommit.evidence?.trim())) {
+    return { step: 'gates', role: 'lead', reason: 'Authorized commit needs Conventional Commits message-gate evidence.' };
+  }
   if (g.dod !== 'go') return { step: 'approval', role: 'human', reason: 'DoD pending human approval.' };
   return { step: 'delivery', role: 'delivery' };
 }

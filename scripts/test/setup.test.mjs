@@ -1,0 +1,78 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, existsSync, rmSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseSetupArgs } from '../lib/setup-args.mjs';
+import { copilotAgents, devinPrompt, installSkills } from '../lib/adapters.mjs';
+import { moduleNames, buildIndex } from '../../examples/two-repo/backend/contracts-ts/generate.mjs';
+
+test('setup args: contracts mode defaults to repo and is validated', () => {
+  assert.deepEqual(parseSetupArgs(['p', '--stack', 'java']), { target: 'p', stack: 'java', contractsMode: 'repo' });
+  assert.equal(parseSetupArgs(['p', '--stack', 'angular', '--contracts', 'backend']).contractsMode, 'backend');
+  assert.equal(parseSetupArgs(['p', '--stack', 'java', '--contracts', 'x']), null);
+  assert.equal(parseSetupArgs(['p', '--stack', 'ruby']), null);
+});
+
+test('adapters mention the backend-owned contract only in backend mode', () => {
+  assert.match(copilotAgents('/h', 'java', 'backend')['.github/agents/analyst.agent.md'], /backend repo \(openapi\/ and docs\/\)/);
+  assert.match(copilotAgents('/h', 'java')['.github/agents/analyst.agent.md'], /contracts repo/);
+  assert.match(devinPrompt('/h', 'angular', 'backend'), /backend-owned/);
+  assert.match(devinPrompt('/h', 'angular'), /Pin to the contract version/);
+});
+
+test('both adapters and layouts mandate backend business ownership and Angular evidence/reviewer duties', () => {
+  for (const mode of ['repo', 'backend']) {
+    for (const stack of ['java', 'angular']) {
+      const prompts = [devinPrompt('/h', stack, mode), ...Object.values(copilotAgents('/h', stack, mode))];
+      for (const prompt of prompts) {
+        assert.match(prompt, /Business rules ALWAYS belong in the backend/);
+        assert.match(prompt, /human-approved OpenAPI contract/);
+        assert.match(prompt, /gates.mjs --record/);
+        if (stack === 'angular') {
+          assert.match(prompt, /frontend-business-rules/);
+          assert.match(prompt, /independent \.review ownership evidence/);
+        } else {
+          assert.match(prompt, /ALWAYS uses application.yaml and application-<profile>.yaml/);
+          assert.match(prompt, /spring-config-yaml/);
+          assert.match(prompt, /springConfigYaml status\/evidence/);
+        }
+      }
+    }
+  }
+});
+
+test('contracts-ts generator names modules from OpenAPI files and builds the index', () => {
+  assert.deepEqual(moduleNames(['b.yaml', 'a.yml', 'notes.md']), ['a', 'b']);
+  assert.equal(buildIndex(['orders', 'my-mod']), "export * as orders from './orders';\nexport * as my_mod from './my-mod';\n");
+});
+
+test('setup delivers all three mandatory skills to both stacks', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const harness = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+  for (const stack of ['java', 'angular']) {
+    const target = join(root, stack);
+    const names = installSkills(harness, target, stack);
+    assert.deepEqual(names, ['coding-guidelines', 'conventional-commit', 'socket-pattern', ...(stack === 'java' ? ['backend-security-review'] : [])]);
+    assert.equal(existsSync(join(target, '.github/skills/backend-security-review/SKILL.md')), stack === 'java');
+    assert.equal(/backend-security-review/.test(devinPrompt(harness, stack)), stack === 'java');
+    assert.equal(/backend-security-review/.test(copilotAgents(harness, stack)['.github/agents/reviewer.agent.md']), stack === 'java');
+    for (const name of names) assert.ok(existsSync(join(target, '.github/skills', name, 'SKILL.md')));
+    assert.match(devinPrompt(harness, stack), /Mandatory for implementation/);
+    assert.match(copilotAgents(harness, stack)['.github/agents/reviewer.agent.md'], /conventional-commit/);
+  }
+});
+
+test('setup CLI persists contracts mode and installs skills with forwarding gates launcher', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'setup-cli-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const harness = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+  execFileSync(process.execPath, [join(harness, 'scripts/setup.mjs'), root, '--stack', 'angular', '--contracts', 'backend']);
+  assert.equal(JSON.parse(readFileSync(join(root, '.harness/install.json'))).contractsMode, 'backend');
+  assert.match(readFileSync(join(root, '.harness/gates.mjs'), 'utf8'), /process\.argv\.slice\(2\)/);
+  assert.ok(existsSync(join(root, '.github/skills/socket-pattern/README-frontend.md')));
+  assert.match(readFileSync(join(root, '.github/agents/frontend.agent.md'), 'utf8'), /Every Angular screen/);
+});

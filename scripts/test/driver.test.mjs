@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decide } from '../lib/driver.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const us = (o = {}) => `# US-1
 - Module: \`orders\`
@@ -33,7 +38,13 @@ test('no contract impact skips the model step', () => {
 
 test('walks gates -> review -> approval -> delivery', () => {
   const t = us({ version: '1.0.0' });
-  const rec = (g, reviewer = null) => ({ gates: g, reviewer });
+  const rec = (g, reviewer = null) => ({
+    gates: g, reviewer,
+    codingGuidelines: { assumptions: [], successCriteria: ['order is created'], scopeReview: 'only order behavior changed', unverified: [],
+      review: { status: 'go', evidence: 'reviewer checked scope and execution log' } },
+    checks: [{ command: 'npm test', status: 'go', evidence: 'test run log: order created passes' }],
+    acCoverage: { 'AC-01': { tests: ['create order test'], status: 'go' } },
+  });
   assert.equal(decide({ usText: t, runRecord: rec({}) }).step, 'gates');
   assert.equal(decide({ usText: t, runRecord: rec({ readyForReview: 'go' }) }).step, 'review');
   assert.equal(decide({ usText: t, runRecord: rec({ readyForReview: 'go' }, 'x') }).step, 'approval');
@@ -43,4 +54,149 @@ test('walks gates -> review -> approval -> delivery', () => {
 test('story marked Readiness: blocked is no-go', () => {
   const r = decide({ usText: `${us({ version: '1.2.0' })}- Readiness: blocked\n` });
   assert.equal(r.step, 'readiness');
+});
+
+test('ready-for-review flag cannot bypass mandatory evidence or missing AC coverage', () => {
+  const r = decide({ usText: us({ version: '1.0.0' }), runRecord: { gates: { readyForReview: 'go' } } });
+  assert.equal(r.step, 'gates');
+  assert.match(r.blockers.join('\n'), /missing AC coverage/);
+});
+
+test('mandatory Socket, reviewer conformity and authorized commit evidence cannot be bypassed', () => {
+  const record = {
+    repo: 'frontend', gates: { readyForReview: 'go', dod: 'go' }, reviewer: 'distinct-reviewer',
+    frontendBusinessRules: { status: 'go', evidence: 'lexical gate log', contract: 'approved spec v1.0.0',
+      review: { status: 'go', evidence: 'backend ownership traced to approved spec' } },
+    codingGuidelines: { assumptions: [], successCriteria: ['order is created'], scopeReview: 'order only', unverified: [],
+      review: { status: 'pending', evidence: '' } },
+    checks: [{ command: 'npm test', status: 'go', evidence: 'test log' }],
+    acCoverage: { 'AC-01': { tests: ['order test'], status: 'go' } },
+  };
+  const next = () => decide({ usText: us({ version: '1.0.0' }), runRecord: record });
+  assert.equal(next().step, 'gates');
+  record.socketPattern = { status: 'go', evidence: 'socket-pattern: 1 screen passes' };
+  assert.equal(next().step, 'review');
+  record.codingGuidelines.review = { status: 'go', evidence: 'review checked conformity' };
+  record.conventionalCommit = { authorized: true, status: 'pending', evidence: '' };
+  assert.equal(next().step, 'gates');
+  record.conventionalCommit = { authorized: true, status: 'go', evidence: 'message format passes; approved by human' };
+  assert.equal(next().step, 'delivery');
+});
+
+test('backend-owned version does not imply model approval; separate repo behavior stays compatible', () => {
+  const input = { usText: us({ version: '1.2.0' }), contractsMode: 'backend' };
+  assert.equal(decide(input).step, 'model');
+  assert.equal(decide({ ...input, runRecord: { modelApproval: { status: 'go' } } }).step, 'model');
+  const approved = { modelApproval: { status: 'go', approvedBy: 'human reviewer', evidence: 'approved model PR' } };
+  assert.equal(decide({ ...input, runRecord: approved }).step, 'gates');
+  assert.equal(decide({ usText: input.usText }).step, 'implement');
+  assert.equal(decide({ usText: us({ impact: 'none' }), contractsMode: 'backend' }).step, 'implement');
+});
+
+test('next CLI detects backend-owned docs and setup mode, with an explicit repo override', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'driver-mode-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const docs = join(root, 'backend/docs');
+  mkdirSync(join(docs, 'functional'), { recursive: true });
+  mkdirSync(join(root, 'backend/openapi'), { recursive: true });
+  writeFileSync(join(docs, 'functional/US-1.md'), us({ version: '1.2.0' }));
+  const cli = resolve(dirname(fileURLToPath(import.meta.url)), '../next.mjs');
+  const next = (args = []) => JSON.parse(execFileSync(process.execPath,
+    [cli, 'US-1', '--contracts', docs, ...args], { cwd: root, encoding: 'utf8' }));
+  assert.equal(next().step, 'model');
+  assert.equal(next(['--contracts-mode', 'repo']).step, 'implement');
+  mkdirSync(join(root, '.harness'));
+  writeFileSync(join(root, '.harness/install.json'), '{"contractsMode":"backend"}');
+  assert.equal(next().role, 'human');
+});
+
+test('backend runs cannot reach review or delivery without passing, reviewer-verified security evidence', () => {
+  const sec = (o = {}) => ({ mode: 'diff', scope: 'main...HEAD, 3 files', stack: 'Java 21, Spring Boot', report: '.harness/security/US-1.md', verdict: 'APPROVE',
+    counts: { critical: 0, high: 0, medium: 0, low: 0, info: 0 }, findings: [], checkedWithNoFindings: ['Injection'], notChecked: [], ...o });
+  const rec = (securityReview) => ({
+    repo: 'backend', gates: { readyForReview: 'go', dod: 'go' }, reviewer: 'x', securityReview,
+    springConfigYaml: { status: 'go', evidence: 'spring-config-yaml: PASS' },
+    codingGuidelines: { assumptions: [], successCriteria: ['order is created'], scopeReview: 'order only', unverified: [],
+      review: { status: 'go', evidence: 'reviewed' } },
+    socketPattern: { status: 'go', evidence: 'gate log' },
+    checks: [{ command: './mvnw verify', status: 'go', evidence: 'log' }],
+    acCoverage: { 'AC-01': { tests: ['t'], status: 'go' } },
+  });
+  const t = us({ version: '1.0.0' });
+  assert.match(decide({ usText: t, runRecord: rec(undefined) }).reason, /security-review/);
+  const blocked = sec({ verdict: 'BLOCK MERGE', counts: { critical: 1, high: 0, medium: 0, low: 0, info: 0 },
+    findings: [{ id: 'SEC-001', criticality: 'Critical', confidence: 'Confirmed', location: 'A.java:10', introducedByChange: 'Yes', fix: 'parameterize query' }] });
+  assert.equal(decide({ usText: t, runRecord: rec(blocked) }).step, 'gates');
+  assert.equal(decide({ usText: t, runRecord: rec(sec()) }).step, 'review');
+  const verified = sec({ review: { status: 'go', evidence: 'reviewer re-read report against diff' } });
+  assert.equal(decide({ usText: t, runRecord: rec(verified) }).step, 'delivery');
+});
+
+test('frontend runs in both layouts require passing business-rule evidence before review and ownership verification before delivery', () => {
+  for (const contractsMode of ['repo', 'backend']) {
+    const record = {
+      repo: 'frontend', gates: { readyForReview: 'go', dod: 'go' },
+      modelApproval: { status: 'go', approvedBy: 'human', evidence: 'approved spec PR' },
+      codingGuidelines: { assumptions: [], successCriteria: ['display total'], scopeReview: 'UI only', unverified: [],
+        review: { status: 'go', evidence: 'reviewed scope and execution' } },
+      socketPattern: { status: 'go', evidence: 'gate log' },
+      checks: [{ command: 'npm test', status: 'go', evidence: 'log' }],
+      acCoverage: { 'AC-01': { tests: ['order test'], status: 'go' } },
+    };
+    const next = () => decide({ usText: us({ version: '1.0.0' }), contractsMode, runRecord: record });
+    assert.match(next().reason, /frontend-business-rules/);
+    const good = { status: 'go', evidence: 'frontend-business-rules: PASS, log', contract: 'approved example.yaml v1.0.0' };
+    for (const fields of [{ status: 'pending' }, { status: 'no-go' }, { status: 'not-applicable' }, { evidence: '' }, { contract: '' }]) {
+      record.frontendBusinessRules = { ...good, ...fields };
+      assert.equal(next().step, 'gates');
+    }
+    record.frontendBusinessRules = { ...good };
+    assert.equal(next().step, 'review');
+    record.reviewer = 'distinct-context';
+    for (const review of [undefined, { status: 'pending', evidence: '' }, { status: 'no-go', evidence: 'business rules remain' }, { status: 'go', evidence: '' }]) {
+      record.frontendBusinessRules.review = review;
+      assert.match(next().reason, /independent reviewer evidence/);
+    }
+    record.frontendBusinessRules.review = { status: 'go', evidence: 'reviewer traced code to backend and approved contract, including heuristic blind spots' };
+    record.gates.dod = 'pending';
+    assert.equal(next().step, 'approval');
+    record.gates.dod = 'go';
+    assert.equal(next().step, 'delivery');
+    record.frontendBusinessRules.status = 'no-go';
+    assert.equal(next().step, 'gates');
+  }
+});
+
+test('backend review/delivery require passing YAML configuration evidence in either layout', () => {
+  for (const contractsMode of ['repo', 'backend']) {
+    const record = {
+      repo: 'backend', reviewer: 'distinct-context', gates: { readyForReview: 'go', dod: 'go' },
+      modelApproval: { status: 'go', approvedBy: 'human', evidence: 'approved spec' },
+      codingGuidelines: { assumptions: [], successCriteria: ['YAML configuration'], scopeReview: 'configuration only', unverified: [],
+        review: { status: 'go', evidence: 'reviewed' } },
+      socketPattern: { status: 'go', evidence: 'gate log' },
+      checks: [{ command: './mvnw verify', status: 'go', evidence: 'log' }],
+      acCoverage: { 'AC-01': { tests: ['configuration test'], status: 'go' } },
+      securityReview: { mode: 'diff', scope: 'configuration change', stack: 'Java', report: 'report ref', verdict: 'APPROVE',
+        counts: { critical: 0, high: 0, medium: 0, low: 0, info: 0 }, findings: [], checkedWithNoFindings: [], notChecked: [],
+        review: { status: 'go', evidence: 'report reviewed' } },
+    };
+    const next = () => decide({ usText: us({ version: '1.0.0' }), contractsMode, runRecord: record });
+    assert.match(next().reason, /spring-config-yaml/);
+    for (const entry of [{ status: 'pending', evidence: 'log' }, { status: 'no-go', evidence: 'properties found' },
+      { status: 'not-applicable', evidence: 'no config' }, { status: 'go', evidence: '' }]) {
+      record.springConfigYaml = entry;
+      assert.equal(next().step, 'gates');
+    }
+    record.springConfigYaml = { status: 'go', evidence: 'spring-config-yaml: PASS, log' };
+    record.reviewer = null;
+    assert.equal(next().step, 'review');
+    record.reviewer = 'distinct-context';
+    record.gates.dod = 'pending';
+    assert.equal(next().step, 'approval');
+    record.gates.dod = 'go';
+    assert.equal(next().step, 'delivery');
+    record.springConfigYaml.status = 'no-go';
+    assert.equal(next().step, 'gates');
+  }
 });

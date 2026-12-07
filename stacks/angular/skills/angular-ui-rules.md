@@ -5,6 +5,8 @@ description: Design and accessibility rules for Angular UI that work without a b
 
 # Angular UI rules (design-system independent)
 
+Every screen must follow Socket Pattern (`skills/socket-pattern/SKILL.md`, `stacks/angular/README.md`); coding-guidelines is mandatory for implementation. Accessibility/design rules complement rather than replace the screen contracts.
+
 Enforced by lint (`angular-eslint` `templateAccessibility` preset, enabled by default in the generated `eslint.config.js`; keep it on):
 - Interactive elements are real `button`/`a`, keyboard operable, never click handlers on `div`.
 - Images have `alt`; icon-only buttons have an accessible name; valid ARIA; no positive `tabindex`.
@@ -13,7 +15,7 @@ Enforced by lint (`angular-eslint` `templateAccessibility` preset, enabled by de
 Reviewed by the reviewer (not scriptable yet):
 - Visible focus state on every interactive element; never remove outlines without a replacement.
 - Use spacing, colour, type and radius only from tokens/CSS variables; no magic numbers or hex colours in components.
-- Forms: show validation on blur or submit, preserve input on error, disable submit only while in flight.
+- Forms: present backend validation decisions on blur or submit and bind backend-approved constraints/defaults; never invent or duplicate business validation rules. Preserve input on error, disable submit only while in flight.
 - Loading, empty and error states exist for every data view.
 - Responsive from 320px; touch targets at least 44px; respect `prefers-reduced-motion`.
 - All text through i18n; layouts tolerate longer translations.
